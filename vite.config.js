@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { networkInterfaces } from 'node:os';
 import { join, relative } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -42,8 +43,56 @@ function serviceWorkerPlugin() {
   };
 }
 
+/** Endereços IPv4 da rede local (Wi-Fi/cabo), priorizando os de casa (192.168.x.x). */
+function lanAddresses() {
+  const list = Object.values(networkInterfaces())
+    .flat()
+    .filter((i) => i && i.family === 'IPv4' && !i.internal)
+    .map((i) => i.address);
+  const score = (ip) => (ip.startsWith('192.168.') ? 0 : ip.startsWith('10.') ? 1 : 2);
+  return [...new Set(list)].sort((a, b) => score(a) - score(b));
+}
+
+/**
+ * Ao rodar `npm run dev` ou `npm run preview`, mostra no terminal o endereço
+ * para abrir o app no celular conectado ao mesmo Wi-Fi do computador.
+ */
+function phoneAccessPlugin() {
+  const announce = (httpServer, label) => {
+    httpServer?.once('listening', () => {
+      setTimeout(() => {
+        const port = httpServer.address()?.port;
+        const ips = lanAddresses();
+        const green = (t) => `\x1b[32m${t}\x1b[0m`;
+        const bold = (t) => `\x1b[1m${t}\x1b[0m`;
+        console.log('');
+        if (!ips.length) {
+          console.log(`  📱 ${bold('Celular:')} nenhuma rede local encontrada. Conecte o PC ao Wi-Fi/cabo.`);
+          return;
+        }
+        console.log(`  📱 ${bold(`Abra no celular (mesmo Wi-Fi) — ${label}:`)}`);
+        ips.forEach((ip, i) => console.log(`     ${i === 0 ? green(`http://${ip}:${port}/`) : `http://${ip}:${port}/ (outra rede)`}`));
+        console.log('     Se não abrir, permita o Node.js no Firewall do Windows (rede privada).');
+        console.log('');
+      }, 50);
+    });
+  };
+  return {
+    name: 'list-store-phone-access',
+    configureServer(server) {
+      announce(server.httpServer, 'modo desenvolvimento');
+    },
+    configurePreviewServer(server) {
+      announce(server.httpServer, 'versão final (build)');
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), serviceWorkerPlugin()],
+  plugins: [react(), serviceWorkerPlugin(), phoneAccessPlugin()],
+  // host: true deixa o servidor visível na rede local (para testar no celular).
+  server: { host: true, port: 5173 },
+  preview: { host: true, port: 4173 },
   base: './',
   build: {
     outDir: 'dist',
