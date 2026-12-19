@@ -1,6 +1,6 @@
 {
-  "name": "Rastro — Estoque & Compras",
-  "short_name": "Rastro",
+  "name": "List Store — Estoque & Compras",
+  "short_name": "List Store",
   "description": "Checklist histórico de estoque, lista de compras por mercado e comparador de preços offline.",
   "start_url": "./",
   "scope": "./",

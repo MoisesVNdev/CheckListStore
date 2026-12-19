@@ -121,3 +121,23 @@ test('Catálogo de ícones tem >= 340 ícones e >= 30 em cada categoria principa
     assert.ok((counts[required] || 0) >= 30, `Categoria ${required} tem apenas ${counts[required] || 0} ícones`);
   }
 });
+
+test('Migração: dados salvos com a chave antiga (Rastro) continuam aparecendo', async () => {
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+  };
+  const legacy = getDefaultState();
+  legacy.products = [{ id: 'p1', profileId: 'casa', name: 'Arroz', unit: 'kg', currentQty: 1, minQty: 2 }];
+  store.set('rastro_app_state_v1', JSON.stringify(legacy));
+
+  const { loadState, saveState } = await import('../src/utils/storage.js');
+  const loaded = loadState();
+  assert.equal(loaded.products.length, 1);
+  assert.equal(loaded.products[0].name, 'Arroz');
+
+  saveState(loaded);
+  assert.ok(store.has('liststore_app_state_v1'));
+  delete globalThis.localStorage;
+});

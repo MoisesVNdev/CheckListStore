@@ -1,4 +1,4 @@
-# Plano de evolução do app (nome provisório: Rastro)
+# Plano de evolução do List Store
 
 > Documento vivo. Atualizado em 19/12/2026 após a análise com o Moises.
 > Objetivo do protótipo: **demo gratuita no GitHub Pages**, instalável como PWA em Android e iPhone, para colher feedback de usabilidade. Foco em smartphone e depois tablet.
@@ -99,7 +99,7 @@ Correções pequenas entre versões viram **v1.0.1, v1.0.2…** e funcionalidade
 
 ## 5. Decisões em aberto
 
-- **D1 — Nome do app:** escolher entre as 5 sugestões.
-- **D2 — Estilo dos ícones:** (a) eu redesenho os ~200 ícones genéricos e os novos no mesmo estilo 3D colorido dos ícones Noto, em SVG; ou (b) adotar outro pacote aberto completo (ex.: Fluent Emoji 3D da Microsoft, licença MIT) e desenhar só o que faltar no mesmo estilo.
-- **D3 — Seletor de mercados:** chips com "+" fixo no início ou seletor "Mercado: Todos ▾" igual ao de perfil.
+- **D1 — Nome do app:** ✅ **List Store** (decidido em 19/12/2026).
+- **D2 — Estilo dos ícones:** ✅ **Fluent Emoji 3D** em todo o catálogo, desenhando só o que faltar. Opções avaliadas: (a) eu redesenho os ~200 ícones genéricos e os novos no mesmo estilo 3D colorido dos ícones Noto, em SVG; ou (b) adotar outro pacote aberto completo (ex.: Fluent Emoji 3D da Microsoft, licença MIT) e desenhar só o que faltar no mesmo estilo.
+- **D3 — Seletor de mercados:** ✅ seletor "Mercado: Todos ▾", igual ao de perfil (fácil de trocar por chips se preferir).
 - **D4 — Cor e identidade:** manter o verde-petróleo atual como cor principal ou definir junto com o novo nome.

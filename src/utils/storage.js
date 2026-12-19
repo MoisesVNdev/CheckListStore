@@ -1,4 +1,16 @@
-const STORAGE_KEY = 'rastro_app_state_v1';
+const STORAGE_KEY = 'liststore_app_state_v1';
+// Chave usada pelo protótipo antigo (Rastro). Lida uma vez para migrar os dados.
+const LEGACY_STORAGE_KEYS = ['rastro_app_state_v1'];
+
+function readRawState() {
+  const current = localStorage.getItem(STORAGE_KEY);
+  if (current) return current;
+  for (const key of LEGACY_STORAGE_KEYS) {
+    const legacy = localStorage.getItem(key);
+    if (legacy) return legacy;
+  }
+  return null;
+}
 
 export function createId(prefix = 'id') {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
@@ -24,7 +36,7 @@ export function getDefaultState() {
 
 export function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readRawState();
     if (!raw) return getDefaultState();
     const parsed = JSON.parse(raw);
     const defaults = getDefaultState();
@@ -68,7 +80,7 @@ export function exportStateJson(state) {
   return JSON.stringify(
     {
       exportedAt: new Date().toISOString(),
-      app: 'Rastro',
+      app: 'List Store',
       version: 1,
       data: state,
     },

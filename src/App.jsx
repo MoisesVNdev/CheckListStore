@@ -60,8 +60,8 @@ export default function App() {
 
   function notify(msg) {
     setToast(msg);
-    window.clearTimeout(window.__rastroToastTimer);
-    window.__rastroToastTimer = window.setTimeout(() => setToast(''), 2800);
+    window.clearTimeout(window.__listStoreToastTimer);
+    window.__listStoreToastTimer = window.setTimeout(() => setToast(''), 2800);
   }
 
   function handleSelectProfile(profileId) {
@@ -337,7 +337,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `rastro-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `list-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     notify('Backup exportado!');

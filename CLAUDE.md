@@ -1,14 +1,14 @@
-# CLAUDE.md — Rastro (CheckListStore)
+# CLAUDE.md — List Store
 
 Guia para o Claude (e qualquer IA ou dev) trabalhar neste projeto. Leia também o `PROJECT_GUIDE.md`, que descreve produto, regras de negócio e modelo de dados em detalhe.
 
 ## O que é
 
-**Rastro** é um PWA offline-first para controle de estoque e lista de compras de casas e pequenos negócios. O usuário cadastra produtos com quantidade atual e mínima, o app monta o checklist do que falta, e no mercado ele registra preço/embalagem, acompanha o total do carrinho e, ao finalizar, o estoque e o histórico de preços são atualizados.
+**List Store** é um PWA offline-first para controle de estoque e lista de compras de casas e pequenos negócios. O usuário cadastra produtos com quantidade atual e mínima, o app monta o checklist do que falta, e no mercado ele registra preço/embalagem, acompanha o total do carrinho e, ao finalizar, o estoque e o histórico de preços são atualizados.
 
 - Público: pessoas usando **o celular, com uma mão, dentro do supermercado, muitas vezes sem internet**.
 - Idioma da interface e do código voltado ao usuário: **português do Brasil**.
-- Sem backend. Tudo fica no aparelho (`localStorage`, chave `rastro_app_state_v1`) com backup JSON.
+- Sem backend. Tudo fica no aparelho (`localStorage`, chave `liststore_app_state_v1`) com backup JSON.
 
 ## Stack
 
