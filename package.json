@@ -1,7 +1,7 @@
 {
   "name": "list-store",
   "private": true,
-  "version": "1.2.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,6 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@iconify-json/noto": "^1.2.10",
     "@vitejs/plugin-react": "^4.3.4",
     "vite": "^6.1.0"
   }

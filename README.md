@@ -29,4 +29,6 @@ endereço no navegador do celular. Se não abrir, permita o Node.js no Firewall 
 (rede privada). Pela rede local (http) o app não instala nem funciona offline; isso só vale
 depois de publicado (https).
 
+Ícones: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licença MIT) e desenhos próprios. Detalhes em `tools/icones/LEIA-ME.md`.
+
 Documentação: [PROJECT_GUIDE.md](PROJECT_GUIDE.md) · Roadmap: [docs/PLANO.md](docs/PLANO.md) · Mudanças: [CHANGELOG.md](CHANGELOG.md)

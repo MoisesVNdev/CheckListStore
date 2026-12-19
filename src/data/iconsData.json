@@ -1,0 +1,4331 @@
+{
+"tomato": {
+"id": "tomato",
+"label": "Tomate",
+"category": "verduras",
+"file": "tomato",
+"keywords": [
+"tomate",
+"molho",
+"tomato"
+]
+},
+"potato": {
+"id": "potato",
+"label": "Batata",
+"category": "verduras",
+"file": "potato",
+"keywords": [
+"batata",
+"inglesa",
+"palito",
+"frita",
+"potato"
+]
+},
+"onion": {
+"id": "onion",
+"label": "Cebola",
+"category": "verduras",
+"file": "onion",
+"keywords": [
+"cebola",
+"onion"
+]
+},
+"garlic": {
+"id": "garlic",
+"label": "Alho",
+"category": "verduras",
+"file": "garlic",
+"keywords": [
+"alho",
+"garlic"
+]
+},
+"carrot": {
+"id": "carrot",
+"label": "Cenoura",
+"category": "verduras",
+"file": "carrot",
+"keywords": [
+"cenoura",
+"carrot"
+]
+},
+"banana": {
+"id": "banana",
+"label": "Banana",
+"category": "frutas",
+"file": "banana",
+"keywords": [
+"banana",
+"prata",
+"nanica"
+]
+},
+"apple": {
+"id": "apple",
+"label": "Maçã Vermelha",
+"category": "frutas",
+"file": "red_apple",
+"keywords": [
+"maca",
+"vermelha",
+"maça",
+"apple"
+]
+},
+"green_apple": {
+"id": "green_apple",
+"label": "Maçã Verde",
+"category": "frutas",
+"file": "green_apple",
+"keywords": [
+"maca",
+"verde",
+"maca verde",
+"apple",
+"green apple"
+]
+},
+"orange": {
+"id": "orange",
+"label": "Laranja / Tangerina",
+"category": "frutas",
+"file": "tangerine",
+"keywords": [
+"laranja",
+"tangerina",
+"mexerica",
+"bergamota",
+"orange"
+]
+},
+"lemon": {
+"id": "lemon",
+"label": "Limão",
+"category": "frutas",
+"file": "lemon",
+"keywords": [
+"limao",
+"siciliano",
+"lemon"
+]
+},
+"lime": {
+"id": "lime",
+"label": "Limão Taiti",
+"category": "frutas",
+"file": "lime",
+"keywords": [
+"limao",
+"taiti",
+"limao taiti",
+"lime"
+]
+},
+"lettuce": {
+"id": "lettuce",
+"label": "Alface / Verdura",
+"category": "verduras",
+"file": "leafy_green",
+"keywords": [
+"alface",
+"verdura",
+"rucula",
+"agriao",
+"folha",
+"lettuce"
+]
+},
+"pepper": {
+"id": "pepper",
+"label": "Pimentão",
+"category": "verduras",
+"file": "bell_pepper",
+"keywords": [
+"pimentao",
+"bell pepper",
+"pepper"
+]
+},
+"hot_pepper": {
+"id": "hot_pepper",
+"label": "Pimenta",
+"category": "verduras",
+"file": "hot_pepper",
+"keywords": [
+"pimenta",
+"malagueta",
+"dedo de moca",
+"pepper",
+"hot pepper"
+]
+},
+"broccoli": {
+"id": "broccoli",
+"label": "Brócolis",
+"category": "verduras",
+"file": "broccoli",
+"keywords": [
+"brocolis",
+"couve flor",
+"broccoli"
+]
+},
+"corn": {
+"id": "corn",
+"label": "Milho",
+"category": "verduras",
+"file": "ear_of_corn",
+"keywords": [
+"milho",
+"espiga",
+"corn"
+]
+},
+"cucumber": {
+"id": "cucumber",
+"label": "Pepino / Abobrinha",
+"category": "verduras",
+"file": "cucumber",
+"keywords": [
+"pepino",
+"abobrinha",
+"cucumber"
+]
+},
+"eggplant": {
+"id": "eggplant",
+"label": "Berinjela",
+"category": "verduras",
+"file": "eggplant",
+"keywords": [
+"berinjela",
+"eggplant"
+]
+},
+"avocado": {
+"id": "avocado",
+"label": "Abacate",
+"category": "verduras",
+"file": "avocado",
+"keywords": [
+"abacate",
+"avocado"
+]
+},
+"sweet_potato": {
+"id": "sweet_potato",
+"label": "Batata Doce",
+"category": "verduras",
+"file": "roasted_sweet_potato",
+"keywords": [
+"batata",
+"doce",
+"batata doce",
+"sweet potato"
+]
+},
+"mushroom": {
+"id": "mushroom",
+"label": "Cogumelo / Champignon",
+"category": "verduras",
+"file": "mushroom",
+"keywords": [
+"cogumelo",
+"champignon",
+"shimeji",
+"mushroom"
+]
+},
+"strawberry": {
+"id": "strawberry",
+"label": "Morango",
+"category": "frutas",
+"file": "strawberry",
+"keywords": [
+"morango",
+"strawberry"
+]
+},
+"grapes": {
+"id": "grapes",
+"label": "Uva",
+"category": "frutas",
+"file": "grapes",
+"keywords": [
+"uva",
+"passas",
+"grapes"
+]
+},
+"watermelon": {
+"id": "watermelon",
+"label": "Melancia",
+"category": "frutas",
+"file": "watermelon",
+"keywords": [
+"melancia",
+"watermelon"
+]
+},
+"pineapple": {
+"id": "pineapple",
+"label": "Abacaxi",
+"category": "frutas",
+"file": "pineapple",
+"keywords": [
+"abacaxi",
+"pineapple"
+]
+},
+"mango": {
+"id": "mango",
+"label": "Manga",
+"category": "frutas",
+"file": "mango",
+"keywords": [
+"manga",
+"mango"
+]
+},
+"pear": {
+"id": "pear",
+"label": "Pera",
+"category": "frutas",
+"file": "pear",
+"keywords": [
+"pera",
+"pear"
+]
+},
+"peach": {
+"id": "peach",
+"label": "Pêssego",
+"category": "frutas",
+"file": "peach",
+"keywords": [
+"pessego",
+"peach"
+]
+},
+"coconut": {
+"id": "coconut",
+"label": "Coco",
+"category": "frutas",
+"file": "coconut",
+"keywords": [
+"coco",
+"agua de coco",
+"coconut"
+]
+},
+"ginger": {
+"id": "ginger",
+"label": "Gengibre / Raiz",
+"category": "verduras",
+"file": "ginger_root",
+"keywords": [
+"gengibre",
+"raiz",
+"ginger"
+]
+},
+"pea": {
+"id": "pea",
+"label": "Ervilha / Vagem",
+"category": "verduras",
+"file": "pea_pod",
+"keywords": [
+"ervilha",
+"vagem",
+"pea"
+]
+},
+"meat": {
+"id": "meat",
+"label": "Carne Bovina / Bife",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"carne",
+"bovina",
+"bife",
+"boi",
+"alcatra",
+"contrafile",
+"acem",
+"musculo",
+"beef",
+"steak",
+"meat"
+]
+},
+"burger": {
+"id": "burger",
+"label": "Hambúrguer",
+"category": "carnes",
+"file": "hamburger",
+"keywords": [
+"hamburguer",
+"hamburger",
+"burger"
+]
+},
+"chicken": {
+"id": "chicken",
+"label": "Frango Inteiro",
+"category": "carnes",
+"file": "chicken",
+"keywords": [
+"frango",
+"inteiro",
+"frango inteiro",
+"ave",
+"chicken"
+]
+},
+"hotdog": {
+"id": "hotdog",
+"label": "Salsicha / Hot Dog",
+"category": "carnes",
+"file": "hot_dog",
+"keywords": [
+"salsicha",
+"hot",
+"dog",
+"linguica",
+"hot dog",
+"sausage",
+"hotdog"
+]
+},
+"bacon": {
+"id": "bacon",
+"label": "Bacon",
+"category": "carnes",
+"file": "bacon",
+"keywords": [
+"bacon",
+"calabresa",
+"paio"
+]
+},
+"bone": {
+"id": "bone",
+"label": "Carne com Osso / Costela",
+"category": "carnes",
+"file": "meat_on_bone",
+"keywords": [
+"carne",
+"com",
+"osso",
+"costela",
+"carne com osso",
+"ossobuco",
+"rib",
+"bone"
+]
+},
+"fish": {
+"id": "fish",
+"label": "Peixe",
+"category": "carnes",
+"file": "fish",
+"keywords": [
+"peixe",
+"sardinha",
+"atum",
+"fish"
+]
+},
+"shrimp": {
+"id": "shrimp",
+"label": "Camarão",
+"category": "carnes",
+"file": "shrimp",
+"keywords": [
+"camarao",
+"shrimp"
+]
+},
+"squid": {
+"id": "squid",
+"label": "Lula / Frutos do Mar",
+"category": "carnes",
+"file": "squid",
+"keywords": [
+"lula",
+"frutos",
+"do",
+"mar",
+"polvo",
+"squid"
+]
+},
+"crab": {
+"id": "crab",
+"label": "Caranguejo / Siri",
+"category": "carnes",
+"file": "crab",
+"keywords": [
+"caranguejo",
+"siri",
+"crab"
+]
+},
+"roast": {
+"id": "roast",
+"label": "Frango Assado / Ave",
+"category": "carnes",
+"file": "poultry_leg",
+"keywords": [
+"frango",
+"assado",
+"ave",
+"roast"
+]
+},
+"sausage": {
+"id": "sausage",
+"label": "Linguiça / Carne",
+"category": "carnes",
+"file": "hot_dog",
+"keywords": [
+"linguica",
+"carne",
+"toscana",
+"calabresa",
+"sausage"
+]
+},
+"cheese": {
+"id": "cheese",
+"label": "Queijo / Muçarela",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"mucarela",
+"prato",
+"suico",
+"parmesao",
+"cheese"
+]
+},
+"milk": {
+"id": "milk",
+"label": "Leite",
+"category": "frios",
+"file": "glass_of_milk",
+"keywords": [
+"leite",
+"copo",
+"milk"
+]
+},
+"butter": {
+"id": "butter",
+"label": "Manteiga / Margarina",
+"category": "frios",
+"file": "butter",
+"keywords": [
+"manteiga",
+"margarina",
+"requeijao",
+"butter"
+]
+},
+"egg": {
+"id": "egg",
+"label": "Ovos",
+"category": "frios",
+"file": "egg",
+"keywords": [
+"ovos",
+"ovo",
+"cartela",
+"egg"
+]
+},
+"icecream": {
+"id": "icecream",
+"label": "Sorvete / Massa",
+"category": "frios",
+"file": "ice_cream",
+"keywords": [
+"sorvete",
+"massa",
+"acai",
+"ice cream",
+"icecream"
+]
+},
+"yogurt": {
+"id": "yogurt",
+"label": "Iogurte / Sobremesa",
+"category": "frios",
+"file": "bowl_with_spoon",
+"keywords": [
+"iogurte",
+"sobremesa",
+"danone",
+"bebida lactea",
+"yogurt"
+]
+},
+"ham": {
+"id": "ham",
+"label": "Presunto / Frios",
+"category": "frios",
+"file": "cut_of_meat",
+"keywords": [
+"presunto",
+"frios",
+"apresentado",
+"mortadela",
+"peito de peru",
+"ham"
+]
+},
+"fondue": {
+"id": "fondue",
+"label": "Requeijão / Creme",
+"category": "frios",
+"file": "fondue",
+"keywords": [
+"requeijao",
+"creme",
+"catupiry",
+"cream cheese",
+"fondue"
+]
+},
+"bread": {
+"id": "bread",
+"label": "Pão de Forma / Massa",
+"category": "padaria",
+"file": "bread",
+"keywords": [
+"pao",
+"de",
+"forma",
+"massa",
+"pao de forma",
+"integral",
+"bread"
+]
+},
+"baguette": {
+"id": "baguette",
+"label": "Pão Francês / Baguete",
+"category": "padaria",
+"file": "baguette_bread",
+"keywords": [
+"pao",
+"frances",
+"baguete",
+"pao frances",
+"cacetinho",
+"baguette"
+]
+},
+"croissant": {
+"id": "croissant",
+"label": "Croissant / Folhado",
+"category": "padaria",
+"file": "croissant",
+"keywords": [
+"croissant",
+"folhado"
+]
+},
+"bun": {
+"id": "bun",
+"label": "Pão / Rosca / Bagel",
+"category": "padaria",
+"file": "bagel",
+"keywords": [
+"pao",
+"rosca",
+"bagel",
+"pao de hamburguer",
+"brioche",
+"hot dog",
+"bun"
+]
+},
+"flatbread": {
+"id": "flatbread",
+"label": "Pão Sírio / Tortilha",
+"category": "padaria",
+"file": "flatbread",
+"keywords": [
+"pao",
+"sirio",
+"tortilha",
+"flatbread"
+]
+},
+"pretzel": {
+"id": "pretzel",
+"label": "Salgado / Pretzel",
+"category": "padaria",
+"file": "pretzel",
+"keywords": [
+"salgado",
+"pretzel"
+]
+},
+"cake": {
+"id": "cake",
+"label": "Bolo / Confeitaria",
+"category": "padaria",
+"file": "birthday_cake",
+"keywords": [
+"bolo",
+"confeitaria",
+"torta",
+"cake"
+]
+},
+"cupcake": {
+"id": "cupcake",
+"label": "Cupcake / Doce",
+"category": "padaria",
+"file": "cupcake",
+"keywords": [
+"cupcake",
+"doce"
+]
+},
+"pie": {
+"id": "pie",
+"label": "Torta",
+"category": "padaria",
+"file": "pie",
+"keywords": [
+"torta",
+"pie"
+]
+},
+"donut": {
+"id": "donut",
+"label": "Rosquinha / Donut",
+"category": "padaria",
+"file": "doughnut",
+"keywords": [
+"rosquinha",
+"donut"
+]
+},
+"cookie": {
+"id": "cookie",
+"label": "Biscoito / Cookie",
+"category": "padaria",
+"file": "cookie",
+"keywords": [
+"biscoito",
+"cookie",
+"bolacha"
+]
+},
+"chocolate": {
+"id": "chocolate",
+"label": "Chocolate",
+"category": "padaria",
+"file": "chocolate_bar",
+"keywords": [
+"chocolate",
+"cacau",
+"achocolatado"
+]
+},
+"candy": {
+"id": "candy",
+"label": "Bala / Doce",
+"category": "padaria",
+"file": "candy",
+"keywords": [
+"bala",
+"doce",
+"candy"
+]
+},
+"pancake": {
+"id": "pancake",
+"label": "Panqueca / Massa",
+"category": "padaria",
+"file": "pancakes",
+"keywords": [
+"panqueca",
+"massa",
+"pancake"
+]
+},
+"waffle": {
+"id": "waffle",
+"label": "Waffle",
+"category": "padaria",
+"file": "waffle",
+"keywords": [
+"waffle"
+]
+},
+"flour": {
+"id": "flour",
+"label": "Farinha / Trigo",
+"category": "padaria",
+"file": "sheaf_of_rice",
+"keywords": [
+"farinha",
+"trigo",
+"fuba",
+"amido",
+"maizena",
+"flour"
+]
+},
+"rice": {
+"id": "rice",
+"label": "Arroz",
+"category": "mercearia",
+"file": "cooked_rice",
+"keywords": [
+"arroz",
+"parboilizado",
+"integral",
+"rice"
+]
+},
+"beans": {
+"id": "beans",
+"label": "Feijão",
+"category": "mercearia",
+"file": "beans",
+"keywords": [
+"feijao",
+"carioca",
+"preto",
+"fradinho",
+"lentilha",
+"beans"
+]
+},
+"pasta": {
+"id": "pasta",
+"label": "Macarrão / Massa",
+"category": "mercearia",
+"file": "spaghetti",
+"keywords": [
+"macarrao",
+"massa",
+"espaguete",
+"parafuso",
+"penne",
+"lasanha",
+"pasta"
+]
+},
+"noodles": {
+"id": "noodles",
+"label": "Macarrão Instantâneo",
+"category": "mercearia",
+"file": "steaming_bowl",
+"keywords": [
+"macarrao",
+"instantaneo",
+"miojo",
+"lamen",
+"noodles"
+]
+},
+"oil": {
+"id": "oil",
+"label": "Óleo / Azeite / Líquido",
+"category": "mercearia",
+"file": "pouring_liquid",
+"keywords": [
+"oleo",
+"azeite",
+"liquido",
+"soja",
+"girassol",
+"milho",
+"oil"
+]
+},
+"sauce": {
+"id": "sauce",
+"label": "Molho / Extrato / Sopa",
+"category": "mercearia",
+"file": "pot_of_food",
+"keywords": [
+"molho",
+"extrato",
+"sopa",
+"molho de tomate",
+"polpa",
+"passata",
+"sauce"
+]
+},
+"canned": {
+"id": "canned",
+"label": "Enlatado / Conserva",
+"category": "mercearia",
+"file": "canned_food",
+"keywords": [
+"enlatado",
+"conserva",
+"canned"
+]
+},
+"salt": {
+"id": "salt",
+"label": "Sal / Tempero",
+"category": "mercearia",
+"file": "salt",
+"keywords": [
+"sal",
+"tempero",
+"sal fino",
+"sal grosso",
+"salt"
+]
+},
+"sugar": {
+"id": "sugar",
+"label": "Açúcar / Mel",
+"category": "mercearia",
+"file": "honey_pot",
+"keywords": [
+"acucar",
+"mel",
+"adocante",
+"sugar"
+]
+},
+"coffee": {
+"id": "coffee",
+"label": "Café",
+"category": "mercearia",
+"file": "hot_beverage",
+"keywords": [
+"cafe",
+"cappuccino",
+"coffee"
+]
+},
+"condensed": {
+"id": "condensed",
+"label": "Leite Condensado / Doce",
+"category": "mercearia",
+"file": "canned_food",
+"keywords": [
+"leite",
+"condensado",
+"doce",
+"leite condensado",
+"creme de leite",
+"doce de leite",
+"pudim",
+"condensed"
+]
+},
+"peanut": {
+"id": "peanut",
+"label": "Amendoim / Castanha",
+"category": "mercearia",
+"file": "peanuts",
+"keywords": [
+"amendoim",
+"castanha",
+"peanut"
+]
+},
+"chestnut": {
+"id": "chestnut",
+"label": "Nozes / Castanhas",
+"category": "mercearia",
+"file": "chestnut",
+"keywords": [
+"nozes",
+"castanhas",
+"chestnut"
+]
+},
+"popcorn": {
+"id": "popcorn",
+"label": "Milho de Pipoca / Snack",
+"category": "mercearia",
+"file": "popcorn",
+"keywords": [
+"milho",
+"de",
+"pipoca",
+"snack",
+"popcorn"
+]
+},
+"pizza": {
+"id": "pizza",
+"label": "Pizza / Molho",
+"category": "mercearia",
+"file": "pizza",
+"keywords": [
+"pizza",
+"molho"
+]
+},
+"taco": {
+"id": "taco",
+"label": "Taco / Lanche",
+"category": "mercearia",
+"file": "taco",
+"keywords": [
+"taco",
+"lanche"
+]
+},
+"sandwich": {
+"id": "sandwich",
+"label": "Sanduíche",
+"category": "mercearia",
+"file": "sandwich",
+"keywords": [
+"sanduiche",
+"sandwich"
+]
+},
+"fries": {
+"id": "fries",
+"label": "Batata Frita",
+"category": "mercearia",
+"file": "french_fries",
+"keywords": [
+"batata",
+"frita",
+"fries"
+]
+},
+"ketchup": {
+"id": "ketchup",
+"label": "Condimento / Molho",
+"category": "mercearia",
+"file": "jar",
+"keywords": [
+"condimento",
+"molho",
+"ketchup",
+"maionese",
+"mostarda",
+"jar"
+]
+},
+"spice": {
+"id": "spice",
+"label": "Pote / Tempero",
+"category": "mercearia",
+"file": "jar",
+"keywords": [
+"pote",
+"tempero",
+"oregano",
+"pimenta do reino",
+"colorau",
+"caldo",
+"spice"
+]
+},
+"soda": {
+"id": "soda",
+"label": "Refrigerante / Lata",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"refrigerante",
+"lata",
+"refri",
+"coca",
+"guarana",
+"soda"
+]
+},
+"bottle_soda": {
+"id": "bottle_soda",
+"label": "Bebida / Garrafa",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"bebida",
+"garrafa",
+"refrigerante 2l",
+"pet",
+"soda",
+"bottle soda"
+]
+},
+"water": {
+"id": "water",
+"label": "Água Mineral",
+"category": "bebidas",
+"file": "droplet",
+"keywords": [
+"agua",
+"mineral",
+"agua mineral",
+"water"
+]
+},
+"juice": {
+"id": "juice",
+"label": "Suco / Caixinha",
+"category": "bebidas",
+"file": "beverage_box",
+"keywords": [
+"suco",
+"caixinha",
+"nectar",
+"del valle",
+"juice"
+]
+},
+"tea": {
+"id": "tea",
+"label": "Chá / Mate",
+"category": "bebidas",
+"file": "teacup_without_handle",
+"keywords": [
+"cha",
+"mate",
+"tea"
+]
+},
+"beer": {
+"id": "beer",
+"label": "Cerveja",
+"category": "bebidas",
+"file": "beer_mug",
+"keywords": [
+"cerveja",
+"chopp",
+"beer"
+]
+},
+"wine": {
+"id": "wine",
+"label": "Vinho",
+"category": "bebidas",
+"file": "wine_glass",
+"keywords": [
+"vinho",
+"suco de uva",
+"wine"
+]
+},
+"bubble_tea": {
+"id": "bubble_tea",
+"label": "Milkshake / Chá Gelado",
+"category": "bebidas",
+"file": "bubble_tea",
+"keywords": [
+"milkshake",
+"cha",
+"gelado",
+"bubble tea"
+]
+},
+"ice": {
+"id": "ice",
+"label": "Gelo",
+"category": "bebidas",
+"file": "ice",
+"keywords": [
+"gelo",
+"ice"
+]
+},
+"box": {
+"id": "box",
+"label": "Caixa / Embalagem",
+"category": "embalagens",
+"file": "package",
+"keywords": [
+"caixa",
+"embalagem",
+"hamburguer",
+"kraft",
+"box"
+]
+},
+"bag": {
+"id": "bag",
+"label": "Sacola de Compras",
+"category": "embalagens",
+"file": "shopping_bags",
+"keywords": [
+"sacola",
+"de",
+"compras",
+"saco",
+"sacolinha",
+"bag"
+]
+},
+"takeout": {
+"id": "takeout",
+"label": "Marmita / Embalagem Viagem",
+"category": "embalagens",
+"file": "takeout_box",
+"keywords": [
+"marmita",
+"embalagem",
+"viagem",
+"marmitex",
+"quentinha",
+"takeout"
+]
+},
+"cup": {
+"id": "cup",
+"label": "Copo / Descartável",
+"category": "embalagens",
+"file": "cup_with_straw",
+"keywords": [
+"copo",
+"descartavel",
+"cup"
+]
+},
+"fork_knife": {
+"id": "fork_knife",
+"label": "Talheres Descartáveis",
+"category": "embalagens",
+"file": "fork_and_knife",
+"keywords": [
+"talheres",
+"descartaveis",
+"fork knife"
+]
+},
+"spoon": {
+"id": "spoon",
+"label": "Colher Descartável",
+"category": "embalagens",
+"file": "spoon",
+"keywords": [
+"colher",
+"descartavel",
+"spoon"
+]
+},
+"napkin": {
+"id": "napkin",
+"label": "Papel / Guardanapo",
+"category": "embalagens",
+"file": "roll_of_paper",
+"keywords": [
+"papel",
+"guardanapo",
+"papel toalha",
+"napkin"
+]
+},
+"foil": {
+"id": "foil",
+"label": "Rolo / Papel Alumínio",
+"category": "embalagens",
+"file": "roll_of_paper",
+"keywords": [
+"rolo",
+"papel",
+"aluminio",
+"papel aluminio",
+"papel filme",
+"pvc",
+"foil"
+]
+},
+"label": {
+"id": "label",
+"label": "Etiqueta / Lacres",
+"category": "embalagens",
+"file": "label",
+"keywords": [
+"etiqueta",
+"lacres",
+"label"
+]
+},
+"toiletpaper": {
+"id": "toiletpaper",
+"label": "Papel Higiênico",
+"category": "higiene",
+"file": "roll_of_paper",
+"keywords": [
+"papel",
+"higienico",
+"papel higienico",
+"neve",
+"toilet paper",
+"toiletpaper"
+]
+},
+"shampoo": {
+"id": "shampoo",
+"label": "Shampoo / Frasco",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"shampoo",
+"frasco",
+"condicionador",
+"creme"
+]
+},
+"soap": {
+"id": "soap",
+"label": "Sabonete",
+"category": "higiene",
+"file": "soap",
+"keywords": [
+"sabonete",
+"soap"
+]
+},
+"toothpaste": {
+"id": "toothpaste",
+"label": "Escova / Creme Dental",
+"category": "higiene",
+"file": "toothbrush",
+"keywords": [
+"escova",
+"creme",
+"dental",
+"creme dental",
+"pasta de dente",
+"toothpaste"
+]
+},
+"sponge_bath": {
+"id": "sponge_bath",
+"label": "Esponja de Banho",
+"category": "higiene",
+"file": "sponge",
+"keywords": [
+"esponja",
+"de",
+"banho",
+"sponge bath"
+]
+},
+"razor": {
+"id": "razor",
+"label": "Barbeador",
+"category": "higiene",
+"file": "razor",
+"keywords": [
+"barbeador",
+"razor"
+]
+},
+"bandage": {
+"id": "bandage",
+"label": "Curativo / Primeiros Socorros",
+"category": "higiene",
+"file": "adhesive_bandage",
+"keywords": [
+"curativo",
+"primeiros",
+"socorros",
+"bandage"
+]
+},
+"deodorant": {
+"id": "deodorant",
+"label": "Perfume / Desodorante",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"perfume",
+"desodorante",
+"alcool gel",
+"deodorant"
+]
+},
+"mirror": {
+"id": "mirror",
+"label": "Higiene / Cuidados",
+"category": "higiene",
+"file": "mirror",
+"keywords": [
+"higiene",
+"cuidados",
+"mirror"
+]
+},
+"detergent": {
+"id": "detergent",
+"label": "Detergente / Sabão Líquido",
+"category": "limpeza",
+"file": "bubbles",
+"keywords": [
+"detergente",
+"sabao",
+"liquido",
+"ype",
+"limpol",
+"detergent"
+]
+},
+"bleach": {
+"id": "bleach",
+"label": "Água Sanitária / Frasco",
+"category": "limpeza",
+"file": "lotion_bottle",
+"keywords": [
+"agua",
+"sanitaria",
+"frasco",
+"agua sanitaria",
+"candida",
+"qboa",
+"desinfetante",
+"vejinha",
+"bleach"
+]
+},
+"laundry": {
+"id": "laundry",
+"label": "Cesto / Lavanderia",
+"category": "limpeza",
+"file": "basket",
+"keywords": [
+"cesto",
+"lavanderia",
+"sabao em po",
+"omo",
+"amaciante",
+"lava roupas",
+"laundry"
+]
+},
+"sponge": {
+"id": "sponge",
+"label": "Esponja de Cozinha",
+"category": "limpeza",
+"file": "sponge",
+"keywords": [
+"esponja",
+"de",
+"cozinha",
+"bucha",
+"bombril",
+"la de aco",
+"sponge"
+]
+},
+"broom": {
+"id": "broom",
+"label": "Vassoura",
+"category": "limpeza",
+"file": "broom",
+"keywords": [
+"vassoura",
+"rodo",
+"broom"
+]
+},
+"bucket": {
+"id": "bucket",
+"label": "Balde",
+"category": "limpeza",
+"file": "bucket",
+"keywords": [
+"balde",
+"bacia",
+"bucket"
+]
+},
+"plunger": {
+"id": "plunger",
+"label": "Desentupidor / Banheiro",
+"category": "limpeza",
+"file": "plunger",
+"keywords": [
+"desentupidor",
+"banheiro",
+"plunger"
+]
+},
+"trashbag": {
+"id": "trashbag",
+"label": "Lixeira / Saco de Lixo",
+"category": "limpeza",
+"file": "wastebasket",
+"keywords": [
+"lixeira",
+"saco",
+"de",
+"lixo",
+"saco de lixo",
+"trash",
+"trashbag"
+]
+},
+"gloves": {
+"id": "gloves",
+"label": "Luvas de Limpeza",
+"category": "limpeza",
+"file": "gloves",
+"keywords": [
+"luvas",
+"de",
+"limpeza",
+"gloves"
+]
+},
+"basket": {
+"id": "basket",
+"label": "Cesta / Carrinho",
+"category": "outros",
+"file": "shopping_cart",
+"keywords": [
+"cesta",
+"carrinho",
+"basket"
+]
+},
+"tag": {
+"id": "tag",
+"label": "Etiqueta / Geral",
+"category": "outros",
+"file": "label",
+"keywords": [
+"etiqueta",
+"geral",
+"tag"
+]
+},
+"fire": {
+"id": "fire",
+"label": "Gás / Fogo / Carvão",
+"category": "outros",
+"file": "fire",
+"keywords": [
+"gas",
+"fogo",
+"carvao",
+"fire"
+]
+},
+"battery": {
+"id": "battery",
+"label": "Pilhas / Bateria",
+"category": "outros",
+"file": "battery",
+"keywords": [
+"pilhas",
+"bateria",
+"battery"
+]
+},
+"bulb": {
+"id": "bulb",
+"label": "Lâmpada",
+"category": "outros",
+"file": "light_bulb",
+"keywords": [
+"lampada",
+"bulb"
+]
+},
+"candle": {
+"id": "candle",
+"label": "Vela",
+"category": "outros",
+"file": "candle",
+"keywords": [
+"vela",
+"candle"
+]
+},
+"pet": {
+"id": "pet",
+"label": "Ração / Pet",
+"category": "outros",
+"file": "paw_prints",
+"keywords": [
+"racao",
+"pet"
+]
+},
+"tool": {
+"id": "tool",
+"label": "Ferramenta / Manutenção",
+"category": "outros",
+"file": "wrench",
+"keywords": [
+"ferramenta",
+"manutencao",
+"tool"
+]
+},
+"kiwi": {
+"id": "kiwi",
+"label": "Kiwi",
+"category": "frutas",
+"file": "kiwi_fruit",
+"keywords": [
+"kiwi",
+"kiwifruit"
+]
+},
+"cherries": {
+"id": "cherries",
+"label": "Cereja / Frutas Vermelhas",
+"category": "frutas",
+"file": "cherries",
+"keywords": [
+"cereja",
+"frutas",
+"vermelhas",
+"acerola",
+"cherries"
+]
+},
+"blueberries": {
+"id": "blueberries",
+"label": "Mirtilo / Frutas",
+"category": "frutas",
+"file": "blueberries",
+"keywords": [
+"mirtilo",
+"frutas",
+"jabuticaba",
+"blueberry",
+"blueberries"
+]
+},
+"melon": {
+"id": "melon",
+"label": "Melão",
+"category": "frutas",
+"file": "melon",
+"keywords": [
+"melao",
+"melon"
+]
+},
+"salad": {
+"id": "salad",
+"label": "Salada / Mix de Folhas",
+"category": "verduras",
+"file": "green_salad",
+"keywords": [
+"salada",
+"mix",
+"de",
+"folhas",
+"mix folhas",
+"salad"
+]
+},
+"lobster": {
+"id": "lobster",
+"label": "Lagosta / Frutos do Mar",
+"category": "carnes",
+"file": "lobster",
+"keywords": [
+"lagosta",
+"frutos",
+"do",
+"mar",
+"lobster"
+]
+},
+"oyster": {
+"id": "oyster",
+"label": "Ostra / Marisco",
+"category": "carnes",
+"file": "oyster",
+"keywords": [
+"ostra",
+"marisco",
+"mexilhao",
+"oyster"
+]
+},
+"fried_shrimp": {
+"id": "fried_shrimp",
+"label": "Camarão Empanado",
+"category": "carnes",
+"file": "fried_shrimp",
+"keywords": [
+"camarao",
+"empanado",
+"camarao empanado",
+"fried shrimp"
+]
+},
+"dumpling": {
+"id": "dumpling",
+"label": "Pastel / Salgado",
+"category": "padaria",
+"file": "dumpling",
+"keywords": [
+"pastel",
+"salgado",
+"dumpling"
+]
+},
+"burrito": {
+"id": "burrito",
+"label": "Wrap / Panqueca Salgada",
+"category": "padaria",
+"file": "burrito",
+"keywords": [
+"wrap",
+"panqueca",
+"salgada",
+"burrito"
+]
+},
+"falafel": {
+"id": "falafel",
+"label": "Bolinho / Salgado",
+"category": "padaria",
+"file": "falafel",
+"keywords": [
+"bolinho",
+"salgado",
+"falafel"
+]
+},
+"stuffed_bread": {
+"id": "stuffed_bread",
+"label": "Esfiha / Pão Recheado",
+"category": "padaria",
+"file": "stuffed_flatbread",
+"keywords": [
+"esfiha",
+"pao",
+"recheado",
+"stuffed bread"
+]
+},
+"lollipop": {
+"id": "lollipop",
+"label": "Pirulito / Doce",
+"category": "padaria",
+"file": "lollipop",
+"keywords": [
+"pirulito",
+"doce",
+"lollipop"
+]
+},
+"custard": {
+"id": "custard",
+"label": "Pudim / Sobremesa",
+"category": "padaria",
+"file": "custard",
+"keywords": [
+"pudim",
+"sobremesa",
+"custard"
+]
+},
+"curry": {
+"id": "curry",
+"label": "Tempero / Prato Pronto",
+"category": "mercearia",
+"file": "curry_rice",
+"keywords": [
+"tempero",
+"prato",
+"pronto",
+"curry"
+]
+},
+"rice_cracker": {
+"id": "rice_cracker",
+"label": "Biscoito de Arroz",
+"category": "mercearia",
+"file": "rice_cracker",
+"keywords": [
+"biscoito",
+"de",
+"arroz",
+"rice cracker"
+]
+},
+"sushi": {
+"id": "sushi",
+"label": "Sushi / Oriental",
+"category": "mercearia",
+"file": "sushi",
+"keywords": [
+"sushi",
+"oriental"
+]
+},
+"bento": {
+"id": "bento",
+"label": "Marmita / Refeição",
+"category": "mercearia",
+"file": "bento_box",
+"keywords": [
+"marmita",
+"refeicao",
+"bento"
+]
+},
+"mate": {
+"id": "mate",
+"label": "Chimarrão / Tereré",
+"category": "bebidas",
+"file": "mate",
+"keywords": [
+"chimarrao",
+"terere",
+"mate"
+]
+},
+"tropical_drink": {
+"id": "tropical_drink",
+"label": "Suco Tropical / Drink",
+"category": "bebidas",
+"file": "tropical_drink",
+"keywords": [
+"suco",
+"tropical",
+"drink",
+"tropical drink"
+]
+},
+"teapot": {
+"id": "teapot",
+"label": "Bule / Chá",
+"category": "bebidas",
+"file": "teapot",
+"keywords": [
+"bule",
+"cha",
+"teapot"
+]
+},
+"tumbler": {
+"id": "tumbler",
+"label": "Whisky / Destilado",
+"category": "bebidas",
+"file": "tumbler_glass",
+"keywords": [
+"whisky",
+"destilado",
+"tumbler"
+]
+},
+"plate": {
+"id": "plate",
+"label": "Prato / Descartável",
+"category": "embalagens",
+"file": "fork_and_knife_with_plate",
+"keywords": [
+"prato",
+"descartavel",
+"plate"
+]
+},
+"chopsticks": {
+"id": "chopsticks",
+"label": "Hashi / Palito",
+"category": "embalagens",
+"file": "chopsticks",
+"keywords": [
+"hashi",
+"palito",
+"chopsticks"
+]
+},
+"paperclip": {
+"id": "paperclip",
+"label": "Clipe / Fecho",
+"category": "embalagens",
+"file": "paperclip",
+"keywords": [
+"clipe",
+"fecho",
+"paperclip"
+]
+},
+"pill": {
+"id": "pill",
+"label": "Remédio / Farmácia",
+"category": "higiene",
+"file": "pill",
+"keywords": [
+"remedio",
+"farmacia",
+"pill"
+]
+},
+"lotion": {
+"id": "lotion",
+"label": "Hidratante / Creme",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"hidratante",
+"creme",
+"lotion"
+]
+},
+"scissors": {
+"id": "scissors",
+"label": "Tesoura / Acessório",
+"category": "outros",
+"file": "scissors",
+"keywords": [
+"tesoura",
+"acessorio",
+"scissors"
+]
+},
+"key": {
+"id": "key",
+"label": "Chave / Cadeado",
+"category": "outros",
+"file": "key",
+"keywords": [
+"chave",
+"cadeado",
+"key"
+]
+},
+"box_gift": {
+"id": "box_gift",
+"label": "Caixa / Presente",
+"category": "embalagens",
+"file": "wrapped_gift",
+"keywords": [
+"caixa",
+"presente",
+"box gift"
+]
+},
+"chicken_drumstick": {
+"id": "chicken_drumstick",
+"label": "Coxa / Sobrecoxa de Frango",
+"category": "carnes",
+"file": "poultry_leg",
+"keywords": [
+"coxa",
+"sobrecoxa",
+"de",
+"frango",
+"coxa de frango",
+"drumstick",
+"chicken drumstick"
+]
+},
+"papaya": {
+"id": "papaya",
+"label": "Mamão / Papaia",
+"category": "frutas",
+"file": "papaya",
+"keywords": [
+"mamao",
+"papaia",
+"formosa",
+"papaya"
+]
+},
+"passionfruit": {
+"id": "passionfruit",
+"label": "Maracujá",
+"category": "frutas",
+"file": "passionfruit",
+"keywords": [
+"maracuja",
+"passion fruit",
+"passionfruit"
+]
+},
+"guava": {
+"id": "guava",
+"label": "Goiaba",
+"category": "frutas",
+"file": "guava",
+"keywords": [
+"goiaba",
+"guava"
+]
+},
+"cashew": {
+"id": "cashew",
+"label": "Caju",
+"category": "frutas",
+"file": "cashew",
+"keywords": [
+"caju",
+"castanha de caju",
+"cashew"
+]
+},
+"pumpkin": {
+"id": "pumpkin",
+"label": "Abóbora / Moranga",
+"category": "verduras",
+"file": "pumpkin",
+"keywords": [
+"abobora",
+"moranga",
+"cabotia",
+"pumpkin"
+]
+},
+"beet": {
+"id": "beet",
+"label": "Beterraba",
+"category": "verduras",
+"file": "beet",
+"keywords": [
+"beterraba",
+"beet"
+]
+},
+"cassava": {
+"id": "cassava",
+"label": "Mandioca / Aipim / Macaxeira",
+"category": "verduras",
+"file": "cassava",
+"keywords": [
+"mandioca",
+"aipim",
+"macaxeira",
+"cassava"
+]
+},
+"cabbage": {
+"id": "cabbage",
+"label": "Repolho / Couve",
+"category": "verduras",
+"file": "cabbage",
+"keywords": [
+"repolho",
+"couve",
+"cabbage"
+]
+},
+"cilantro": {
+"id": "cilantro",
+"label": "Cheiro-Verde / Coentro / Salsinha",
+"category": "verduras",
+"file": "herb",
+"keywords": [
+"cheiro",
+"verde",
+"coentro",
+"salsinha",
+"cheiro verde",
+"cebolinha",
+"tempero verde",
+"cilantro"
+]
+},
+"picanha": {
+"id": "picanha",
+"label": "Picanha / Alcatra / Peça Bovina",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"picanha",
+"alcatra",
+"peca",
+"bovina",
+"contrafile",
+"churrasco",
+"steak"
+]
+},
+"ground_beef": {
+"id": "ground_beef",
+"label": "Carne Moída",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"carne",
+"moida",
+"carne moida",
+"patinho moido",
+"acem moido",
+"ground beef"
+]
+},
+"chicken_breast": {
+"id": "chicken_breast",
+"label": "Peito de Frango / Filé",
+"category": "carnes",
+"file": "poultry_leg",
+"keywords": [
+"peito",
+"de",
+"frango",
+"file",
+"peito de frango",
+"file de frango",
+"sassami",
+"chicken breast"
+]
+},
+"chicken_wing": {
+"id": "chicken_wing",
+"label": "Asinha de Frango / Tulipa",
+"category": "carnes",
+"file": "poultry_leg",
+"keywords": [
+"asinha",
+"de",
+"frango",
+"tulipa",
+"asa",
+"meio da asa",
+"wing",
+"chicken wing"
+]
+},
+"pork": {
+"id": "pork",
+"label": "Carne Suína / Bisteca / Costela",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"carne",
+"suina",
+"bisteca",
+"costela",
+"porco",
+"suino",
+"lombo",
+"pernil",
+"costelinha",
+"pork"
+]
+},
+"fish_fillet": {
+"id": "fish_fillet",
+"label": "Filé de Peixe / Tilápia",
+"category": "carnes",
+"file": "fish",
+"keywords": [
+"file",
+"de",
+"peixe",
+"tilapia",
+"file de peixe",
+"merluza",
+"pangasius",
+"fish fillet"
+]
+},
+"salmon": {
+"id": "salmon",
+"label": "Salmão / Posta",
+"category": "carnes",
+"file": "fish",
+"keywords": [
+"salmao",
+"posta",
+"salmon"
+]
+},
+"mozzarella": {
+"id": "mozzarella",
+"label": "Queijo Muçarela (Peça / Fatiado)",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"mucarela",
+"peca",
+"fatiado",
+"mussarela",
+"queijo mussarela",
+"mozzarella"
+]
+},
+"coalho": {
+"id": "coalho",
+"label": "Queijo Coalho (Espeto / Branco)",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"coalho",
+"espeto",
+"branco",
+"queijo coalho",
+"espetinho"
+]
+},
+"cheddar": {
+"id": "cheddar",
+"label": "Queijo Cheddar",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"cheddar",
+"queijo cheddar"
+]
+},
+"minas_cheese": {
+"id": "minas_cheese",
+"label": "Queijo Minas / Ricota",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"minas",
+"ricota",
+"queijo minas",
+"frescal",
+"minas cheese"
+]
+},
+"milk_box": {
+"id": "milk_box",
+"label": "Leite em Caixa (UHT)",
+"category": "frios",
+"file": "beverage_box",
+"keywords": [
+"leite",
+"em",
+"caixa",
+"uht",
+"leite caixa",
+"integral",
+"desnatado",
+"milk",
+"milk box"
+]
+},
+"milk_bag": {
+"id": "milk_bag",
+"label": "Leite em Saquinho / Bolsa",
+"category": "frios",
+"file": "baby_bottle",
+"keywords": [
+"leite",
+"em",
+"saquinho",
+"bolsa",
+"leite saquinho",
+"leite bolsa",
+"leite barriga mole",
+"leite tipo c",
+"milk bag"
+]
+},
+"milk_powder": {
+"id": "milk_powder",
+"label": "Leite em Pó (Lata)",
+"category": "frios",
+"file": "jar",
+"keywords": [
+"leite",
+"em",
+"po",
+"lata",
+"leite em po",
+"leite po",
+"ninho",
+"molico",
+"milk powder"
+]
+},
+"plum": {
+"id": "plum",
+"label": "Ameixa",
+"category": "frutas",
+"file": "plum",
+"keywords": [
+"ameixa",
+"plum"
+]
+},
+"persimmon": {
+"id": "persimmon",
+"label": "Caqui",
+"category": "frutas",
+"file": "persimmon",
+"keywords": [
+"caqui",
+"persimmon"
+]
+},
+"fig": {
+"id": "fig",
+"label": "Figo",
+"category": "frutas",
+"file": "fig",
+"keywords": [
+"figo",
+"fig"
+]
+},
+"starfruit": {
+"id": "starfruit",
+"label": "Carambola",
+"category": "frutas",
+"file": "starfruit",
+"keywords": [
+"carambola",
+"starfruit"
+]
+},
+"pitaya": {
+"id": "pitaya",
+"label": "Pitaya / Fruta do Dragão",
+"category": "frutas",
+"file": "pitaya",
+"keywords": [
+"pitaya",
+"fruta",
+"do",
+"dragao",
+"dragon fruit"
+]
+},
+"soursop": {
+"id": "soursop",
+"label": "Graviola",
+"category": "frutas",
+"file": "soursop",
+"keywords": [
+"graviola",
+"soursop"
+]
+},
+"sugar_apple": {
+"id": "sugar_apple",
+"label": "Ata / Pinha / Fruta-do-Conde",
+"category": "frutas",
+"file": "sugar_apple",
+"keywords": [
+"ata",
+"pinha",
+"fruta",
+"do",
+"conde",
+"fruta do conde",
+"atemoia",
+"sugar apple"
+]
+},
+"jabuticaba": {
+"id": "jabuticaba",
+"label": "Jabuticaba",
+"category": "frutas",
+"file": "jabuticaba",
+"keywords": [
+"jabuticaba",
+"jaboticaba"
+]
+},
+"acai": {
+"id": "acai",
+"label": "Açaí (Fruta / Polpa)",
+"category": "frutas",
+"file": "acai",
+"keywords": [
+"acai",
+"fruta",
+"polpa",
+"açaí",
+"polpa de acai"
+]
+},
+"acerola": {
+"id": "acerola",
+"label": "Acerola",
+"category": "frutas",
+"file": "acerola",
+"keywords": [
+"acerola",
+"pitanga"
+]
+},
+"blackberry": {
+"id": "blackberry",
+"label": "Amora",
+"category": "frutas",
+"file": "blackberry",
+"keywords": [
+"amora",
+"framboesa",
+"blackberry",
+"raspberry"
+]
+},
+"pomegranate": {
+"id": "pomegranate",
+"label": "Romã",
+"category": "frutas",
+"file": "pomegranate",
+"keywords": [
+"roma",
+"romã",
+"pomegranate"
+]
+},
+"apricot": {
+"id": "apricot",
+"label": "Damasco / Nectarina",
+"category": "frutas",
+"file": "apricot",
+"keywords": [
+"damasco",
+"nectarina",
+"apricot"
+]
+},
+"lychee": {
+"id": "lychee",
+"label": "Lichia",
+"category": "frutas",
+"file": "lychee",
+"keywords": [
+"lichia",
+"lychee"
+]
+},
+"jackfruit": {
+"id": "jackfruit",
+"label": "Jaca",
+"category": "frutas",
+"file": "jackfruit",
+"keywords": [
+"jaca",
+"jackfruit"
+]
+},
+"tangerine": {
+"id": "tangerine",
+"label": "Mexerica / Ponkan / Bergamota",
+"category": "frutas",
+"file": "tangerine",
+"keywords": [
+"mexerica",
+"ponkan",
+"bergamota",
+"tangerina",
+"tangerine"
+]
+},
+"tamarind": {
+"id": "tamarind",
+"label": "Tamarindo",
+"category": "frutas",
+"file": "tamarind",
+"keywords": [
+"tamarindo",
+"tamarind"
+]
+},
+"cupuacu": {
+"id": "cupuacu",
+"label": "Cupuaçu",
+"category": "frutas",
+"file": "cupuacu",
+"keywords": [
+"cupuacu",
+"cupuaçu"
+]
+},
+"cocoa": {
+"id": "cocoa",
+"label": "Cacau",
+"category": "frutas",
+"file": "cocoa",
+"keywords": [
+"cacau",
+"cocoa"
+]
+},
+"umbu": {
+"id": "umbu",
+"label": "Umbu / Caja / Siriguela",
+"category": "frutas",
+"file": "umbu",
+"keywords": [
+"umbu",
+"caja",
+"siriguela",
+"seriguela"
+]
+},
+"raspberry": {
+"id": "raspberry",
+"label": "Framboesa",
+"category": "frutas",
+"file": "raspberry",
+"keywords": [
+"framboesa",
+"raspberry"
+]
+},
+"raisin": {
+"id": "raisin",
+"label": "Uva Passa",
+"category": "frutas",
+"file": "raisin",
+"keywords": [
+"uva",
+"passa",
+"uva passa",
+"passas",
+"raisin"
+]
+},
+"fruit_mix": {
+"id": "fruit_mix",
+"label": "Salada de Frutas / Mix",
+"category": "frutas",
+"file": "fruit_mix",
+"keywords": [
+"salada",
+"de",
+"frutas",
+"mix",
+"salada de frutas",
+"fruit mix"
+]
+},
+"zucchini": {
+"id": "zucchini",
+"label": "Abobrinha",
+"category": "verduras",
+"file": "zucchini",
+"keywords": [
+"abobrinha",
+"italiana",
+"zucchini"
+]
+},
+"chayote": {
+"id": "chayote",
+"label": "Chuchu",
+"category": "verduras",
+"file": "chayote",
+"keywords": [
+"chuchu",
+"chayote"
+]
+},
+"cauliflower": {
+"id": "cauliflower",
+"label": "Couve-Flor",
+"category": "verduras",
+"file": "cauliflower",
+"keywords": [
+"couve",
+"flor",
+"couve flor",
+"couve-flor",
+"cauliflower"
+]
+},
+"spinach": {
+"id": "spinach",
+"label": "Espinafre",
+"category": "verduras",
+"file": "leafy_green",
+"keywords": [
+"espinafre",
+"spinach"
+]
+},
+"watercress": {
+"id": "watercress",
+"label": "Agrião",
+"category": "verduras",
+"file": "herb",
+"keywords": [
+"agriao",
+"agrião",
+"watercress"
+]
+},
+"arugula": {
+"id": "arugula",
+"label": "Rúcula",
+"category": "verduras",
+"file": "herb",
+"keywords": [
+"rucula",
+"rúcula",
+"arugula"
+]
+},
+"chicory": {
+"id": "chicory",
+"label": "Almeirão / Chicória / Escarola",
+"category": "verduras",
+"file": "leafy_green",
+"keywords": [
+"almeirao",
+"chicoria",
+"escarola",
+"chicory"
+]
+},
+"okra": {
+"id": "okra",
+"label": "Quiabo / Vagem",
+"category": "verduras",
+"file": "okra",
+"keywords": [
+"quiabo",
+"vagem",
+"okra"
+]
+},
+"jilo": {
+"id": "jilo",
+"label": "Jiló / Maxixe",
+"category": "verduras",
+"file": "jilo",
+"keywords": [
+"jilo",
+"maxixe",
+"jiló"
+]
+},
+"radish": {
+"id": "radish",
+"label": "Rabanete",
+"category": "verduras",
+"file": "radish",
+"keywords": [
+"rabanete",
+"radish"
+]
+},
+"turnip": {
+"id": "turnip",
+"label": "Nabo / Inhame",
+"category": "verduras",
+"file": "turnip",
+"keywords": [
+"nabo",
+"inhame",
+"cara",
+"turnip"
+]
+},
+"mandioquinha": {
+"id": "mandioquinha",
+"label": "Mandioquinha / Batata-Baroa",
+"category": "verduras",
+"file": "mandioquinha",
+"keywords": [
+"mandioquinha",
+"batata",
+"baroa",
+"batata baroa"
+]
+},
+"leek": {
+"id": "leek",
+"label": "Alho-Poró / Cebolinha",
+"category": "verduras",
+"file": "leek",
+"keywords": [
+"alho",
+"poro",
+"cebolinha",
+"alho poro",
+"leek"
+]
+},
+"celery": {
+"id": "celery",
+"label": "Aipo / Salsão",
+"category": "verduras",
+"file": "celery",
+"keywords": [
+"aipo",
+"salsao",
+"celery"
+]
+},
+"asparagus": {
+"id": "asparagus",
+"label": "Aspargo",
+"category": "verduras",
+"file": "asparagus",
+"keywords": [
+"aspargo",
+"asparagus"
+]
+},
+"heart_of_palm": {
+"id": "heart_of_palm",
+"label": "Palmito",
+"category": "verduras",
+"file": "heart_of_palm",
+"keywords": [
+"palmito",
+"pupunha",
+"heart of palm"
+]
+},
+"red_cabbage": {
+"id": "red_cabbage",
+"label": "Repolho Roxo",
+"category": "verduras",
+"file": "red_cabbage",
+"keywords": [
+"repolho",
+"roxo",
+"repolho roxo",
+"red cabbage"
+]
+},
+"alcatra": {
+"id": "alcatra",
+"label": "Alcatra / Contrafilé",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"alcatra",
+"contrafile",
+"bife"
+]
+},
+"filet_mignon": {
+"id": "filet_mignon",
+"label": "Filé Mignon",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"file",
+"mignon",
+"file mignon",
+"medalhao",
+"filet mignon"
+]
+},
+"fraldinha": {
+"id": "fraldinha",
+"label": "Fraldinha / Maminha",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"fraldinha",
+"maminha"
+]
+},
+"acem": {
+"id": "acem",
+"label": "Acém / Paleta / Músculo",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"acem",
+"paleta",
+"musculo",
+"carne de panela"
+]
+},
+"patinho": {
+"id": "patinho",
+"label": "Patinho / Coxão Mole / Duro",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"patinho",
+"coxao",
+"mole",
+"duro",
+"coxao mole",
+"coxao duro",
+"lagarto"
+]
+},
+"cupim": {
+"id": "cupim",
+"label": "Cupim / Costela Bovina",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"cupim",
+"costela",
+"bovina",
+"ponta de agulha"
+]
+},
+"carne_seca": {
+"id": "carne_seca",
+"label": "Carne Seca / Charque / Jabá",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"carne",
+"seca",
+"charque",
+"jaba",
+"carne seca",
+"carne de sol"
+]
+},
+"chicken_heart": {
+"id": "chicken_heart",
+"label": "Coração de Frango",
+"category": "carnes",
+"file": "poultry_leg",
+"keywords": [
+"coracao",
+"de",
+"frango",
+"coracao de frango",
+"coracaozinho",
+"miudos",
+"chicken heart"
+]
+},
+"chicken_passarinho": {
+"id": "chicken_passarinho",
+"label": "Frango a Passarinho",
+"category": "carnes",
+"file": "poultry_leg",
+"keywords": [
+"frango",
+"a",
+"passarinho",
+"frango a passarinho",
+"chicken passarinho"
+]
+},
+"sassami": {
+"id": "sassami",
+"label": "Sassami / Filezinho de Frango",
+"category": "carnes",
+"file": "poultry_leg",
+"keywords": [
+"sassami",
+"filezinho",
+"de",
+"frango",
+"tiras de frango"
+]
+},
+"lombo": {
+"id": "lombo",
+"label": "Lombo Suíno",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"lombo",
+"suino",
+"copa lombo"
+]
+},
+"pernil": {
+"id": "pernil",
+"label": "Pernil Suíno",
+"category": "carnes",
+"file": "cut_of_meat",
+"keywords": [
+"pernil",
+"suino",
+"porco"
+]
+},
+"costelinha": {
+"id": "costelinha",
+"label": "Costelinha Suína",
+"category": "carnes",
+"file": "meat_on_bone",
+"keywords": [
+"costelinha",
+"suina",
+"costelinha de porco"
+]
+},
+"calabresa": {
+"id": "calabresa",
+"label": "Linguiça Calabresa / Paio",
+"category": "carnes",
+"file": "hot_dog",
+"keywords": [
+"linguica",
+"calabresa",
+"paio",
+"linguica calabresa"
+]
+},
+"toscana": {
+"id": "toscana",
+"label": "Linguiça Toscana",
+"category": "carnes",
+"file": "hot_dog",
+"keywords": [
+"linguica",
+"toscana",
+"linguica toscana",
+"churrasco"
+]
+},
+"turkey": {
+"id": "turkey",
+"label": "Peru / Chester / Ave Natalina",
+"category": "carnes",
+"file": "turkey",
+"keywords": [
+"peru",
+"chester",
+"ave",
+"natalina",
+"turkey"
+]
+},
+"cod_fish": {
+"id": "cod_fish",
+"label": "Bacalhau / Peixe Salgado",
+"category": "carnes",
+"file": "fish",
+"keywords": [
+"bacalhau",
+"peixe",
+"salgado",
+"peixe salgado",
+"cod fish"
+]
+},
+"queijo_prato": {
+"id": "queijo_prato",
+"label": "Queijo Prato (Fatiado)",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"prato",
+"fatiado",
+"queijo prato"
+]
+},
+"parmesan": {
+"id": "parmesan",
+"label": "Queijo Parmesão (Peça / Ralado)",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"parmesao",
+"peca",
+"ralado",
+"parmesão",
+"queijo ralado",
+"parmesan"
+]
+},
+"provolone": {
+"id": "provolone",
+"label": "Queijo Provolone",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"provolone",
+"defumado"
+]
+},
+"gorgonzola": {
+"id": "gorgonzola",
+"label": "Queijo Gorgonzola / Azul",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"gorgonzola",
+"azul",
+"queijo azul",
+"roquefort"
+]
+},
+"brie": {
+"id": "brie",
+"label": "Queijo Brie / Camembert",
+"category": "frios",
+"file": "cheese_wedge",
+"keywords": [
+"queijo",
+"brie",
+"camembert"
+]
+},
+"requeijao_copo": {
+"id": "requeijao_copo",
+"label": "Requeijão Cremoso (Copo)",
+"category": "frios",
+"file": "jar",
+"keywords": [
+"requeijao",
+"cremoso",
+"copo",
+"requeijão",
+"requeijao copo"
+]
+},
+"catupiry": {
+"id": "catupiry",
+"label": "Requeijão Bisnaga / Catupiry",
+"category": "frios",
+"file": "fondue",
+"keywords": [
+"requeijao",
+"bisnaga",
+"catupiry",
+"requeijao culinario"
+]
+},
+"cream_cheese": {
+"id": "cream_cheese",
+"label": "Cream Cheese",
+"category": "frios",
+"file": "butter",
+"keywords": [
+"cream",
+"cheese",
+"cream cheese",
+"creme de ricota"
+]
+},
+"skimmed_milk": {
+"id": "skimmed_milk",
+"label": "Leite Desnatado / Semidesnatado",
+"category": "frios",
+"file": "glass_of_milk",
+"keywords": [
+"leite",
+"desnatado",
+"semidesnatado",
+"leite desnatado",
+"skimmed milk"
+]
+},
+"lactose_free_milk": {
+"id": "lactose_free_milk",
+"label": "Leite Zero Lactose",
+"category": "frios",
+"file": "glass_of_milk",
+"keywords": [
+"leite",
+"zero",
+"lactose",
+"sem lactose",
+"zero lactose",
+"lactose free milk"
+]
+},
+"fermented_milk": {
+"id": "fermented_milk",
+"label": "Leite Fermentado (Yakult)",
+"category": "frios",
+"file": "glass_of_milk",
+"keywords": [
+"leite",
+"fermentado",
+"yakult",
+"leite fermentado",
+"chamyto",
+"fermented milk"
+]
+},
+"chocolate_milk": {
+"id": "chocolate_milk",
+"label": "Achocolatado (Toddy / Nescau)",
+"category": "frios",
+"file": "beverage_box",
+"keywords": [
+"achocolatado",
+"toddy",
+"nescau",
+"toddynho",
+"bebida lactea",
+"chocolate milk"
+]
+},
+"whipped_cream": {
+"id": "whipped_cream",
+"label": "Nata / Chantilly",
+"category": "frios",
+"file": "soft_ice_cream",
+"keywords": [
+"nata",
+"chantilly",
+"creme fresco",
+"whipped cream"
+]
+},
+"turkey_breast": {
+"id": "turkey_breast",
+"label": "Peito de Peru / Blanquet",
+"category": "frios",
+"file": "bacon",
+"keywords": [
+"peito",
+"de",
+"peru",
+"blanquet",
+"peito de peru",
+"frios",
+"turkey breast"
+]
+},
+"salami": {
+"id": "salami",
+"label": "Salame Italiano",
+"category": "frios",
+"file": "cut_of_meat",
+"keywords": [
+"salame",
+"italiano",
+"peperoni",
+"copa",
+"salami"
+]
+},
+"mortadella": {
+"id": "mortadella",
+"label": "Mortadela",
+"category": "frios",
+"file": "cut_of_meat",
+"keywords": [
+"mortadela",
+"frios",
+"mortadella"
+]
+},
+"pao_queijo": {
+"id": "pao_queijo",
+"label": "Pão de Queijo",
+"category": "padaria",
+"file": "pao_queijo",
+"keywords": [
+"pao",
+"de",
+"queijo",
+"pao de queijo",
+"pão de queijo",
+"pao queijo"
+]
+},
+"coxinha": {
+"id": "coxinha",
+"label": "Coxinha / Salgado Frito",
+"category": "padaria",
+"file": "coxinha",
+"keywords": [
+"coxinha",
+"salgado",
+"frito",
+"risoles",
+"kibe"
+]
+},
+"empada": {
+"id": "empada",
+"label": "Empada / Empadão",
+"category": "padaria",
+"file": "empada",
+"keywords": [
+"empada",
+"empadao",
+"torta salgada"
+]
+},
+"toast": {
+"id": "toast",
+"label": "Torrada / Pão Torrado",
+"category": "padaria",
+"file": "bread",
+"keywords": [
+"torrada",
+"pao",
+"torrado",
+"toast"
+]
+},
+"oats": {
+"id": "oats",
+"label": "Aveia / Granola",
+"category": "padaria",
+"file": "bowl_with_spoon",
+"keywords": [
+"aveia",
+"granola",
+"cereal",
+"oats"
+]
+},
+"yeast": {
+"id": "yeast",
+"label": "Fermento Biológico / Químico",
+"category": "padaria",
+"file": "jar",
+"keywords": [
+"fermento",
+"biologico",
+"quimico",
+"po royal",
+"yeast"
+]
+},
+"cocoa_powder": {
+"id": "cocoa_powder",
+"label": "Chocolate em Pó / Cacau",
+"category": "padaria",
+"file": "chocolate_bar",
+"keywords": [
+"chocolate",
+"em",
+"po",
+"cacau",
+"chocolate em po",
+"nescau",
+"cocoa powder"
+]
+},
+"shredded_coconut": {
+"id": "shredded_coconut",
+"label": "Coco Ralado",
+"category": "padaria",
+"file": "coconut",
+"keywords": [
+"coco",
+"ralado",
+"coco ralado",
+"shredded coconut"
+]
+},
+"sprinkles": {
+"id": "sprinkles",
+"label": "Granulado / Confeitos",
+"category": "padaria",
+"file": "cupcake",
+"keywords": [
+"granulado",
+"confeitos",
+"confeito",
+"chantilly",
+"sprinkles"
+]
+},
+"gelatin": {
+"id": "gelatin",
+"label": "Gelatina / Mistura para Bolo",
+"category": "padaria",
+"file": "custard",
+"keywords": [
+"gelatina",
+"mistura",
+"para",
+"bolo",
+"mistura bolo",
+"gelatin"
+]
+},
+"olive_oil": {
+"id": "olive_oil",
+"label": "Azeite de Oliva",
+"category": "mercearia",
+"file": "olive",
+"keywords": [
+"azeite",
+"de",
+"oliva",
+"azeite de oliva",
+"olive oil"
+]
+},
+"vinegar": {
+"id": "vinegar",
+"label": "Vinagre",
+"category": "mercearia",
+"file": "jar",
+"keywords": [
+"vinagre",
+"vinegar"
+]
+},
+"corn_can": {
+"id": "corn_can",
+"label": "Milho Verde / Ervilha (Lata)",
+"category": "mercearia",
+"file": "canned_food",
+"keywords": [
+"milho",
+"verde",
+"ervilha",
+"lata",
+"milho verde",
+"seleta",
+"corn can"
+]
+},
+"olives": {
+"id": "olives",
+"label": "Azeitona (Vidro)",
+"category": "mercearia",
+"file": "olive",
+"keywords": [
+"azeitona",
+"vidro",
+"olives"
+]
+},
+"mayo": {
+"id": "mayo",
+"label": "Maionese",
+"category": "mercearia",
+"file": "jar",
+"keywords": [
+"maionese",
+"hellmanns",
+"mayonnaise",
+"mayo"
+]
+},
+"mustard": {
+"id": "mustard",
+"label": "Mostarda",
+"category": "mercearia",
+"file": "jar",
+"keywords": [
+"mostarda",
+"mustard"
+]
+},
+"soy_sauce": {
+"id": "soy_sauce",
+"label": "Molho Shoyu / Molho Inglês",
+"category": "mercearia",
+"file": "jar",
+"keywords": [
+"molho",
+"shoyu",
+"ingles",
+"molho ingles",
+"molho soja",
+"soy sauce"
+]
+},
+"tapioca": {
+"id": "tapioca",
+"label": "Tapioca / Polvilho",
+"category": "mercearia",
+"file": "pancakes",
+"keywords": [
+"tapioca",
+"polvilho",
+"goma"
+]
+},
+"farofa": {
+"id": "farofa",
+"label": "Farinha de Mandioca / Farofa",
+"category": "mercearia",
+"file": "bowl_with_spoon",
+"keywords": [
+"farinha",
+"de",
+"mandioca",
+"farofa",
+"farinha de mandioca",
+"fuba"
+]
+},
+"broth": {
+"id": "broth",
+"label": "Caldo de Galinha / Carne (Tablete)",
+"category": "mercearia",
+"file": "pot_of_food",
+"keywords": [
+"caldo",
+"de",
+"galinha",
+"carne",
+"tablete",
+"knorr",
+"sazon",
+"tempero",
+"broth"
+]
+},
+"champagne": {
+"id": "champagne",
+"label": "Espumante / Sidra",
+"category": "bebidas",
+"file": "bottle_with_popping_cork",
+"keywords": [
+"espumante",
+"sidra",
+"champanhe",
+"champagne"
+]
+},
+"cocktail": {
+"id": "cocktail",
+"label": "Drink / Coquetel",
+"category": "bebidas",
+"file": "cocktail_glass",
+"keywords": [
+"drink",
+"coquetel",
+"caipirinha",
+"cocktail"
+]
+},
+"sake": {
+"id": "sake",
+"label": "Destilado / Cachaça / Saquê",
+"category": "bebidas",
+"file": "sake",
+"keywords": [
+"destilado",
+"cachaca",
+"saque",
+"sake"
+]
+},
+"cheers": {
+"id": "cheers",
+"label": "Chopp / Cerveja",
+"category": "bebidas",
+"file": "clinking_beer_mugs",
+"keywords": [
+"chopp",
+"cerveja",
+"beer",
+"cheers"
+]
+},
+"sparkling_water": {
+"id": "sparkling_water",
+"label": "Água com Gás",
+"category": "bebidas",
+"file": "droplet",
+"keywords": [
+"agua",
+"com",
+"gas",
+"agua com gas",
+"água com gás",
+"sparkling water"
+]
+},
+"coconut_water": {
+"id": "coconut_water",
+"label": "Água de Coco",
+"category": "bebidas",
+"file": "coconut",
+"keywords": [
+"agua",
+"de",
+"coco",
+"agua de coco",
+"água de coco",
+"coconut water"
+]
+},
+"guarana": {
+"id": "guarana",
+"label": "Guaraná",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"guarana",
+"guaraná",
+"refrigerante"
+]
+},
+"energy_drink": {
+"id": "energy_drink",
+"label": "Energético",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"energetico",
+"energético",
+"red bull",
+"monster",
+"energy drink"
+]
+},
+"isotonic": {
+"id": "isotonic",
+"label": "Isotônico (Gatorade)",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"isotonico",
+"gatorade",
+"powerade",
+"isotonic"
+]
+},
+"orange_juice": {
+"id": "orange_juice",
+"label": "Suco de Laranja",
+"category": "bebidas",
+"file": "beverage_box",
+"keywords": [
+"suco",
+"de",
+"laranja",
+"suco de laranja",
+"orange juice"
+]
+},
+"grape_juice": {
+"id": "grape_juice",
+"label": "Suco de Uva Integral",
+"category": "bebidas",
+"file": "beverage_box",
+"keywords": [
+"suco",
+"de",
+"uva",
+"integral",
+"suco de uva",
+"uva integral",
+"grape juice"
+]
+},
+"lemonade": {
+"id": "lemonade",
+"label": "Limonada / Suco de Limão",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"limonada",
+"suco",
+"de",
+"limao",
+"suco de limao",
+"lemonade"
+]
+},
+"smoothie": {
+"id": "smoothie",
+"label": "Vitamina / Smoothie",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"vitamina",
+"smoothie"
+]
+},
+"soy_milk": {
+"id": "soy_milk",
+"label": "Leite Vegetal (Aveia / Soja)",
+"category": "bebidas",
+"file": "glass_of_milk",
+"keywords": [
+"leite",
+"vegetal",
+"aveia",
+"soja",
+"leite vegetal",
+"leite de aveia",
+"leite de soja",
+"soy milk"
+]
+},
+"iced_coffee": {
+"id": "iced_coffee",
+"label": "Café Gelado",
+"category": "bebidas",
+"file": "cup_with_straw",
+"keywords": [
+"cafe",
+"gelado",
+"cafe gelado",
+"iced coffee"
+]
+},
+"fruit_pulp": {
+"id": "fruit_pulp",
+"label": "Polpa de Fruta Congelada",
+"category": "bebidas",
+"file": "ice",
+"keywords": [
+"polpa",
+"de",
+"fruta",
+"congelada",
+"polpa de fruta",
+"fruit pulp"
+]
+},
+"soda_pack": {
+"id": "soda_pack",
+"label": "Fardo de Refrigerante / Cerveja",
+"category": "bebidas",
+"file": "clinking_beer_mugs",
+"keywords": [
+"fardo",
+"de",
+"refrigerante",
+"cerveja",
+"pack",
+"engradado",
+"soda pack"
+]
+},
+"newspaper": {
+"id": "newspaper",
+"label": "Papel / Embrulho",
+"category": "embalagens",
+"file": "newspaper",
+"keywords": [
+"papel",
+"embrulho",
+"newspaper"
+]
+},
+"styrofoam_box": {
+"id": "styrofoam_box",
+"label": "Marmita de Isopor",
+"category": "embalagens",
+"file": "takeout_box",
+"keywords": [
+"marmita",
+"de",
+"isopor",
+"marmita isopor",
+"embalagem",
+"styrofoam box"
+]
+},
+"aluminum_box": {
+"id": "aluminum_box",
+"label": "Marmita de Alumínio",
+"category": "embalagens",
+"file": "takeout_box",
+"keywords": [
+"marmita",
+"de",
+"aluminio",
+"marmita aluminio",
+"quentinha",
+"aluminum box"
+]
+},
+"kraft_bag": {
+"id": "kraft_bag",
+"label": "Saco Kraft Delivery",
+"category": "embalagens",
+"file": "shopping_bags",
+"keywords": [
+"saco",
+"kraft",
+"delivery",
+"saco kraft",
+"sacola papel",
+"kraft bag"
+]
+},
+"plastic_roll": {
+"id": "plastic_roll",
+"label": "Bobina Saco Plástico",
+"category": "embalagens",
+"file": "roll_of_paper",
+"keywords": [
+"bobina",
+"saco",
+"plastico",
+"saco plastico",
+"saquinho",
+"plastic roll"
+]
+},
+"pvc_film": {
+"id": "pvc_film",
+"label": "Filme PVC / Papel Manteiga",
+"category": "embalagens",
+"file": "roll_of_paper",
+"keywords": [
+"filme",
+"pvc",
+"papel",
+"manteiga",
+"filme pvc",
+"papel manteiga",
+"pvc film"
+]
+},
+"straw": {
+"id": "straw",
+"label": "Canudo Descartável",
+"category": "embalagens",
+"file": "cup_with_straw",
+"keywords": [
+"canudo",
+"descartavel",
+"straw"
+]
+},
+"lid": {
+"id": "lid",
+"label": "Tampa de Copo / Pote",
+"category": "embalagens",
+"file": "jar",
+"keywords": [
+"tampa",
+"de",
+"copo",
+"pote",
+"lid"
+]
+},
+"tray": {
+"id": "tray",
+"label": "Bandeja Descartável",
+"category": "embalagens",
+"file": "fork_and_knife_with_plate",
+"keywords": [
+"bandeja",
+"descartavel",
+"isopor",
+"tray"
+]
+},
+"container": {
+"id": "container",
+"label": "Pote Plástico com Tampa",
+"category": "embalagens",
+"file": "jar",
+"keywords": [
+"pote",
+"plastico",
+"com",
+"tampa",
+"embalagem pote",
+"container"
+]
+},
+"disposable_gloves": {
+"id": "disposable_gloves",
+"label": "Luva Descartável",
+"category": "embalagens",
+"file": "gloves",
+"keywords": [
+"luva",
+"descartavel",
+"luva descartavel",
+"disposable gloves"
+]
+},
+"hairnet": {
+"id": "hairnet",
+"label": "Touca Descartável",
+"category": "embalagens",
+"file": "hairnet",
+"keywords": [
+"touca",
+"descartavel",
+"touca descartavel",
+"hairnet"
+]
+},
+"apron": {
+"id": "apron",
+"label": "Avental",
+"category": "embalagens",
+"file": "apron",
+"keywords": [
+"avental",
+"apron"
+]
+},
+"toothpick": {
+"id": "toothpick",
+"label": "Palito de Dente / Espeto",
+"category": "embalagens",
+"file": "chopsticks",
+"keywords": [
+"palito",
+"de",
+"dente",
+"espeto",
+"churrasco",
+"toothpick"
+]
+},
+"tape": {
+"id": "tape",
+"label": "Fita Adesiva / Durex",
+"category": "embalagens",
+"file": "roll_of_paper",
+"keywords": [
+"fita",
+"adesiva",
+"durex",
+"fita adesiva",
+"lacre",
+"tape"
+]
+},
+"paper_towel": {
+"id": "paper_towel",
+"label": "Papel Toalha Bobina / Interfolha",
+"category": "embalagens",
+"file": "roll_of_paper",
+"keywords": [
+"papel",
+"toalha",
+"bobina",
+"interfolha",
+"papel toalha",
+"paper towel"
+]
+},
+"burger_paper": {
+"id": "burger_paper",
+"label": "Papel Acoplado / Lanche",
+"category": "embalagens",
+"file": "page_facing_up",
+"keywords": [
+"papel",
+"acoplado",
+"lanche",
+"papel acoplado",
+"papel lanche",
+"burger paper"
+]
+},
+"conditioner": {
+"id": "conditioner",
+"label": "Condicionador / Creme Capilar",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"condicionador",
+"creme",
+"capilar",
+"creme de pentear",
+"conditioner"
+]
+},
+"liquid_soap": {
+"id": "liquid_soap",
+"label": "Sabonete Líquido",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"sabonete",
+"liquido",
+"sabonete liquido",
+"liquid soap"
+]
+},
+"toothbrush": {
+"id": "toothbrush",
+"label": "Escova de Dentes",
+"category": "higiene",
+"file": "toothbrush",
+"keywords": [
+"escova",
+"de",
+"dentes",
+"escova de dente",
+"escova dental",
+"toothbrush"
+]
+},
+"dental_floss": {
+"id": "dental_floss",
+"label": "Fio Dental",
+"category": "higiene",
+"file": "thread",
+"keywords": [
+"fio",
+"dental",
+"fio dental",
+"dental floss"
+]
+},
+"mouthwash": {
+"id": "mouthwash",
+"label": "Enxaguante Bucal",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"enxaguante",
+"bucal",
+"enxaguante bucal",
+"listerine",
+"mouthwash"
+]
+},
+"wet_wipes": {
+"id": "wet_wipes",
+"label": "Lenço Umedecido",
+"category": "higiene",
+"file": "package",
+"keywords": [
+"lenco",
+"umedecido",
+"lenco umedecido",
+"lenço",
+"wet wipes"
+]
+},
+"cotton": {
+"id": "cotton",
+"label": "Algodão / Cotonete",
+"category": "higiene",
+"file": "package",
+"keywords": [
+"algodao",
+"cotonete",
+"hastes",
+"cotton"
+]
+},
+"pads": {
+"id": "pads",
+"label": "Absorvente",
+"category": "higiene",
+"file": "package",
+"keywords": [
+"absorvente",
+"pads"
+]
+},
+"diaper": {
+"id": "diaper",
+"label": "Fralda",
+"category": "higiene",
+"file": "briefs",
+"keywords": [
+"fralda",
+"diaper"
+]
+},
+"sunscreen": {
+"id": "sunscreen",
+"label": "Protetor Solar",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"protetor",
+"solar",
+"protetor solar",
+"filtro solar",
+"sunscreen"
+]
+},
+"repellent": {
+"id": "repellent",
+"label": "Repelente",
+"category": "higiene",
+"file": "mosquito",
+"keywords": [
+"repelente",
+"repellent"
+]
+},
+"hand_sanitizer": {
+"id": "hand_sanitizer",
+"label": "Álcool em Gel 70%",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"alcool",
+"em",
+"gel",
+"70",
+"alcool gel",
+"álcool em gel",
+"alcool 70",
+"hand sanitizer"
+]
+},
+"comb": {
+"id": "comb",
+"label": "Pente / Escova de Cabelo",
+"category": "higiene",
+"file": "hair_pick",
+"keywords": [
+"pente",
+"escova",
+"de",
+"cabelo",
+"escova cabelo",
+"comb"
+]
+},
+"nail_clipper": {
+"id": "nail_clipper",
+"label": "Cortador de Unha / Pinça",
+"category": "higiene",
+"file": "scissors",
+"keywords": [
+"cortador",
+"de",
+"unha",
+"pinca",
+"cortador de unha",
+"nail clipper"
+]
+},
+"mask": {
+"id": "mask",
+"label": "Máscara Descartável",
+"category": "higiene",
+"file": "face_with_medical_mask",
+"keywords": [
+"mascara",
+"descartavel",
+"máscara",
+"mask"
+]
+},
+"perfume": {
+"id": "perfume",
+"label": "Perfume / Colônia",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"perfume",
+"colonia"
+]
+},
+"lip_balm": {
+"id": "lip_balm",
+"label": "Protetor Labial",
+"category": "higiene",
+"file": "lipstick",
+"keywords": [
+"protetor",
+"labial",
+"protetor labial",
+"batom",
+"lip balm"
+]
+},
+"hair_dye": {
+"id": "hair_dye",
+"label": "Tintura / Creme Tratamento",
+"category": "higiene",
+"file": "paintbrush",
+"keywords": [
+"tintura",
+"creme",
+"tratamento",
+"creme tratamento",
+"mascara capilar",
+"hair dye"
+]
+},
+"talc": {
+"id": "talc",
+"label": "Talco",
+"category": "higiene",
+"file": "lotion_bottle",
+"keywords": [
+"talco",
+"talc"
+]
+},
+"bar_soap": {
+"id": "bar_soap",
+"label": "Sabão em Barra",
+"category": "limpeza",
+"file": "soap",
+"keywords": [
+"sabao",
+"em",
+"barra",
+"sabao em barra",
+"sabão em barra",
+"ype",
+"bar soap"
+]
+},
+"laundry_liquid": {
+"id": "laundry_liquid",
+"label": "Sabão Líquido Roupas",
+"category": "limpeza",
+"file": "bubbles",
+"keywords": [
+"sabao",
+"liquido",
+"roupas",
+"sabao liquido",
+"lava roupas",
+"omo",
+"ariel",
+"laundry liquid"
+]
+},
+"softener": {
+"id": "softener",
+"label": "Amaciante de Roupas",
+"category": "limpeza",
+"file": "lotion_bottle",
+"keywords": [
+"amaciante",
+"de",
+"roupas",
+"comfort",
+"downy",
+"softener"
+]
+},
+"stain_remover": {
+"id": "stain_remover",
+"label": "Alvejante Sem Cloro (Vanish)",
+"category": "limpeza",
+"file": "sparkles",
+"keywords": [
+"alvejante",
+"sem",
+"cloro",
+"vanish",
+"tira manchas",
+"stain remover"
+]
+},
+"disinfectant": {
+"id": "disinfectant",
+"label": "Desinfetante",
+"category": "limpeza",
+"file": "sparkles",
+"keywords": [
+"desinfetante",
+"pinho sol",
+"lysoform",
+"disinfectant"
+]
+},
+"multipurpose": {
+"id": "multipurpose",
+"label": "Limpador Multiuso (Veja)",
+"category": "limpeza",
+"file": "sparkles",
+"keywords": [
+"limpador",
+"multiuso",
+"veja",
+"multipurpose"
+]
+},
+"glass_cleaner": {
+"id": "glass_cleaner",
+"label": "Limpa Vidros",
+"category": "limpeza",
+"file": "window",
+"keywords": [
+"limpa",
+"vidros",
+"limpa vidros",
+"vidrex",
+"glass cleaner"
+]
+},
+"degreaser": {
+"id": "degreaser",
+"label": "Desengordurante Cozinha",
+"category": "limpeza",
+"file": "bubbles",
+"keywords": [
+"desengordurante",
+"cozinha",
+"degreaser"
+]
+},
+"furniture_polish": {
+"id": "furniture_polish",
+"label": "Lustra Móveis",
+"category": "limpeza",
+"file": "sparkles",
+"keywords": [
+"lustra",
+"moveis",
+"lustra moveis",
+"peroba",
+"furniture polish"
+]
+},
+"insecticide": {
+"id": "insecticide",
+"label": "Inseticida / Repelente Spray",
+"category": "limpeza",
+"file": "mosquito",
+"keywords": [
+"inseticida",
+"repelente",
+"spray",
+"sbp",
+"baygon",
+"insecticide"
+]
+},
+"floor_cloth": {
+"id": "floor_cloth",
+"label": "Pano de Chão / Microfibra",
+"category": "limpeza",
+"file": "sponge",
+"keywords": [
+"pano",
+"de",
+"chao",
+"microfibra",
+"pano de chao",
+"floor cloth"
+]
+},
+"dish_cloth": {
+"id": "dish_cloth",
+"label": "Pano de Prato / Flanela",
+"category": "limpeza",
+"file": "sponge",
+"keywords": [
+"pano",
+"de",
+"prato",
+"flanela",
+"pano de prato",
+"dish cloth"
+]
+},
+"squeegee": {
+"id": "squeegee",
+"label": "Rodo",
+"category": "limpeza",
+"file": "broom",
+"keywords": [
+"rodo",
+"squeegee"
+]
+},
+"dustpan": {
+"id": "dustpan",
+"label": "Pá de Lixo",
+"category": "limpeza",
+"file": "broom",
+"keywords": [
+"pa",
+"de",
+"lixo",
+"pa de lixo",
+"pá",
+"dustpan"
+]
+},
+"toilet_brush": {
+"id": "toilet_brush",
+"label": "Escova Sanitária",
+"category": "limpeza",
+"file": "toilet",
+"keywords": [
+"escova",
+"sanitaria",
+"escova sanitaria",
+"toilet brush"
+]
+},
+"scrub_brush": {
+"id": "scrub_brush",
+"label": "Escova de Roupa / Limpeza",
+"category": "limpeza",
+"file": "broom",
+"keywords": [
+"escova",
+"de",
+"roupa",
+"limpeza",
+"escova de roupa",
+"scrub brush"
+]
+},
+"clothespin": {
+"id": "clothespin",
+"label": "Pregador de Roupa",
+"category": "limpeza",
+"file": "safety_pin",
+"keywords": [
+"pregador",
+"de",
+"roupa",
+"clothespin"
+]
+},
+"air_freshener": {
+"id": "air_freshener",
+"label": "Purificador de Ar / Odorizador",
+"category": "limpeza",
+"file": "leaf_fluttering_in_wind",
+"keywords": [
+"purificador",
+"de",
+"ar",
+"odorizador",
+"bom ar",
+"air freshener"
+]
+},
+"steel_wool": {
+"id": "steel_wool",
+"label": "Lã de Aço (Bombril)",
+"category": "limpeza",
+"file": "sponge",
+"keywords": [
+"la",
+"de",
+"aco",
+"bombril",
+"la de aco",
+"palha de aco",
+"steel wool"
+]
+},
+"alcohol_clean": {
+"id": "alcohol_clean",
+"label": "Álcool Líquido Limpeza",
+"category": "limpeza",
+"file": "droplet",
+"keywords": [
+"alcool",
+"liquido",
+"limpeza",
+"alcool liquido",
+"álcool limpeza",
+"alcohol clean"
+]
+},
+"wax": {
+"id": "wax",
+"label": "Cera Líquida para Piso",
+"category": "limpeza",
+"file": "sparkles",
+"keywords": [
+"cera",
+"liquida",
+"para",
+"piso",
+"cera piso",
+"wax"
+]
+}
+}
