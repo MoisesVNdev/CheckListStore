@@ -254,13 +254,16 @@
 }
 
 .store-mini {
-  padding: 1px 5px;
-  border-radius: 5px;
+  max-width: 9.5em;
+  padding: 1px 6px;
+  border-radius: 6px;
   background: var(--bg-subtle);
   color: var(--text-secondary);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tag {
