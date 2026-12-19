@@ -721,6 +721,76 @@
   cursor: pointer;
 }
 
+.stock-card-body {
+  /* sem menu de copiar/selecionar texto ao segurar o dedo */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stock-card-icon {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.select-mark {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 99px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--on-accent);
+  animation: pop 0.2s var(--ease);
+}
+
+.stock-card.selected {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--text-primary);
+}
+
+.stock-card.selected .select-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.stock-card.selecting .stock-card-actions {
+  opacity: 0.4;
+}
+
+.pick-bar .btn-danger-solid {
+  flex-shrink: 0;
+  padding: 0 var(--sp-5);
+}
+
+.delete-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.delete-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-weight: 600;
+}
+
+.delete-list-more {
+  padding-left: 40px;
+  color: var(--text-muted);
+  font-weight: 500 !important;
+}
+
 .stock-card-body:active {
   background: var(--bg-subtle);
 }

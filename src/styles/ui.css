@@ -73,6 +73,27 @@
   text-underline-offset: 3px;
 }
 
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 var(--sp-2);
+  margin: -8px calc(var(--sp-2) * -1) -8px 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--accent-text);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.text-btn:active {
+  background: var(--accent-soft);
+}
+
 /* ---------- Cabeçalho ---------- */
 .app-header {
   position: sticky;

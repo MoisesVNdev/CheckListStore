@@ -1,11 +1,26 @@
-import React, { useMemo, useState } from 'react';
-import { ClipboardCheck, Minus, PackageOpen, Plus, Search, ShoppingBag, Sparkles } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import {
+  Check,
+  CheckSquare,
+  ClipboardCheck,
+  Minus,
+  PackageOpen,
+  Plus,
+  Search,
+  ShoppingBag,
+  Sparkles,
+  Trash2,
+  X,
+} from 'lucide-react';
 import { CATEGORIES } from '../data/categories.js';
 import { ProductIcon } from '../data/productIcons.jsx';
 import { getUnitMeta, roundQty } from '../data/units.js';
 import { formatCurrency, formatQty, parseDecimal, toInputDecimal } from '../utils/format.js';
 import { getProductPriceInfo } from '../utils/storage.js';
+import BottomSheet from './ui/BottomSheet.jsx';
 import ChipSelect from './ui/ChipSelect.jsx';
+
+const LONG_PRESS_MS = 450;
 
 const normalizeCat = (c) => (c === 'hortifruti' ? 'verduras' : c);
 
@@ -25,11 +40,17 @@ export default function StockTab({
   onEditProduct,
   onUpdateQty,
   onToggleManualBuy,
+  onDeleteProducts,
   onOpenPresets,
 }) {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [inventoryMode, setInventoryMode] = useState(false);
+  // Seleção múltipla: segurar um card (ou tocar em "Selecionar") liga o modo.
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const press = useRef({ timer: null, x: 0, y: 0, fired: false });
 
   const storeMap = useMemo(() => Object.fromEntries(stores.map((s) => [s.id, s])), [stores]);
 
@@ -68,6 +89,79 @@ export default function StockTab({
         .filter((g) => g.items.length > 0),
     [filtered, effectiveCategory]
   );
+
+  const visibleIds = grouped.flatMap((g) => g.items.map((i) => i.id));
+  const selectedProducts = profileProducts.filter((p) => selectedIds.has(p.id));
+  const allVisibleSelected = visibleIds.length > 0 && visibleIds.every((id) => selectedIds.has(id));
+
+  function startSelection(productId) {
+    setInventoryMode(false);
+    setSelectMode(true);
+    setSelectedIds(new Set(productId ? [productId] : []));
+  }
+
+  function exitSelection() {
+    setSelectMode(false);
+    setSelectedIds(new Set());
+    setConfirmDelete(false);
+  }
+
+  function toggleSelected(productId) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(productId)) next.delete(productId);
+      else next.add(productId);
+      return next;
+    });
+  }
+
+  function toggleAllVisible() {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (allVisibleSelected) visibleIds.forEach((id) => next.delete(id));
+      else visibleIds.forEach((id) => next.add(id));
+      return next;
+    });
+  }
+
+  function cancelPress() {
+    clearTimeout(press.current.timer);
+    press.current.timer = null;
+  }
+
+  function handlePointerDown(e, product) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    cancelPress();
+    press.current.fired = false;
+    press.current.x = e.clientX;
+    press.current.y = e.clientY;
+    press.current.timer = setTimeout(() => {
+      press.current.timer = null;
+      press.current.fired = true;
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (selectMode) toggleSelected(product.id);
+      else startSelection(product.id);
+    }, LONG_PRESS_MS);
+  }
+
+  function handlePointerMove(e) {
+    if (!press.current.timer) return;
+    if (Math.abs(e.clientX - press.current.x) > 10 || Math.abs(e.clientY - press.current.y) > 10) cancelPress();
+  }
+
+  function handleCardClick(product) {
+    if (press.current.fired) {
+      press.current.fired = false; // o toque longo já tratou este clique
+      return;
+    }
+    if (selectMode) toggleSelected(product.id);
+    else onEditProduct(product);
+  }
+
+  function handleBulkDelete() {
+    onDeleteProducts(selectedProducts.map((p) => p.id));
+    exitSelection();
+  }
 
   function adjust(product, delta) {
     onUpdateQty(product.id, Math.max(0, roundQty((product.currentQty || 0) + delta)));
@@ -113,7 +207,10 @@ export default function StockTab({
         <button
           type="button"
           className={`icon-btn filled ${inventoryMode ? 'pressed' : ''}`}
-          onClick={() => setInventoryMode((v) => !v)}
+          onClick={() => {
+            exitSelection();
+            setInventoryMode((v) => !v);
+          }}
           aria-pressed={inventoryMode}
           aria-label="Modo conferência de estoque"
           title="Conferir estoque"
@@ -135,14 +232,26 @@ export default function StockTab({
             Concluir
           </button>
         </div>
+      ) : selectMode ? (
+        <div className="stock-summary">
+          <span>Toque nos produtos para selecionar</span>
+          <button type="button" className="text-btn" onClick={toggleAllVisible}>
+            {allVisibleSelected ? 'Limpar' : 'Selecionar todos'}
+          </button>
+        </div>
       ) : (
         <div className="stock-summary">
           <span>
             <strong>{filtered.length}</strong> {filtered.length === 1 ? 'produto' : 'produtos'}
+            {' · '}
+            <span className={lowCount ? 'low' : 'ok'}>
+              {lowCount ? `${lowCount} abaixo do mínimo` : 'tudo ok'}
+            </span>
           </span>
-          <span className={lowCount ? 'low' : 'ok'}>
-            {lowCount ? `${lowCount} abaixo do mínimo` : 'Tudo acima do mínimo'}
-          </span>
+          <button type="button" className="text-btn" onClick={() => startSelection(null)}>
+            <CheckSquare size={16} />
+            Selecionar
+          </button>
         </div>
       )}
 
@@ -175,16 +284,34 @@ export default function StockTab({
               const store = product.preferredStoreId ? storeMap[product.preferredStoreId] : null;
               const info = getProductPriceInfo(product, settings.priceRefMode, null);
               const fill = product.minQty > 0 ? Math.min(100, (product.currentQty / product.minQty) * 100) : 100;
+              const isSelected = selectedIds.has(product.id);
 
               return (
-                <li key={product.id} className={`stock-card level-${level}`}>
+                <li
+                  key={product.id}
+                  className={`stock-card level-${level} ${selectMode ? 'selecting' : ''} ${isSelected ? 'selected' : ''}`}
+                >
                   <button
                     type="button"
                     className="stock-card-body"
-                    onClick={() => onEditProduct(product)}
-                    aria-label={`Editar ${product.name}`}
+                    onClick={() => handleCardClick(product)}
+                    onPointerDown={(e) => handlePointerDown(e, product)}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={cancelPress}
+                    onPointerLeave={cancelPress}
+                    onPointerCancel={cancelPress}
+                    onContextMenu={(e) => e.preventDefault()}
+                    aria-pressed={selectMode ? isSelected : undefined}
+                    aria-label={selectMode ? `Selecionar ${product.name}` : `Editar ${product.name}`}
                   >
-                    <ProductIcon icon={product.icon} customImage={product.customImage} size={44} />
+                    <span className="stock-card-icon">
+                      <ProductIcon icon={product.icon} customImage={product.customImage} size={44} />
+                      {selectMode && (
+                        <span className="select-mark" aria-hidden="true">
+                          {isSelected && <Check size={14} strokeWidth={3.4} />}
+                        </span>
+                      )}
+                    </span>
                     <span className="shop-card-text">
                       <span className="shop-card-name">{product.name}</span>
                       <span className="shop-card-meta tabular">
@@ -205,7 +332,7 @@ export default function StockTab({
                     </span>
                   </button>
 
-                  <div className="stock-card-actions">
+                  <div className="stock-card-actions" inert={selectMode ? true : undefined}>
                     {inventoryMode ? (
                       <div className="stepper stepper-sm inline">
                         <button type="button" className="stepper-btn" onClick={() => adjust(product, -unitMeta.step)} aria-label={`Diminuir ${product.name}`}>
@@ -261,11 +388,69 @@ export default function StockTab({
         </section>
       ))}
 
-      {!inventoryMode && (
+      {!inventoryMode && !selectMode && (
         <button type="button" className="fab" onClick={onNewProduct}>
           <Plus size={22} strokeWidth={2.6} />
           Produto
         </button>
+      )}
+
+      {selectMode && (
+        <div className="cart-bar pick-bar" role="region" aria-label="Produtos selecionados">
+          <button type="button" className="pick-bar-clear" onClick={exitSelection} aria-label="Sair da seleção">
+            <X size={20} />
+          </button>
+          <div className="cart-bar-totals">
+            <strong className="pick-bar-count tabular">
+              {selectedProducts.length} {selectedProducts.length === 1 ? 'selecionado' : 'selecionados'}
+            </strong>
+          </div>
+          <button
+            type="button"
+            className="btn btn-danger-solid btn-lg"
+            onClick={() => setConfirmDelete(true)}
+            disabled={selectedProducts.length === 0}
+          >
+            <Trash2 size={18} />
+            Excluir
+          </button>
+        </div>
+      )}
+
+      {confirmDelete && selectedProducts.length > 0 && (
+        <BottomSheet
+          title={
+            selectedProducts.length === 1
+              ? 'Excluir 1 produto?'
+              : `Excluir ${selectedProducts.length} produtos?`
+          }
+          subtitle="O histórico de preços deles também será apagado. Não dá para desfazer."
+          icon={<Trash2 size={20} />}
+          onClose={() => setConfirmDelete(false)}
+          footer={
+            <>
+              <button type="button" className="btn btn-secondary btn-lg" onClick={() => setConfirmDelete(false)}>
+                Cancelar
+              </button>
+              <button type="button" className="btn btn-danger-solid btn-lg" onClick={handleBulkDelete}>
+                <Trash2 size={18} />
+                Excluir
+              </button>
+            </>
+          }
+        >
+          <ul className="delete-list">
+            {selectedProducts.slice(0, 8).map((p) => (
+              <li key={p.id}>
+                <ProductIcon icon={p.icon} customImage={p.customImage} size={28} />
+                <span>{p.name}</span>
+              </li>
+            ))}
+            {selectedProducts.length > 8 && (
+              <li className="delete-list-more">e mais {selectedProducts.length - 8}</li>
+            )}
+          </ul>
+        </BottomSheet>
       )}
     </>
   );
