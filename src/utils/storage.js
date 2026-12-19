@@ -27,9 +27,10 @@ export function getDefaultState() {
     receipts: [],
     settings: {
       themeMode: 'light',
-      paletteId: 'esmeralda',
+      paletteId: 'bloco',
       priceRefMode: 'last', // 'last' | 'lowest'
       unifiedShoppingList: false,
+      themeRev: 2,
     },
   };
 }
@@ -57,14 +58,27 @@ export function loadState() {
       products: Array.isArray(parsed.products) ? parsed.products : [],
       cartDraft: parsed.cartDraft && typeof parsed.cartDraft === 'object' ? parsed.cartDraft : {},
       receipts: Array.isArray(parsed.receipts) ? parsed.receipts : [],
-      settings: {
+      settings: migrateSettings({
         ...defaults.settings,
         ...(parsed.settings || {}),
-      },
+      }),
     };
   } catch {
     return getDefaultState();
   }
+}
+
+/**
+ * v1.0: a cor padrão passou a ser o amarelo "Bloco de Notas".
+ * Quem ainda estava na cor padrão antiga (esmeralda) migra uma única vez.
+ */
+export function migrateSettings(settings) {
+  if (settings.themeRev >= 2) return settings;
+  return {
+    ...settings,
+    paletteId: settings.paletteId === 'esmeralda' ? 'bloco' : settings.paletteId,
+    themeRev: 2,
+  };
 }
 
 export function saveState(state) {
@@ -104,10 +118,10 @@ export function parseImportedBackup(jsonText) {
     activeProfileId: profiles.some((p) => p.id === candidate.activeProfileId)
       ? candidate.activeProfileId
       : profiles[0].id,
-    settings: {
+    settings: migrateSettings({
       ...defaults.settings,
       ...(candidate.settings || {}),
-    },
+    }),
   };
 }
 
