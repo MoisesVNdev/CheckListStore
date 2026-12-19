@@ -161,3 +161,11 @@ test('parseDecimal entende vírgula, ponto e valores em reais', async () => {
   assert.equal(toInputDecimal(0.3), '0,3');
   assert.equal(toInputDecimal(2), '2');
 });
+
+test('Compra aceita valores digitados com vírgula (teclado brasileiro)', () => {
+  const r = computePurchaseEntry({ packCount: '3', packSize: '300', packUnit: 'g', pricePerPack: '5,00', productUnit: 'kg' });
+  assert.equal(r.totalPaid, 15);
+  assert.equal(r.addedInProductUnit, 0.9);
+  const r2 = computePurchaseEntry({ packCount: '1,5', packSize: 1, packUnit: 'kg', pricePerPack: '10', productUnit: 'kg' });
+  assert.equal(r2.totalPaid, 15);
+});

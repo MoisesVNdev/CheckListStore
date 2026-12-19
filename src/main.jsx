@@ -7,6 +7,7 @@ import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import './styles/index.css';
 import './styles/ui.css';
+import './styles/lists.css';
 import App from './App.jsx';
 
 if ('serviceWorker' in navigator) {
