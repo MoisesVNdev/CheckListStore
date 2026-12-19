@@ -2,6 +2,16 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v2.0.0 — Ícones 3D (19/12/2026)
+
+### Novo
+- **Todos os 352 ícones de produto agora são 3D**, no estilo do Microsoft Fluent Emoji (licença MIT), no lugar dos desenhos simples. Seus produtos continuam com o mesmo ícone escolhido, só mudou o visual.
+- **48 ícones desenhados do zero** no mesmo estilo para o que o pacote não tem: beterraba, mandioca, mandioquinha, chuchu, couve-flor, quiabo, jiló, rabanete, nabo, alho-poró, aipo, aspargo, palmito, abóbora, repolho (verde e roxo), abobrinha, mamão, maracujá, goiaba, caju, ameixa, caqui, figo, carambola, pitaya, graviola, ata, jabuticaba, açaí, acerola, amora, framboesa, romã, damasco, lichia, jaca, tamarindo, cupuaçu, cacau, umbu, uva passa, salada de frutas, pão de queijo, coxinha, empada, touca e avental.
+- Produtos parecidos (cortes de carne, tipos de queijo) compartilham a mesma imagem; o nome é o que diferencia.
+
+### Melhorou
+- O app ficou bem mais leve: o JavaScript caiu de **1,0 MB para 394 KB**. As imagens ficam guardadas para uso sem internet.
+
 ## v1.2.0 — Acabamento: clareza e conforto de toque (19/12/2026)
 
 ### Mais fácil de entender

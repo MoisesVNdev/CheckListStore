@@ -74,6 +74,7 @@
 | Versão | Tema | Conteúdo principal |
 |---|---|---|
 | **v0.1.0** | Protótipo Gemini | Estado inicial, como recebido (tag de referência) |
+| **v2.0.0** ✅ | Ícones 3D | 352 ícones em Fluent Emoji 3D (171 emojis) + 48 desenhos próprios; JS de 1,0 MB para 394 KB. |
 | **v1.2.0** ✅ | Acabamento | Nomes de mercado no lugar de siglas, botões da gaveta de preço claros, rótulos nos botões soltos, alvos de 44px, texto mínimo 12px, cor única de seleção, FAB que encolhe, fade nas abas, unidades mais usadas primeiro. |
 | **v1.1.0** ✅ | Ajustes de uso | Marcar e confirmar no carrinho (com opção de modo direto), seleção múltipla e exclusão em lote no Estoque, endereço da rede para testar no celular, unidade da calculadora em botões, setas na faixa de categorias. |
 | **v1.0.0** ✅ | Nova base e novo visual | Novo nome; cabeçalho com seletor de perfil e "+" sempre visível; novos cards da lista; novo formulário de produto; escala de espaçamento e tokens; Ajustes, Histórico e Calculadora redesenhados; correções PWA (ícones PNG, offline no 1º acesso, aviso de nova versão, guia de instalação, aviso de memória cheia). **Primeira publicação no GitHub Pages.** |
