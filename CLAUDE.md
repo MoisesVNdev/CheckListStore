@@ -13,7 +13,7 @@ Guia para o Claude (e qualquer IA ou dev) trabalhar neste projeto. Leia também 
 ## Stack
 
 - React 19 + Vite 6 (SPA estática, `base: './'`)
-- `lucide-react` para ícones de interface; 352 ícones de produto embutidos em `src/data/notoIconsData.json`
+- `lucide-react` para ícones de interface; 352 ícones de produto 3D (Fluent Emoji + desenhos próprios) em `public/icons3d/`, listados em `src/data/iconsData.json`
 - Fonte Plus Jakarta Sans embutida via `@fontsource` (nunca usar CDN)
 - Service Worker em `public/sw.js`, manifesto em `public/manifest.webmanifest`
 - Testes com `node --test` em `tests/`

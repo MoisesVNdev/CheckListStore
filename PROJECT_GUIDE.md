@@ -27,7 +27,7 @@ Ele resolve o controle de estoque e compras de pequenos negócios (ex.: lanchone
 - **Tipografia Offline:** Fonte **Plus Jakarta Sans** embutida localmente no bundle via `@fontsource/plus-jakarta-sans` (pesos 400, 500, 600, 700, 800) + `font-variant-numeric: tabular-nums` (`.tabular`) para alinhar preços e quantidades.
 - **Ícones:**
   - UI/Navegação: `lucide-react`.
-  - Produtos: **352 ícones coloridos embutidos** em `src/data/notoIconsData.json` (combinação de Google Noto Color Emoji + SVGs customizados para itens brasileiros), além de upload de foto da galeria do celular (redimensionada em `<canvas>` para `128x128` JPEG).
+  - Produtos: **352 ícones 3D** em `public/icons3d/*.webp` (128 px), listados em `src/data/iconsData.json` (Microsoft Fluent Emoji 3D, licença MIT, + 48 desenhos próprios para itens que o pacote não tem), além de upload de foto da galeria do celular (redimensionada em `<canvas>` para `128x128` JPEG).
 - **Persistência:** `localStorage` sob a chave `liststore_app_state_v1` (dados antigos em `rastro_app_state_v1` são migrados automaticamente) + Exportação/Importação de backup completo em `.json`. Não há backend; tudo roda no aparelho.
 - **Testes:** `node --test` nativo do Node.js em `tests/liststore.test.js` (zero dependências externas).
 
@@ -227,5 +227,5 @@ CheckListStore/
 
 1. **Nunca introduzir dependências que exijam internet em tempo de execução** (CDNs de fonte ou ícones): tudo deve ser embutido no build do Vite para preservar o funcionamento 100% offline no supermercado.
 2. **Manter a compatibilidade mobile-first:** qualquer novo modal, input ou card deve respeitar `font-size >= 16px` nos inputs (iOS), `min-width: 0` em flex/grid e `overflow-wrap: anywhere` em textos dinâmicos.
-3. **Para adicionar novos ícones:** inserir entradas no JSON `src/data/notoIconsData.json` seguindo o schema `{ id, label, category, body, w, h, keywords }` (viewBox `128x128`) e atualizar `ICON_CATALOG.md`.
+3. **Para adicionar novos ícones:** salvar a imagem em `public/icons3d/<arquivo>.webp` (128 px), incluir a entrada em `src/data/iconsData.json` com o schema `{ id, label, category, file, keywords }` e atualizar `ICON_CATALOG.md`. Veja `tools/icones/LEIA-ME.md`.
 4. **Antes de publicar alterações:** sempre rodar `npm test` e `npm run build` para garantir integridade dos cálculos e do bundle estático.

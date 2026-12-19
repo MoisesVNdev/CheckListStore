@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import {
   canConvertUnits,
   computePurchaseEntry,
@@ -109,8 +109,11 @@ test('Massa de dados Demo: 5 mercados, lista extensa e histórico de >= 3 meses'
 });
 
 test('Catálogo de ícones tem >= 340 ícones e >= 30 em cada categoria principal', () => {
-  const icons = JSON.parse(readFileSync(new URL('../src/data/notoIconsData.json', import.meta.url), 'utf8'));
+  const icons = JSON.parse(readFileSync(new URL('../src/data/iconsData.json', import.meta.url), 'utf8'));
   const entries = Object.values(icons);
+  for (const e of entries) {
+    assert.ok(existsSync(new URL(`../public/icons3d/${e.file}.webp`, import.meta.url)), `Imagem faltando para o ícone ${e.id}: ${e.file}.webp`);
+  }
   assert.ok(entries.length >= 340, `Esperado >= 340 ícones, obtido ${entries.length}`);
 
   const counts = {};

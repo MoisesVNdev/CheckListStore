@@ -2,6 +2,8 @@
 
 Total de ícones cadastrados atualmente: **352**
 
+Estilo: **Microsoft Fluent Emoji 3D** (MIT) e 48 desenhos próprios no mesmo estilo. Vários produtos parecidos (ex.: cortes de carne, tipos de queijo) compartilham a mesma imagem; o nome do produto é o que os diferencia. Os dados estão em `src/data/iconsData.json`.
+
 Todos os ícones possuem palavras-chave em **Português e Inglês** para sugestão automática ao digitar o nome do produto.
 
 ## Frutas (45)
