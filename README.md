@@ -19,6 +19,14 @@ npm run dev        # app limpo
 npm run dev:demo   # com dados de demonstração
 npm test           # testes
 npm run build      # gera dist/ (com service worker)
+npm run preview    # serve o build
 ```
+
+### Testar no celular
+`npm run dev`, `npm run dev:demo` e `npm run preview` mostram no terminal um endereço
+como `http://192.168.0.10:5173/`. Com o celular no **mesmo Wi-Fi** do computador, abra esse
+endereço no navegador do celular. Se não abrir, permita o Node.js no Firewall do Windows
+(rede privada). Pela rede local (http) o app não instala nem funciona offline; isso só vale
+depois de publicado (https).
 
 Documentação: [PROJECT_GUIDE.md](PROJECT_GUIDE.md) · Roadmap: [docs/PLANO.md](docs/PLANO.md) · Mudanças: [CHANGELOG.md](CHANGELOG.md)
