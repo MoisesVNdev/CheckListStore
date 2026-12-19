@@ -1,9 +1,9 @@
 ---
 name: react-pwa-frontend
-description: Use ao escrever ou alterar código React, estado, persistência, service worker ou build do Rastro.
+description: Use ao escrever ou alterar código React, estado, persistência, service worker ou build do List Store.
 ---
 
-# Front-end React + PWA offline do Rastro
+# Front-end React + PWA offline do List Store
 
 ## Estado e dados
 - O estado do app é um único objeto em `src/App.jsx` (`useState`), salvo inteiro no `localStorage` a cada mudança. Atualizações sempre imutáveis com `setState((prev) => ...)`.

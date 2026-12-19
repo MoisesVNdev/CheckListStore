@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rastro-pwa-v1';
+const CACHE_NAME = 'list-store-pwa-v1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

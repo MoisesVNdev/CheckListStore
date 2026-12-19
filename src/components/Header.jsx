@@ -22,8 +22,8 @@ export default function Header({
     <header className="app-header">
       <div className="header-top-row">
         <div className="brand-mark">
-          <img src="./icon.svg" alt="Rastro" className="brand-logo" />
-          <span className="brand-title">Rastro</span>
+          <img src="./icon.svg" alt="List Store" className="brand-logo" />
+          <span className="brand-title">List Store</span>
         </div>
 
         <div className="header-actions">

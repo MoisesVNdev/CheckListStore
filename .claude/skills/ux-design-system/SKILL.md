@@ -1,9 +1,9 @@
 ---
 name: ux-design-system
-description: Use ao definir ou mudar cores, tipografia, componentes visuais, estados de tela ou textos da interface do Rastro.
+description: Use ao definir ou mudar cores, tipografia, componentes visuais, estados de tela ou textos da interface do List Store.
 ---
 
-# Design system e UX do Rastro
+# Design system e UX do List Store
 
 ## Cores (60-30-10)
 - 60% `--bg-app` (fundo), 30% `--bg-surface` / `--bg-subtle` (cartões e áreas), 10% `--accent` (ação e destaque).
