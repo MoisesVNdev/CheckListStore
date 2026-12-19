@@ -1,0 +1,229 @@
+# PROJECT GUIDE — Rastro (ChecklistStore)
+
+> **Codinome do Projeto:** `Rastro` (nome temporário; pode ser alterado a qualquer momento).  
+> **Objetivo deste documento:** Servir como referência única de arquitetura, decisões de produto, regras de negócio, estrutura de arquivos e fluxo de desenvolvimento para continuidade humana ou por qualquer outra Inteligência Artificial.
+
+---
+
+## 1. Visão Geral e Propósito
+
+O **Rastro** é um **PWA (Progressive Web App)** estático, **100% offline-first**, projetado para ser hospedado no **GitHub Pages** e instalado em smartphones (Android e iOS/iPhone).
+
+Ele resolve o controle de estoque e compras de pequenos negócios (ex.: lanchonetes, cozinhas, comércios) e residências:
+1. O usuário cadastra seus insumos com **quantidade atual** e **quantidade mínima ideal**.
+2. O aplicativo calcula automaticamente o que precisa ser comprado (`mínimo - atual`) e monta o **checklist de compras**.
+3. No supermercado (mesmo sem internet), o usuário marca os itens colocados no carrinho, informa quantidade/embalagem, preço e supermercado, compara com o preço anterior/menor preço e acompanha o total do carrinho em tempo real.
+4. Ao **Finalizar Compra**, o sistema soma automaticamente o que foi comprado ao estoque atual e salva um **recibo no Histórico**, alimentando a evolução de preços por produto e por supermercado.
+
+---
+
+## 2. Stack Tecnológica e Premissas Obrigatórias
+
+- **Frontend:** React 19 + Vite 6 (SPA estática com `base: './'` em `vite.config.js`).
+- **Offline / PWA:**
+  - `public/manifest.webmanifest` (modo `standalone`, orientação `portrait`, ícones relativos `./icon.svg`).
+  - `public/sw.js` (Service Worker com cache dinâmico de mesma origem para funcionar offline no mercado).
+  - `index.html` com meta tags de PWA para Android e iOS (`apple-mobile-web-app-capable`, `viewport-fit=cover`).
+- **Tipografia Offline:** Fonte **Plus Jakarta Sans** embutida localmente no bundle via `@fontsource/plus-jakarta-sans` (pesos 400, 500, 600, 700, 800) + `font-variant-numeric: tabular-nums` (`.tabular`) para alinhar preços e quantidades.
+- **Ícones:**
+  - UI/Navegação: `lucide-react`.
+  - Produtos: **352 ícones coloridos embutidos** em `src/data/notoIconsData.json` (combinação de Google Noto Color Emoji + SVGs customizados para itens brasileiros), além de upload de foto da galeria do celular (redimensionada em `<canvas>` para `128x128` JPEG).
+- **Persistência:** `localStorage` sob a chave `rastro_app_state_v1` + Exportação/Importação de backup completo em `.json`. Não há backend; tudo roda no aparelho.
+- **Testes:** `node --test` nativo do Node.js em `tests/rastro.test.js` (zero dependências externas).
+
+---
+
+## 3. Decisões de Produto e Regras de Negócio Acordadas
+
+### 3.1. Perfis Dinâmicos (Abas no Topo)
+- O aplicativo nasce por padrão com **apenas 1 perfil: `"Casa"`** (que pode ser renomeado a qualquer momento).
+- O usuário pode criar quantos perfis quiser (ex.: `"Lanchonete"`, `"Trabalho"`, `"Casa da mãe"`, `"Eventos"`), renomear e excluir (desde que reste pelo menos 1 perfil).
+- Cada perfil possui **estoque, lista de compras e histórico independentes**.
+- **Lista de compras unificada (opcional nas Configurações):** Quando ativada, a aba **Compras** reúne os itens faltantes de todos os perfis (exibindo uma etiqueta com o nome do perfil em cada item). Ao finalizar a compra, cada item retorna **para o estoque do seu respectivo perfil**, mantendo os estoques separados.
+
+### 3.2. Supermercados e Siglas
+- Cadastro de supermercados com **Nome** e **Sigla de 2 a 3 letras maiúsculas** (ex.: `AT` para Atacadão, `AS` para Assaí).
+- Barra rolável logo abaixo dos perfis com filtro **`Todos`** + uma aba para cada mercado cadastrado.
+- No cadastro do produto, o mercado preferido é **opcional**. Na hora da compra no mercado, o usuário tem total liberdade para registrar em qual mercado realmente comprou.
+
+### 3.3. Estoque, Inventário Rápido e Listas Modelo
+- Controle de `currentQty` vs. `minQty`.
+- **Modo Inventário Rápido:** Alternável na aba Estoque (`Inventário`), exibe botões `-` / `+` e campo numérico direto para dar baixa rápida no dia a dia.
+- **Adição Manual à Compra (`manualBuy`):** Mesmo que o item esteja acima do mínimo (`currentQty >= minQty`), o usuário pode adicioná-lo manualmente à lista de compras (ex.: promoção ou prevenção).
+- **Listas Iniciais Sugeridas (1 clique):** Em `src/data/presets.js`, modelos *Cesta Básica / Casa* e *Lanchonete / Cozinha* importáveis em qualquer perfil sem duplicar nomes existentes.
+- **Onboarding:** Se o usuário abrir o app sem produtos cadastrados, inicia automaticamente na aba **Estoque** para facilitar a importação ou o primeiro cadastro.
+
+### 3.4. Unidades de Medida, Conversão e Calculadora
+- **14 unidades suportadas** em `src/data/units.js`: `kg`, `g`, `L`, `ml`, `un`, `pct`, `cx`, `fardo`, `dz`, `lata`, `frasco`, `rolo`, `bandeja`, `garrafa`.
+- Troca livre da unidade no cadastro/edição do produto.
+- **Conversão inteligente (`g ↔ kg`, `ml ↔ L`):** Na compra, o usuário pode expandir *"Embalagem diferente"* e informar, por exemplo, `3` embalagens de `300 g` a `R$ 5,00` cada em um produto controlado em `kg` -> o sistema soma `0,9 kg` ao estoque, totaliza `R$ 15,00` e salva o preço normalizado de `R$ 16,67/kg`.
+- **Calculadora de Custo-Benefício (`PriceCompareModal.jsx`):** Acessível pelo ícone de calculadora no cabeçalho para comparar duas embalagens de tamanhos e preços diferentes na hora.
+
+### 3.5. Modo Compra (Checklist no Mercado)
+- **Mini-Resumo no topo:** Quantidade de itens faltantes, itens no carrinho e estimativa total da lista pelos preços de referência.
+- **Abas de Categoria (Corredores):** Barra rolável (`Todas` + categorias com itens). Quando o usuário filtra uma categoria específica e marca o último item pendente dela no carrinho, o sistema **avança automaticamente** para a próxima categoria com pendências.
+- **Cards limpos por padrão:** Mostram Checkbox, Ícone colorido, Nome, `Falta X`, preço de referência + sigla do mercado + seta verde ↓ (baixou) / vermelha ↑ (subiu), e um botão **Preço / Qtd** que abre a gaveta de edição inline sob demanda.
+- **Referência de Preço configurável:** Nas Configurações, alterna entre **Último preço pago** (`last`) ou **Menor preço já registrado** (`lowest`).
+- **Seção recolhida "No carrinho":** Itens marcados descem automaticamente para uma seção recolhida no final da lista.
+- **Barra Flutuante do Carrinho:** Mostra o total atual do carrinho comparado lado a lado com quanto esses mesmos itens custariam na última compra (diferença em `R$` e `%`), mais o botão **Finalizar**.
+- **Exportar para WhatsApp:** Botão **WhatsApp** copia o checklist formatado em texto para a área de transferência.
+
+### 3.6. Histórico e Placar Comparativo
+- **Sub-aba Recibos:** Lista compras finalizadas com data/hora, mercado predominante, total pago e itens expandíveis (com etiqueta do perfil em compras unificadas).
+- **Sub-aba Preços:** Exibe um **Placar por Supermercado** (ranking visual do menor ao maior preço atual entre mercados) seguido pela linha do tempo cronológica com destaque **Menor preço**.
+
+### 3.7. Categorias e Sistema de 352 Ícones Inteligentes
+- **11 Categorias** (`src/data/categories.js`):
+  1. `frutas` — Frutas (45 ícones)
+  2. `verduras` — Verduras e Legumes (40 ícones) *(mantém fallback para dados legados com `hortifruti`)*
+  3. `carnes` — Carnes e Aves (40 ícones)
+  4. `frios` — Frios e Laticínios (31 ícones)
+  5. `padaria` — Padaria e Confeitaria (32 ícones)
+  6. `mercearia` — Mercearia (34 ícones)
+  7. `bebidas` — Bebidas (30 ícones)
+  8. `embalagens` — Embalagens e Descartáveis (30 ícones)
+  9. `higiene` — Higiene Pessoal (30 ícones)
+  10. `limpeza` — Limpeza (30 ícones)
+  11. `outros` — Outros (10 ícones)
+- **Correlação automática pelo nome:** Cada ícone possui `keywords` em Português (com/sem acento) e Inglês. Ao digitar o nome do produto em `ProductModal.jsx`, o sistema ranqueia os ícones compatíveis no topo e pré-seleciona o melhor automaticamente.
+- Lista completa documentada em `ICON_CATALOG.md`.
+
+### 3.8. Design System (60-30-10) e Responsividade Mobile
+- **Proporção 60-30-10** em `src/styles/index.css` e `src/data/themes.js`:
+  - 60%: `--bg-app`
+  - 30%: `--bg-surface` / `--bg-subtle`
+  - 10%: `--accent` (6 paletas selecionáveis: *Esmeralda Mercado, Oceano Limpo, Terracota Bistrô, Oliva Natural, Ameixa Moderna, Grafite Neutro*) + **Modo Claro e Escuro**.
+- **Compatibilidade Android & iOS (320px+):**
+  - `min-height: 100dvh`, `env(safe-area-inset-top)` e `env(safe-area-inset-bottom)`.
+  - `font-size: 16px` em `input`, `select`, `textarea` para impedir zoom automático no iOS Safari.
+  - `overflow-x: hidden`, `overflow-wrap: anywhere` e `min-width: 0` para evitar quebra de layout com nomes longos.
+
+---
+
+## 4. Estrutura de Arquivos do Projeto
+
+```text
+CheckListStore/
+├── .github/workflows/deploy.yml   # Deploy automático no GitHub Pages (branch main)
+├── public/
+│   ├── icon.svg                   # Ícone vetorial do PWA
+│   ├── manifest.webmanifest       # Manifesto PWA
+│   └── sw.js                      # Service Worker offline-first
+├── src/
+│   ├── components/
+│   │   ├── Header.jsx             # Logo, calculadora, tema, abas de perfis e mercados
+│   │   ├── ShoppingTab.jsx        # Checklist no mercado, carrinho, WhatsApp, finalizar
+│   │   ├── StockTab.jsx           # Estoque, modo Inventário Rápido, abas de categoria
+│   │   ├── HistoryTab.jsx         # Recibos passados e placar/evolução de preços
+│   │   ├── SettingsTab.jsx        # Perfis, mercados, cores, regras, backup JSON
+│   │   ├── ProductModal.jsx       # Cadastro/edição de produto + seletor inteligente de ícones
+│   │   ├── PriceCompareModal.jsx  # Calculadora de custo-benefício (ex: 300g vs 1kg)
+│   │   └── PresetModal.jsx        # Importação de listas modelo (Casa / Lanchonete)
+│   ├── data/
+│   │   ├── categories.js          # Definição das 11 categorias e cores
+│   │   ├── demoSeed.js            # Massa demo (4 perfis, 5 mercados, 52 produtos, +3 meses)
+│   │   ├── notoIconsData.json     # Base JSON com 352 ícones SVG + keywords PT/EN
+│   │   ├── presets.js             # Listas sugeridas iniciais
+│   │   ├── productIcons.jsx       # Componente <ProductIcon /> + motor de busca/score
+│   │   ├── themes.js              # Paletas 60-30-10 (Claro/Escuro)
+│   │   └── units.js               # 14 unidades + conversão (g↔kg, ml↔L) + cálculo normalizado
+│   ├── styles/
+│   │   └── index.css              # CSS mobile-first completo
+│   ├── utils/
+│   │   ├── format.js              # Formatação BRL, datas, quantidades e texto WhatsApp
+│   │   └── storage.js             # Estado localStorage, backup JSON, getProductPriceInfo
+│   ├── App.jsx                    # Estado global, handlers, navegação inferior e modais
+│   └── main.jsx                   # Entrypoint, fontes offline (@fontsource) e registro do SW
+├── tests/
+│   └── rastro.test.js             # Testes unitários (node --test)
+├── .env.demo                      # Ativa VITE_DEMO_MODE=true no comando dev:demo
+├── ICON_CATALOG.md                # Lista completa dos 352 ícones por categoria
+├── PROJECT_GUIDE.md               # Este documento referencial
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## 5. Modelo de Dados (`localStorage: rastro_app_state_v1`)
+
+```json
+{
+  "version": 1,
+  "profiles": [{ "id": "casa", "name": "Casa" }],
+  "activeProfileId": "casa",
+  "stores": [{ "id": "st_at", "name": "Atacadão", "code": "AT" }],
+  "products": [
+    {
+      "id": "prod_...",
+      "profileId": "casa",
+      "name": "Extrato de Tomate",
+      "category": "mercearia",
+      "icon": "sauce",
+      "customImage": null,
+      "unit": "kg",
+      "currentQty": 0.3,
+      "minQty": 1.2,
+      "manualBuy": false,
+      "preferredStoreId": "st_at",
+      "priceHistory": [
+        {
+          "id": "ph_...",
+          "date": "2026-12-19T10:00:00.000Z",
+          "storeId": "st_at",
+          "unitPrice": 15.5,
+          "totalPaid": 15.5,
+          "qtyAdded": 1,
+          "packDesc": "3× 300 g"
+        }
+      ]
+    }
+  ],
+  "cartDraft": {
+    "prod_...": {
+      "checked": true,
+      "packCount": 3,
+      "packSize": 300,
+      "packUnit": "g",
+      "pricePerPack": "5.00",
+      "storeId": "st_at"
+    }
+  },
+  "receipts": [
+    {
+      "id": "rec_...",
+      "date": "2026-12-19T10:30:00.000Z",
+      "profileIds": ["casa"],
+      "storeId": "st_at",
+      "totalPaid": 15.0,
+      "items": []
+    }
+  ],
+  "settings": {
+    "themeMode": "light",
+    "paletteId": "esmeralda",
+    "priceRefMode": "last",
+    "unifiedShoppingList": false
+  }
+}
+```
+
+---
+
+## 6. Comandos Principais (`package.json`)
+
+- **`npm run dev`**: Inicia servidor de desenvolvimento limpo (estado inicial com apenas `"Casa"`).
+- **`npm run dev:demo`**: Inicia em modo `--mode demo` (carrega `buildDemoState()` se não houver produtos salvos: 4 perfis, 5 mercados, 52 produtos e ~3 meses de histórico/recibos; inclui botão *Resetar Dados Demo* em Ajustes).
+- **`npm test`**: Executa os testes unitários em `tests/rastro.test.js` (`node --test`).
+- **`npm run build`**: Gera o bundle de produção em `dist/` (com fontes e ícones embutidos).
+- **`npm run preview`**: Visualiza o build de produção localmente.
+
+---
+
+## 7. Orientações para Continuidade Futura (Para Devs e IAs)
+
+1. **Nunca introduzir dependências que exijam internet em tempo de execução** (CDNs de fonte ou ícones): tudo deve ser embutido no build do Vite para preservar o funcionamento 100% offline no supermercado.
+2. **Manter a compatibilidade mobile-first:** qualquer novo modal, input ou card deve respeitar `font-size >= 16px` nos inputs (iOS), `min-width: 0` em flex/grid e `overflow-wrap: anywhere` em textos dinâmicos.
+3. **Para adicionar novos ícones:** inserir entradas no JSON `src/data/notoIconsData.json` seguindo o schema `{ id, label, category, body, w, h, keywords }` (viewBox `128x128`) e atualizar `ICON_CATALOG.md`.
+4. **Antes de publicar alterações:** sempre rodar `npm test` e `npm run build` para garantir integridade dos cálculos e do bundle estático.

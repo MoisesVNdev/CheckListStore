@@ -1,0 +1,148 @@
+const STORAGE_KEY = 'rastro_app_state_v1';
+
+export function createId(prefix = 'id') {
+  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+}
+
+export function getDefaultState() {
+  return {
+    version: 1,
+    profiles: [{ id: 'casa', name: 'Casa' }],
+    activeProfileId: 'casa',
+    stores: [],
+    products: [],
+    cartDraft: {},
+    receipts: [],
+    settings: {
+      themeMode: 'light',
+      paletteId: 'esmeralda',
+      priceRefMode: 'last', // 'last' | 'lowest'
+      unifiedShoppingList: false,
+    },
+  };
+}
+
+export function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return getDefaultState();
+    const parsed = JSON.parse(raw);
+    const defaults = getDefaultState();
+
+    const profiles =
+      Array.isArray(parsed.profiles) && parsed.profiles.length > 0
+        ? parsed.profiles
+        : defaults.profiles;
+
+    const activeExists = profiles.some((p) => p.id === parsed.activeProfileId);
+
+    return {
+      ...defaults,
+      ...parsed,
+      profiles,
+      activeProfileId: activeExists ? parsed.activeProfileId : profiles[0].id,
+      stores: Array.isArray(parsed.stores) ? parsed.stores : [],
+      products: Array.isArray(parsed.products) ? parsed.products : [],
+      cartDraft: parsed.cartDraft && typeof parsed.cartDraft === 'object' ? parsed.cartDraft : {},
+      receipts: Array.isArray(parsed.receipts) ? parsed.receipts : [],
+      settings: {
+        ...defaults.settings,
+        ...(parsed.settings || {}),
+      },
+    };
+  } catch {
+    return getDefaultState();
+  }
+}
+
+export function saveState(state) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function exportStateJson(state) {
+  return JSON.stringify(
+    {
+      exportedAt: new Date().toISOString(),
+      app: 'Rastro',
+      version: 1,
+      data: state,
+    },
+    null,
+    2
+  );
+}
+
+export function parseImportedBackup(jsonText) {
+  const parsed = JSON.parse(jsonText);
+  const candidate = parsed?.data ? parsed.data : parsed;
+  if (!candidate || !Array.isArray(candidate.profiles) || !Array.isArray(candidate.products)) {
+    throw new Error('Arquivo de backup inválido.');
+  }
+  const defaults = getDefaultState();
+  const profiles = candidate.profiles.length > 0 ? candidate.profiles : defaults.profiles;
+  return {
+    ...defaults,
+    ...candidate,
+    profiles,
+    activeProfileId: profiles.some((p) => p.id === candidate.activeProfileId)
+      ? candidate.activeProfileId
+      : profiles[0].id,
+    settings: {
+      ...defaults.settings,
+      ...(candidate.settings || {}),
+    },
+  };
+}
+
+/**
+ * Retorna informações de preço de referência e variação (subiu / baixou)
+ * para um produto, considerando o modo escolhido ('last' ou 'lowest')
+ * e opcionalmente filtrando por supermercado.
+ */
+export function getProductPriceInfo(product, priceRefMode = 'last', filterStoreId = null) {
+  const history = Array.isArray(product.priceHistory) ? product.priceHistory : [];
+  if (history.length === 0) {
+    return {
+      refPrice: null,
+      refStoreId: product.preferredStoreId || null,
+      trend: null, // 'up' | 'down' | 'same' | null
+      lastPrice: null,
+      lowestPrice: null,
+    };
+  }
+
+  const scoped =
+    filterStoreId && history.some((h) => h.storeId === filterStoreId)
+      ? history.filter((h) => h.storeId === filterStoreId)
+      : history;
+
+  const lastEntry = scoped[scoped.length - 1];
+  const prevEntry = scoped.length >= 2 ? scoped[scoped.length - 2] : null;
+
+  let lowestEntry = scoped[0];
+  for (const entry of scoped) {
+    if (entry.unitPrice < lowestEntry.unitPrice) {
+      lowestEntry = entry;
+    }
+  }
+
+  const chosen = priceRefMode === 'lowest' ? lowestEntry : lastEntry;
+
+  let trend = null;
+  if (prevEntry && lastEntry.unitPrice !== prevEntry.unitPrice) {
+    trend = lastEntry.unitPrice < prevEntry.unitPrice ? 'down' : 'up';
+  }
+
+  return {
+    refPrice: chosen.unitPrice,
+    refStoreId: chosen.storeId || null,
+    trend,
+    lastPrice: lastEntry.unitPrice,
+    lowestPrice: lowestEntry.unitPrice,
+  };
+}
