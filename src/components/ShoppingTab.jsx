@@ -3,19 +3,23 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
-  Copy,
-  Package,
-  Plus,
+  ListPlus,
   Search,
+  Share2,
   ShoppingCart,
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/categories.js';
 import { ProductIcon } from '../data/productIcons.jsx';
-import { computePurchaseEntry, getCompatibleUnits, roundQty } from '../data/units.js';
-import { buildWhatsAppListText, formatCurrency, formatQty } from '../utils/format.js';
+import { computePurchaseEntry, roundQty } from '../data/units.js';
+import { buildWhatsAppListText, formatCurrency, formatQty, parseDecimal } from '../utils/format.js';
 import { getProductPriceInfo } from '../utils/storage.js';
+import ChipSelect from './ui/ChipSelect.jsx';
+import ExtraSheet from './ExtraSheet.jsx';
+import PurchaseSheet from './PurchaseSheet.jsx';
+
+const normalizeCat = (c) => (c === 'hortifruti' ? 'verduras' : c);
 
 export default function ShoppingTab({
   products,
@@ -33,51 +37,44 @@ export default function ShoppingTab({
 }) {
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
-  const [cartCollapsed, setCartCollapsed] = useState(true);
-  const [expandedEditIds, setExpandedEditIds] = useState({});
-  const [expandedPackIds, setExpandedPackIds] = useState({});
-  const [showAddExtra, setShowAddExtra] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [showExtra, setShowExtra] = useState(false);
 
   const storeMap = useMemo(() => Object.fromEntries(stores.map((s) => [s.id, s])), [stores]);
   const profileMap = useMemo(() => Object.fromEntries(profiles.map((p) => [p.id, p])), [profiles]);
+  const storeFilterForPrice = activeStoreFilter !== 'all' ? activeStoreFilter : null;
 
-  const scopedProducts = useMemo(() => {
-    return products.filter((p) =>
-      settings.unifiedShoppingList ? true : p.profileId === activeProfileId
-    );
-  }, [products, settings.unifiedShoppingList, activeProfileId]);
+  const scopedProducts = useMemo(
+    () => products.filter((p) => (settings.unifiedShoppingList ? true : p.profileId === activeProfileId)),
+    [products, settings.unifiedShoppingList, activeProfileId]
+  );
 
   const shoppingItems = useMemo(() => {
     const q = search.trim().toLowerCase();
     return scopedProducts.filter((p) => {
-      const needsBuy = p.currentQty < p.minQty || p.manualBuy;
-      if (!needsBuy) return false;
-      if (activeStoreFilter !== 'all' && p.preferredStoreId !== activeStoreFilter) {
-        return false;
-      }
+      if (!(p.currentQty < p.minQty || p.manualBuy)) return false;
+      if (activeStoreFilter !== 'all' && p.preferredStoreId !== activeStoreFilter) return false;
       if (q && !p.name.toLowerCase().includes(q)) return false;
       return true;
     });
   }, [scopedProducts, activeStoreFilter, search]);
 
-  const extraCandidates = useMemo(() => {
-    return scopedProducts.filter((p) => p.currentQty >= p.minQty && !p.manualBuy);
-  }, [scopedProducts]);
+  const extraCandidates = useMemo(
+    () => scopedProducts.filter((p) => p.currentQty >= p.minQty && !p.manualBuy),
+    [scopedProducts]
+  );
 
   function getDraftFor(product) {
     const existing = cartDraft[product.id];
     const needed = Math.max(1, roundQty(product.minQty - product.currentQty));
-    const defaultCount = product.currentQty < product.minQty ? needed : 1;
     return {
       checked: false,
-      packCount: defaultCount,
+      packCount: product.currentQty < product.minQty ? needed : 1,
       packSize: 1,
       packUnit: product.unit,
       pricePerPack: '',
-      storeId:
-        activeStoreFilter !== 'all'
-          ? activeStoreFilter
-          : product.preferredStoreId || '',
+      storeId: storeFilterForPrice || product.preferredStoreId || '',
       ...existing,
     };
   }
@@ -86,115 +83,88 @@ export default function ShoppingTab({
     () => shoppingItems.filter((p) => !cartDraft[p.id]?.checked),
     [shoppingItems, cartDraft]
   );
-
   const checkedItems = useMemo(
     () => shoppingItems.filter((p) => Boolean(cartDraft[p.id]?.checked)),
     [shoppingItems, cartDraft]
   );
 
-  const normalizeCat = (c) => (c === 'hortifruti' ? 'verduras' : c);
-
-  const categoryTabs = useMemo(() => {
-    return CATEGORIES.map((cat) => ({
-      ...cat,
-      pendingCount: pendingItems.filter((i) => normalizeCat(i.category) === cat.id).length,
-      totalCount: shoppingItems.filter((i) => normalizeCat(i.category) === cat.id).length,
-    })).filter((c) => c.totalCount > 0);
-  }, [pendingItems, shoppingItems]);
+  const categoryTabs = useMemo(
+    () =>
+      CATEGORIES.map((cat) => ({
+        ...cat,
+        pendingCount: pendingItems.filter((i) => normalizeCat(i.category) === cat.id).length,
+      })).filter((c) => c.pendingCount > 0),
+    [pendingItems]
+  );
 
   const effectiveCategory =
-    activeCategory === 'all' || categoryTabs.some((c) => c.id === activeCategory)
-      ? activeCategory
-      : 'all';
+    activeCategory === 'all' || categoryTabs.some((c) => c.id === activeCategory) ? activeCategory : 'all';
 
-  const groupedPending = useMemo(() => {
-    return CATEGORIES.filter((cat) => effectiveCategory === 'all' || cat.id === effectiveCategory)
-      .map((cat) => ({
-        ...cat,
-        items: pendingItems.filter((i) => normalizeCat(i.category) === cat.id),
-      }))
-      .filter((g) => g.items.length > 0);
-  }, [pendingItems, effectiveCategory]);
+  const groupedPending = useMemo(
+    () =>
+      CATEGORIES.filter((cat) => effectiveCategory === 'all' || cat.id === effectiveCategory)
+        .map((cat) => ({ ...cat, items: pendingItems.filter((i) => normalizeCat(i.category) === cat.id) }))
+        .filter((g) => g.items.length > 0),
+    [pendingItems, effectiveCategory]
+  );
 
-  function handleToggleCheck(product, draft) {
-    const nextChecked = !draft.checked;
+  function setChecked(product, draft, nextChecked) {
     onUpdateCartDraft(product.id, { ...draft, checked: nextChecked });
+    if (navigator.vibrate && nextChecked) navigator.vibrate(12);
 
+    // Ao terminar um "corredor" filtrado, avança para o próximo com pendências.
     if (nextChecked && effectiveCategory !== 'all') {
-      const remainingInCategory = pendingItems.filter(
-        (i) => i.category === effectiveCategory && i.id !== product.id
+      const remaining = pendingItems.filter(
+        (i) => normalizeCat(i.category) === effectiveCategory && i.id !== product.id
       );
-      if (remainingInCategory.length === 0) {
-        const nextCat = categoryTabs.find(
-          (c) =>
-            c.id !== effectiveCategory &&
-            pendingItems.some((i) => i.category === c.id && i.id !== product.id)
-        );
+      if (remaining.length === 0) {
+        const nextCat = categoryTabs.find((c) => c.id !== effectiveCategory);
+        const currentName = CATEGORIES.find((c) => c.id === effectiveCategory)?.name || '';
         if (nextCat) {
-          const currentCatName = CATEGORIES.find((c) => c.id === effectiveCategory)?.name || '';
           setActiveCategory(nextCat.id);
-          onNotify(`${currentCatName} concluído! Próxima: ${nextCat.name}`);
+          onNotify(`${currentName} concluído! Próximo: ${nextCat.name}`);
         } else {
           setActiveCategory('all');
-          onNotify('Todos os itens da lista foram marcados!');
+          onNotify('Lista completa! Tudo no carrinho.');
         }
       }
     }
   }
 
   const listEstimate = useMemo(() => {
-    let estimatedTotal = 0;
-    let pricedItems = 0;
+    let total = 0;
+    let priced = 0;
     shoppingItems.forEach((p) => {
       const needed = p.currentQty < p.minQty ? Math.max(0, p.minQty - p.currentQty) : 1;
-      const info = getProductPriceInfo(p, settings.priceRefMode, activeStoreFilter !== 'all' ? activeStoreFilter : null);
+      const info = getProductPriceInfo(p, settings.priceRefMode, storeFilterForPrice);
       if (info.refPrice !== null) {
-        estimatedTotal += info.refPrice * needed;
-        pricedItems += 1;
+        total += info.refPrice * needed;
+        priced += 1;
       }
     });
-    return { estimatedTotal, pricedItems };
-  }, [shoppingItems, settings.priceRefMode, activeStoreFilter]);
+    return { total, priced };
+  }, [shoppingItems, settings.priceRefMode, storeFilterForPrice]);
 
-  // Totais do carrinho + comparativo com última compra
   const cartSummary = useMemo(() => {
     let totalCurrent = 0;
     let totalLastRef = 0;
-    let comparableCount = 0;
-
+    let comparable = 0;
     checkedItems.forEach((product) => {
       const draft = getDraftFor(product);
-      const calc = computePurchaseEntry({
-        packCount: draft.packCount,
-        packSize: draft.packSize,
-        packUnit: draft.packUnit,
-        pricePerPack: draft.pricePerPack,
-        productUnit: product.unit,
-      });
-
+      const calc = computePurchaseEntry({ ...draft, productUnit: product.unit });
       totalCurrent += calc.totalPaid;
-
-      const priceInfo = getProductPriceInfo(product, 'last', null);
-      if (priceInfo.lastPrice !== null && calc.addedInProductUnit > 0) {
-        totalLastRef += priceInfo.lastPrice * calc.addedInProductUnit;
-        comparableCount += 1;
+      const info = getProductPriceInfo(product, 'last', null);
+      if (info.lastPrice !== null && calc.addedInProductUnit > 0 && calc.totalPaid > 0) {
+        totalLastRef += info.lastPrice * calc.addedInProductUnit;
+        comparable += 1;
       }
     });
-
-    const diff = totalCurrent - totalLastRef;
-    const diffPct = totalLastRef > 0 ? (diff / totalLastRef) * 100 : 0;
-
-    return {
-      count: checkedItems.length,
-      totalCurrent,
-      totalLastRef,
-      comparableCount,
-      diff,
-      diffPct,
-    };
+    const diff = comparable ? totalCurrent - totalLastRef : 0;
+    return { totalCurrent, totalLastRef, comparable, diff, diffPct: totalLastRef > 0 ? (diff / totalLastRef) * 100 : 0 };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkedItems, cartDraft, activeStoreFilter]);
 
-  async function handleCopyWhatsApp() {
+  async function handleShare() {
     const text = buildWhatsAppListText({
       items: pendingItems.length > 0 ? pendingItems : shoppingItems,
       storeMap,
@@ -203,457 +173,258 @@ export default function ShoppingTab({
     });
     if (!text) return;
     try {
+      if (navigator.share) {
+        await navigator.share({ text });
+        return;
+      }
       await navigator.clipboard.writeText(text);
-      onNotify('Lista copiada para colar no WhatsApp!');
-    } catch {
-      onNotify('Não foi possível copiar automaticamente.');
+      onNotify('Lista copiada! É só colar no WhatsApp.');
+    } catch (err) {
+      if (err?.name !== 'AbortError') onNotify('Não foi possível compartilhar a lista.');
     }
   }
+
+  const totalCount = pendingItems.length + checkedItems.length;
+  const progress = totalCount > 0 ? (checkedItems.length / totalCount) * 100 : 0;
+  const editingProduct = editingId ? shoppingItems.find((p) => p.id === editingId) : null;
 
   function renderCard(product) {
     const draft = getDraftFor(product);
     const needed = Math.max(0, roundQty(product.minQty - product.currentQty));
-    const storeFilterForPrice = activeStoreFilter !== 'all' ? activeStoreFilter : null;
-    const priceInfo = getProductPriceInfo(product, settings.priceRefMode, storeFilterForPrice);
-    const refStore = priceInfo.refStoreId ? storeMap[priceInfo.refStoreId] : null;
-    const compatibleUnits = getCompatibleUnits(product.unit);
-    const canConvert = compatibleUnits.length > 1;
-    const isEditingCard = Boolean(expandedEditIds[product.id]);
-    const showPack = Boolean(expandedPackIds[product.id]) || draft.packUnit !== product.unit || Number(draft.packSize) !== 1;
-    const hasTypedPrice = Number(draft.pricePerPack) > 0;
-
-    const calc = computePurchaseEntry({
-      packCount: draft.packCount,
-      packSize: draft.packSize,
-      packUnit: draft.packUnit,
-      pricePerPack: draft.pricePerPack,
-      productUnit: product.unit,
-    });
+    const info = getProductPriceInfo(product, settings.priceRefMode, storeFilterForPrice);
+    const refStore = info.refStoreId ? storeMap[info.refStoreId] : null;
+    const typedPrice = parseDecimal(draft.pricePerPack) > 0;
+    const calc = typedPrice ? computePurchaseEntry({ ...draft, productUnit: product.unit }) : null;
 
     return (
-      <div key={product.id} className={`item-card ${draft.checked ? 'checked' : ''}`}>
-        <div className="item-card-main">
-          <button
-            type="button"
-            className={`check-btn ${draft.checked ? 'checked' : ''}`}
-            onClick={() => handleToggleCheck(product, draft)}
-            aria-label={draft.checked ? 'Desmarcar item' : 'Marcar item no carrinho'}
-          >
-            {draft.checked && <Check size={18} strokeWidth={3} />}
-          </button>
+      <li key={product.id} className={`shop-card ${draft.checked ? 'checked' : ''}`}>
+        <button
+          type="button"
+          className="check-hit"
+          onClick={() => setChecked(product, draft, !draft.checked)}
+          aria-pressed={draft.checked}
+          aria-label={draft.checked ? `Tirar ${product.name} do carrinho` : `Colocar ${product.name} no carrinho`}
+        >
+          <span className="check-box">{draft.checked && <Check size={18} strokeWidth={3.2} />}</span>
+        </button>
 
-          <ProductIcon icon={product.icon} customImage={product.customImage} size={42} />
-
-          <div className="item-info">
-            <div className="item-name-row">
-              <span className="item-name">{product.name}</span>
-              <button
-                type="button"
-                className={`btn btn-sm ${hasTypedPrice || isEditingCard ? 'btn-primary' : 'btn-secondary'}`}
-                style={{ minHeight: 30, padding: '2px 8px', fontSize: '0.75rem', flexShrink: 0 }}
-                onClick={() =>
-                  setExpandedEditIds((prev) => ({ ...prev, [product.id]: !isEditingCard }))
-                }
-              >
-                {hasTypedPrice
-                  ? formatCurrency(calc.totalPaid)
-                  : isEditingCard
-                    ? 'Fechar'
-                    : 'Preço / Qtd'}
-              </button>
-            </div>
-
-            <div className="item-meta-row">
-              {needed > 0 ? (
-                <span className="badge badge-low tabular">
-                  Falta {formatQty(needed, product.unit)}
-                </span>
-              ) : (
-                <span className="badge badge-warn">Extra</span>
-              )}
-
+        <button
+          type="button"
+          className="shop-card-body"
+          onClick={() => setEditingId(product.id)}
+          aria-label={`${product.name}: registrar preço e quantidade`}
+        >
+          <ProductIcon icon={product.icon} customImage={product.customImage} size={44} />
+          <span className="shop-card-text">
+            <span className="shop-card-name">{product.name}</span>
+            <span className="shop-card-meta tabular">
+              <span className={needed > 0 ? 'need' : 'need extra'}>
+                {needed > 0 ? `Falta ${formatQty(needed, product.unit)}` : 'Extra'}
+              </span>
               {settings.unifiedShoppingList && profileMap[product.profileId] && (
-                <span className="badge badge-profile">{profileMap[product.profileId].name}</span>
+                <span className="tag">{profileMap[product.profileId].name}</span>
               )}
-
-              {priceInfo.refPrice !== null && (
-                <span className="tabular" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                  {settings.priceRefMode === 'lowest' ? 'Menor:' : 'Últ.:'}{' '}
-                  <strong>
-                    {formatCurrency(priceInfo.refPrice)}/{product.unit}
-                  </strong>
-                  {refStore && <span className="badge badge-store">{refStore.code}</span>}
-                  {priceInfo.trend === 'down' && (
-                    <span className="price-trend-down" title="Preço baixou">
-                      <TrendingDown size={14} />
-                    </span>
-                  )}
-                  {priceInfo.trend === 'up' && (
-                    <span className="price-trend-up" title="Preço subiu">
-                      <TrendingUp size={14} />
-                    </span>
-                  )}
+              {info.refPrice !== null && (
+                <span className="ref-price">
+                  {formatCurrency(info.refPrice)}/{product.unit}
+                  {info.trend === 'down' && <TrendingDown size={14} className="trend down" aria-label="baixou" />}
+                  {info.trend === 'up' && <TrendingUp size={14} className="trend up" aria-label="subiu" />}
+                  {refStore && <span className="store-mini">{refStore.code}</span>}
                 </span>
               )}
-            </div>
-          </div>
-        </div>
-
-        {/* Gaveta rápida sob demanda para registrar Qtd, Preço e Mercado */}
-        {isEditingCard && (
-          <>
-            <div className="cart-entry-grid">
-              <div className="field-mini">
-                <label>Qtd ({showPack ? 'emb.' : product.unit})</label>
-                <input
-                  type="number"
-                  step="any"
-                  min="0"
-                  inputMode="decimal"
-                  className="input-mini tabular"
-                  value={draft.packCount}
-                  onChange={(e) =>
-                    onUpdateCartDraft(product.id, { ...draft, packCount: e.target.value })
-                  }
-                />
-              </div>
-
-              <div className="field-mini">
-                <label>Preço (R$)</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  inputMode="decimal"
-                  placeholder="0,00"
-                  className="input-mini tabular"
-                  value={draft.pricePerPack}
-                  onChange={(e) =>
-                    onUpdateCartDraft(product.id, { ...draft, pricePerPack: e.target.value })
-                  }
-                />
-              </div>
-
-              <div className="field-mini">
-                <label>Mercado</label>
-                <select
-                  className="select-mini"
-                  value={draft.storeId}
-                  onChange={(e) =>
-                    onUpdateCartDraft(product.id, { ...draft, storeId: e.target.value })
-                  }
-                >
-                  <option value="">Outro</option>
-                  {stores.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.code} · {s.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="field-mini" style={{ justifyContent: 'flex-end' }}>
-                <label>Subtotal</label>
-                <div
-                  className="tabular"
-                  style={{
-                    minHeight: 36,
-                    display: 'flex',
-                    alignItems: 'center',
-                    fontWeight: 700,
-                    fontSize: '0.88rem',
-                  }}
-                >
-                  {formatCurrency(calc.totalPaid)}
-                </div>
-              </div>
-            </div>
-
-            {canConvert && (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  style={{ padding: '2px 6px', minHeight: 28, fontSize: '0.76rem' }}
-                  onClick={() =>
-                    setExpandedPackIds((prev) => ({ ...prev, [product.id]: !showPack }))
-                  }
-                >
-                  <Package size={13} />
-                  {showPack ? 'Ocultar embalagem' : 'Embalagem diferente (g/kg, ml/L)'}
-                </button>
-
-                {showPack && (
-                  <span className="tabular" style={{ fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
-                    Soma: <strong>{formatQty(calc.addedInProductUnit, product.unit)}</strong>
-                    {calc.normalizedUnitPrice > 0 && (
-                      <> · {formatCurrency(calc.normalizedUnitPrice)}/{product.unit}</>
-                    )}
-                  </span>
-                )}
-              </div>
-            )}
-
-            {canConvert && showPack && (
-              <div className="cart-entry-grid" style={{ paddingTop: 4, borderTop: 'none' }}>
-                <div className="field-mini">
-                  <label>Tamanho da emb.</label>
-                  <input
-                    type="number"
-                    step="any"
-                    min="0"
-                    inputMode="decimal"
-                    className="input-mini tabular"
-                    value={draft.packSize}
-                    onChange={(e) =>
-                      onUpdateCartDraft(product.id, { ...draft, packSize: e.target.value })
-                    }
-                  />
-                </div>
-                <div className="field-mini">
-                  <label>Unidade da emb.</label>
-                  <select
-                    className="select-mini"
-                    value={draft.packUnit}
-                    onChange={(e) =>
-                      onUpdateCartDraft(product.id, { ...draft, packUnit: e.target.value })
-                    }
-                  >
-                    {compatibleUnits.map((u) => (
-                      <option key={u.id} value={u.id}>
-                        {u.short}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            )}
-          </>
-        )}
-      </div>
+            </span>
+          </span>
+          {calc ? (
+            <span className="shop-card-total tabular">{formatCurrency(calc.totalPaid)}</span>
+          ) : (
+            <ChevronRight size={18} className="shop-card-chevron" />
+          )}
+        </button>
+      </li>
     );
   }
 
   return (
     <>
-      <div className="toolbar-row">
+      <div className="toolbar">
         <div className="search-box">
-          <Search size={17} />
+          <Search size={18} />
           <input
             type="search"
             className="search-input"
-            placeholder="Buscar na lista de compras..."
+            placeholder="Buscar na lista…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-
+        <button type="button" className="icon-btn filled" onClick={() => setShowExtra(true)} aria-label="Adicionar item extra à lista">
+          <ListPlus size={20} />
+        </button>
         <button
           type="button"
-          className="btn btn-secondary btn-sm"
-          onClick={() => setShowAddExtra((v) => !v)}
-          title="Adicionar item extra mesmo acima do mínimo"
+          className="icon-btn filled"
+          onClick={handleShare}
+          disabled={shoppingItems.length === 0}
+          aria-label="Compartilhar lista no WhatsApp"
         >
-          <Plus size={16} />
-          Extra
+          <Share2 size={20} />
         </button>
-
-        {shoppingItems.length > 0 && (
-          <button
-            type="button"
-            className="btn btn-secondary btn-sm"
-            onClick={handleCopyWhatsApp}
-            title="Copiar lista para WhatsApp"
-          >
-            <Copy size={16} />
-            WhatsApp
-          </button>
-        )}
       </div>
 
-      {/* Mini-Resumo Inteligente */}
-      {shoppingItems.length > 0 && (
-        <div
-          className="card"
-          style={{
-            padding: '10px 12px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 10,
-            flexWrap: 'wrap',
-            background: 'var(--bg-surface)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.84rem', fontWeight: 700 }}>
-              Faltam {pendingItems.length} {pendingItems.length === 1 ? 'item' : 'itens'}
+      {totalCount > 0 && (
+        <section className="progress-card" aria-label="Progresso da compra">
+          <div className="progress-card-row">
+            <span className="progress-card-title">
+              {checkedItems.length > 0 ? (
+                <>
+                  <strong>{checkedItems.length}</strong> de {totalCount} no carrinho
+                </>
+              ) : (
+                <>
+                  Faltam <strong>{pendingItems.length}</strong> {pendingItems.length === 1 ? 'item' : 'itens'}
+                </>
+              )}
             </span>
-            {checkedItems.length > 0 && (
-              <span className="badge badge-ok">{checkedItems.length} no carrinho</span>
+            {listEstimate.priced > 0 && (
+              <span className="progress-card-estimate tabular">
+                ≈ {formatCurrency(listEstimate.total)}
+              </span>
             )}
           </div>
-          {listEstimate.pricedItems > 0 && (
-            <span className="tabular" style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              Estimativa: <strong>{formatCurrency(listEstimate.estimatedTotal)}</strong>
-            </span>
-          )}
-        </div>
-      )}
-
-      {/* Abas de Categorias / Corredores */}
-      {categoryTabs.length > 1 && (
-        <div className="scroll-tabs" role="tablist" aria-label="Filtrar por categoria">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={effectiveCategory === 'all'}
-            className={`category-chip ${effectiveCategory === 'all' ? 'active' : ''}`}
-            onClick={() => setActiveCategory('all')}
-          >
-            Todas ({pendingItems.length})
-          </button>
-          {categoryTabs.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              role="tab"
-              aria-selected={effectiveCategory === cat.id}
-              className={`category-chip ${effectiveCategory === cat.id ? 'active' : ''}`}
-              onClick={() => setActiveCategory(cat.id)}
-            >
-              <span className="category-dot" style={{ background: cat.color }} />
-              {cat.name} ({cat.pendingCount})
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Painel rápido para adicionar item extra acima do mínimo */}
-      {showAddExtra && (
-        <div className="card">
-          <div className="card-title-row" style={{ marginBottom: 8 }}>
-            <strong style={{ fontSize: '0.88rem' }}>Adicionar item do estoque à compra</strong>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => setShowAddExtra(false)}
-            >
-              Fechar
-            </button>
+          <div className="progress-bar" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}>
+            <span style={{ width: `${progress}%` }} />
           </div>
-          {extraCandidates.length === 0 ? (
-            <p style={{ margin: 0, fontSize: '0.83rem', color: 'var(--text-secondary)' }}>
-              Todos os seus itens cadastrados já estão na lista de compras ou não há itens extras no estoque.
-            </p>
-          ) : (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-              {extraCandidates.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="btn btn-secondary btn-sm"
-                  onClick={() => {
-                    onToggleManualBuy(item.id, true);
-                    onNotify(`${item.name} adicionado à lista!`);
-                  }}
-                >
-                  <Plus size={14} />
-                  {item.name}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
+        </section>
+      )}
+
+      {categoryTabs.length > 1 && (
+        <ChipSelect
+          wrap={false}
+          label="Filtrar por categoria"
+          value={effectiveCategory}
+          onChange={setActiveCategory}
+          options={[
+            { value: 'all', label: `Tudo · ${pendingItems.length}` },
+            ...categoryTabs.map((c) => ({ value: c.id, label: `${c.name} · ${c.pendingCount}`, dot: c.color })),
+          ]}
+        />
       )}
 
       {shoppingItems.length === 0 ? (
         <div className="empty-state">
-          <ShoppingCart size={36} color="var(--accent)" />
-          <strong>Tudo em dia por aqui!</strong>
+          <span className="empty-icon">
+            <ShoppingCart size={28} />
+          </span>
+          <strong>Nada faltando por aqui</strong>
           <p>
-            Nenhum produto está abaixo do estoque mínimo neste filtro. Cadastre itens ou ajuste seu estoque na aba Estoque.
+            {search
+              ? 'Nenhum item da lista combina com a busca.'
+              : 'Quando um produto ficar abaixo do mínimo, ele aparece nesta lista.'}
           </p>
-          <button type="button" className="btn btn-primary btn-sm" onClick={onGoToStock}>
-            Ir para Estoque
-          </button>
+          {!search && (
+            <div className="empty-actions">
+              <button type="button" className="btn btn-primary" onClick={onGoToStock}>
+                Ver estoque
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={() => setShowExtra(true)}>
+                <ListPlus size={18} />
+                Adicionar item
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <>
           {groupedPending.map((group) => (
-            <section key={group.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div className="section-header">
-                <span className="section-title">
-                  <span className="category-dot" style={{ background: group.color }} />
-                  {group.name}
-                </span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  {group.items.length}
-                </span>
-              </div>
-              {group.items.map(renderCard)}
+            <section key={group.id} className="list-section">
+              <h3 className="section-title">
+                <span className="category-dot" style={{ background: group.color }} />
+                {group.name}
+                <span className="section-count">{group.items.length}</span>
+              </h3>
+              <ul className="card-list">{group.items.map(renderCard)}</ul>
             </section>
           ))}
 
-          {/* Seção recolhida: No carrinho */}
+          {pendingItems.length === 0 && checkedItems.length > 0 && (
+            <div className="done-banner">
+              <Check size={20} strokeWidth={3} />
+              Tudo no carrinho! Confira o total e finalize.
+            </div>
+          )}
+
           {checkedItems.length > 0 && (
-            <section style={{ marginTop: 8 }}>
+            <section className="list-section">
               <button
                 type="button"
-                className="btn btn-secondary"
-                style={{ width: '100%', justifyContent: 'space-between' }}
-                onClick={() => setCartCollapsed((v) => !v)}
+                className="disclosure"
+                onClick={() => setCartOpen((v) => !v)}
+                aria-expanded={cartOpen}
               >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <ShoppingCart size={16} />
-                  No carrinho ({checkedItems.length})
-                </span>
-                {cartCollapsed ? <ChevronRight size={18} /> : <ChevronDown size={18} />}
+                <ShoppingCart size={18} />
+                <span>No carrinho</span>
+                <span className="section-count">{checkedItems.length}</span>
+                {cartOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
               </button>
-
-              {!cartCollapsed && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-                  {checkedItems.map(renderCard)}
-                </div>
-              )}
+              {cartOpen && <ul className="card-list">{checkedItems.map(renderCard)}</ul>}
             </section>
           )}
         </>
       )}
 
-      {/* Barra flutuante de resumo do carrinho */}
       {checkedItems.length > 0 && (
-        <div className="cart-summary-bar">
-          <div className="cart-totals">
-            <span className="cart-total-main tabular">
-              Carrinho: {formatCurrency(cartSummary.totalCurrent)}
+        <div className="cart-bar">
+          <div className="cart-bar-totals">
+            <span className="cart-bar-label">
+              Carrinho · {checkedItems.length} {checkedItems.length === 1 ? 'item' : 'itens'}
             </span>
-            {cartSummary.comparableCount > 0 && (
-              <span className="cart-total-compare tabular">
-                Última compra: {formatCurrency(cartSummary.totalLastRef)}{' '}
-                {cartSummary.diff !== 0 && (
-                  <strong
-                    style={{
-                      color: cartSummary.diff > 0 ? 'var(--danger)' : 'var(--success)',
-                    }}
-                  >
-                    ({cartSummary.diff > 0 ? '+' : ''}
-                    {formatCurrency(cartSummary.diff)} · {cartSummary.diff > 0 ? '+' : ''}
-                    {cartSummary.diffPct.toFixed(0)}%)
-                  </strong>
-                )}
+            <strong className="cart-bar-total tabular">{formatCurrency(cartSummary.totalCurrent)}</strong>
+            {cartSummary.comparable > 0 && Math.abs(cartSummary.diff) >= 0.01 && (
+              <span className={`cart-bar-compare tabular ${cartSummary.diff > 0 ? 'up' : 'down'}`}>
+                {cartSummary.diff > 0 ? '+' : '−'}
+                {formatCurrency(Math.abs(cartSummary.diff))} ({cartSummary.diff > 0 ? '+' : '−'}
+                {Math.abs(cartSummary.diffPct).toFixed(0)}%) vs última
               </span>
             )}
           </div>
-
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-primary btn-lg"
             onClick={() => onFinalizePurchase(checkedItems.map((p) => ({ product: p, draft: getDraftFor(p) })))}
           >
-            Finalizar ({checkedItems.length})
+            Finalizar
           </button>
         </div>
+      )}
+
+      {editingProduct && (
+        <PurchaseSheet
+          product={editingProduct}
+          draft={getDraftFor(editingProduct)}
+          priceInfo={getProductPriceInfo(editingProduct, settings.priceRefMode, storeFilterForPrice)}
+          stores={stores}
+          onClose={() => setEditingId(null)}
+          onSave={(nextDraft) => {
+            const wasChecked = Boolean(cartDraft[editingProduct.id]?.checked);
+            if (nextDraft.checked && !wasChecked) {
+              setChecked(editingProduct, nextDraft, true);
+            } else {
+              onUpdateCartDraft(editingProduct.id, nextDraft);
+            }
+            setEditingId(null);
+          }}
+        />
+      )}
+
+      {showExtra && (
+        <ExtraSheet
+          candidates={extraCandidates}
+          onClose={() => setShowExtra(false)}
+          onAdd={(item) => {
+            onToggleManualBuy(item.id, true);
+            onNotify(`${item.name} entrou na lista.`);
+          }}
+        />
       )}
     </>
   );
