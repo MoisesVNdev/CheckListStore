@@ -552,15 +552,75 @@
   flex-wrap: wrap;
 }
 
+.chip-scroll {
+  position: relative;
+  margin: 0 calc(var(--sp-4) * -1);
+}
+
 .chip-select.scroll {
   overflow-x: auto;
   scrollbar-width: none;
-  margin: 0 calc(var(--sp-4) * -1);
   padding: 0 var(--sp-4);
+  scroll-padding: 0 var(--sp-4);
 }
 
 .chip-select.scroll::-webkit-scrollbar {
   display: none;
+}
+
+/* Bordas esmaecidas + seta: avisam que tem mais chips para o lado. */
+.chip-scroll::before,
+.chip-scroll::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+  z-index: 1;
+}
+
+.chip-scroll::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg-app) 30%, transparent);
+}
+
+.chip-scroll::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg-app) 30%, transparent);
+}
+
+.chip-scroll.more-left::before,
+.chip-scroll.more-right::after {
+  opacity: 1;
+}
+
+.chip-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -18px;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.chip-arrow.left {
+  left: 6px;
+}
+
+.chip-arrow.right {
+  right: 6px;
 }
 
 .chip {
