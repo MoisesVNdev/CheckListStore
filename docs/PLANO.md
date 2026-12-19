@@ -74,7 +74,7 @@
 | Versão | Tema | Conteúdo principal |
 |---|---|---|
 | **v0.1.0** | Protótipo Gemini | Estado inicial, como recebido (tag de referência) |
-| **v1.0.0** | Nova base e novo visual | Novo nome; cabeçalho com seletor de perfil e "+" sempre visível; novos cards da lista; novo formulário de produto; escala de espaçamento e tokens; Ajustes, Histórico e Calculadora redesenhados; correções PWA (ícones PNG, offline no 1º acesso, aviso de nova versão, guia de instalação, aviso de memória cheia). **Primeira publicação no GitHub Pages.** |
+| **v1.0.0** ✅ | Nova base e novo visual | Novo nome; cabeçalho com seletor de perfil e "+" sempre visível; novos cards da lista; novo formulário de produto; escala de espaçamento e tokens; Ajustes, Histórico e Calculadora redesenhados; correções PWA (ícones PNG, offline no 1º acesso, aviso de nova versão, guia de instalação, aviso de memória cheia). **Primeira publicação no GitHub Pages.** |
 | **v2.0.0** | Ícones | Catálogo inteiro num estilo único e bonito + itens que faltam (lista da seção 1.4); carregamento sob demanda |
 | **v3.0.0** | Compartilhar e eventos | Perfis temporários (eventos); exportar/importar lista por arquivo via WhatsApp; divisão de compras do evento |
 | **v3.x / v4** | Tablet e refinamentos | Layout de 2 colunas para tablet; melhorias a partir do feedback dos usuários |
