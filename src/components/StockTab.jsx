@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   CheckSquare,
@@ -50,7 +50,16 @@ export default function StockTab({
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [fabCompact, setFabCompact] = useState(false);
   const press = useRef({ timer: null, x: 0, y: 0, fired: false });
+
+  // O botão flutuante encolhe ao rolar para não cobrir os botões − e + dos cards.
+  useEffect(() => {
+    const onScroll = () => setFabCompact(window.scrollY > 80);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const storeMap = useMemo(() => Object.fromEntries(stores.map((s) => [s.id, s])), [stores]);
 
@@ -368,7 +377,7 @@ export default function StockTab({
                         {level === 'low' ? (
                           <span className="list-flag">
                             <ShoppingBag size={14} />
-                            Na lista de compras
+                            Na lista
                           </span>
                         ) : (
                           <button
@@ -400,9 +409,14 @@ export default function StockTab({
       ))}
 
       {!inventoryMode && !selectMode && (
-        <button type="button" className="fab" onClick={onNewProduct}>
+        <button
+          type="button"
+          className={`fab ${fabCompact ? 'compact' : ''}`}
+          onClick={onNewProduct}
+          aria-label="Novo produto"
+        >
           <Plus size={22} strokeWidth={2.6} />
-          Produto
+          <span className="fab-label">Produto</span>
         </button>
       )}
 

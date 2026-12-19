@@ -38,6 +38,8 @@ function resizeImageFile(file) {
 }
 
 /** Cadastro e edição de produto, pensado para o polegar: nome e ícone primeiro, números com − / +. */
+const COMMON_UNITS = ['kg', 'g', 'L', 'ml', 'un', 'pct'];
+
 export default function ProductSheet({ product, stores, onSave, onDelete, onClose }) {
   const isEditing = Boolean(product?.id);
   const initialCat = product?.category === 'hortifruti' ? 'verduras' : product?.category || 'mercearia';
@@ -54,6 +56,7 @@ export default function ProductSheet({ product, stores, onSave, onDelete, onClos
   const [customImage, setCustomImage] = useState(product?.customImage || null);
   const [error, setError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [showAllUnits, setShowAllUnits] = useState(false);
   const iconSectionRef = useRef(null);
   const unitMeta = getUnitMeta(unit);
 
@@ -213,8 +216,15 @@ export default function ProductSheet({ product, stores, onSave, onDelete, onClos
           label="Unidade de medida"
           value={unit}
           onChange={setUnit}
-          options={UNITS.map((u) => ({ value: u.id, label: u.short }))}
+          options={[
+            ...UNITS.filter((u) => showAllUnits || COMMON_UNITS.includes(u.id) || u.id === unit),
+          ].map((u) => ({ value: u.id, label: u.short }))}
         />
+        {!showAllUnits && (
+          <button type="button" className="text-btn units-more" onClick={() => setShowAllUnits(true)}>
+            Mais unidades (caixa, dúzia, lata…)
+          </button>
+        )}
       </div>
 
       <div className="purchase-grid">

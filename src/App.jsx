@@ -451,6 +451,7 @@ export default function App() {
           </div>
         )}
 
+        <div key={activeNav} className="tab-view">
         {activeNav === 'shopping' && (
           <ShoppingTab
             products={state.products}
@@ -532,6 +533,7 @@ export default function App() {
             }}
           />
         )}
+        </div>
       </main>
 
       {/* Navegação Inferior */}
