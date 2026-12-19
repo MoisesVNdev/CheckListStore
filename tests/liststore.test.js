@@ -141,3 +141,11 @@ test('Migração: dados salvos com a chave antiga (Rastro) continuam aparecendo'
   assert.ok(store.has('liststore_app_state_v1'));
   delete globalThis.localStorage;
 });
+
+test('Tema: quem usava a cor padrão antiga migra para o Bloco de Notas, escolhas manuais são mantidas', async () => {
+  const { migrateSettings } = await import('../src/utils/storage.js');
+  assert.equal(migrateSettings({ paletteId: 'esmeralda' }).paletteId, 'bloco');
+  assert.equal(migrateSettings({ paletteId: 'oceano' }).paletteId, 'oceano');
+  assert.equal(migrateSettings({ paletteId: 'esmeralda', themeRev: 2 }).paletteId, 'esmeralda');
+  assert.equal(getDefaultState().settings.paletteId, 'bloco');
+});

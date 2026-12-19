@@ -1,4 +1,25 @@
+export const DEFAULT_PALETTE_ID = 'bloco';
+
 export const COLOR_PALETTES = [
+  {
+    id: 'bloco',
+    name: 'Bloco de Notas',
+    swatch: '#facc15',
+    light: {
+      accent: '#facc15',
+      accentHover: '#eab308',
+      accentSoft: '#fef3c7',
+      accentText: '#854d0e',
+      onAccent: '#1c1917',
+    },
+    dark: {
+      accent: '#facc15',
+      accentHover: '#fde047',
+      accentSoft: 'rgba(250, 204, 21, 0.14)',
+      accentText: '#fde047',
+      onAccent: '#1c1917',
+    },
+  },
   {
     id: 'esmeralda',
     name: 'Esmeralda Mercado',
@@ -116,7 +137,9 @@ export const COLOR_PALETTES = [
 ];
 
 export function applyTheme({ mode, paletteId }) {
-  const palette = COLOR_PALETTES.find((p) => p.id === paletteId) || COLOR_PALETTES[0];
+  const palette =
+    COLOR_PALETTES.find((p) => p.id === paletteId) ||
+    COLOR_PALETTES.find((p) => p.id === DEFAULT_PALETTE_ID);
   const isDark = mode === 'dark';
   const tokens = isDark ? palette.dark : palette.light;
   const root = document.documentElement;
@@ -130,6 +153,6 @@ export function applyTheme({ mode, paletteId }) {
 
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', isDark ? '#111413' : tokens.accent);
+    metaTheme.setAttribute('content', isDark ? '#16140f' : '#faf8f3');
   }
 }
