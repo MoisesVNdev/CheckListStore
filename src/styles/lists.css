@@ -130,6 +130,45 @@
   gap: var(--sp-2);
 }
 
+.action-row {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: calc(var(--sp-1) * -1);
+}
+
+.action-btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.action-btn:active {
+  background: var(--bg-subtle);
+}
+
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.action-btn.pressed {
+  border-color: var(--text-primary);
+  background: var(--accent-soft);
+}
+
 /* ---------- Card da lista de compras ---------- */
 .shop-card {
   display: flex;
@@ -867,10 +906,16 @@
 }
 
 .list-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--danger-soft);
   font-size: var(--fs-xs);
   font-weight: 800;
   color: var(--danger);
-  padding: 0 var(--sp-1);
 }
 
 .muted-text.center {
