@@ -1,0 +1,46 @@
+# id do ícone -> nome da pasta do Fluent Emoji (ou None = desenhar)
+M = {}
+def add(names, ids):
+    for i in ids.split(): M[i] = names
+add('Tomato','tomato'); add('Potato','potato'); add('Onion','onion'); add('Garlic','garlic'); add('Carrot','carrot')
+add('Leafy green','lettuce spinach chicory'); add('Bell pepper','pepper'); add('Hot pepper','hot_pepper'); add('Broccoli','broccoli')
+add('Ear of corn','corn'); add('Cucumber','cucumber'); add('Eggplant','eggplant'); add('Avocado','avocado')
+add('Roasted sweet potato','sweet_potato'); add('Mushroom','mushroom'); add('Ginger root','ginger'); add('Pea pod','pea')
+add('Green salad','salad'); add('Herb','cilantro watercress arugula')
+for i in 'pumpkin beet cassava cabbage zucchini chayote cauliflower okra jilo radish turnip mandioquinha leek celery asparagus heart_of_palm red_cabbage'.split(): M[i]=None
+add('Banana','banana'); add('Red apple','apple'); add('Green apple','green_apple'); add('Tangerine','orange tangerine'); add('Lemon','lemon'); add('Lime','lime')
+add('Strawberry','strawberry'); add('Grapes','grapes'); add('Watermelon','watermelon'); add('Pineapple','pineapple'); add('Mango','mango')
+add('Pear','pear'); add('Peach','peach'); add('Coconut','coconut shredded_coconut coconut_water'); add('Kiwi fruit','kiwi'); add('Cherries','cherries'); add('Blueberries','blueberries'); add('Melon','melon')
+for i in 'papaya passionfruit guava cashew plum persimmon fig starfruit pitaya soursop sugar_apple jabuticaba acai acerola blackberry pomegranate apricot lychee jackfruit tamarind cupuacu cocoa umbu raspberry raisin fruit_mix'.split(): M[i]=None
+add('Cut of meat','meat picanha ground_beef pork alcatra filet_mignon fraldinha acem patinho cupim carne_seca lombo pernil salami mortadella ham')
+add('Hamburger','burger'); add('Chicken','chicken'); add('Hot dog','hotdog sausage calabresa toscana'); add('Bacon','bacon turkey_breast')
+add('Meat on bone','bone costelinha'); add('Fish','fish fish_fillet salmon cod_fish'); add('Shrimp','shrimp'); add('Squid','squid'); add('Crab','crab')
+add('Poultry leg','roast chicken_drumstick chicken_breast chicken_wing chicken_heart chicken_passarinho sassami'); add('Lobster','lobster'); add('Oyster','oyster'); add('Fried shrimp','fried_shrimp'); add('Turkey','turkey')
+add('Cheese wedge','cheese mozzarella coalho cheddar minas_cheese queijo_prato parmesan provolone gorgonzola brie')
+add('Glass of milk','milk skimmed_milk lactose_free_milk fermented_milk soy_milk'); add('Butter','butter cream_cheese'); add('Egg','egg'); add('Ice cream','icecream'); add('Bowl with spoon','yogurt oats farofa')
+add('Fondue','fondue catupiry'); add('Beverage box','milk_box chocolate_milk juice orange_juice grape_juice'); add('Baby bottle','milk_bag'); add('Jar','milk_powder requeijao_copo yeast vinegar mayo mustard soy_sauce lid container sugar ketchup spice oil')
+add('Soft ice cream','whipped_cream')
+add('Bread','bread toast'); add('Baguette bread','baguette'); add('Croissant','croissant'); add('Bagel','bun'); add('Flatbread','flatbread'); add('Pretzel','pretzel')
+add('Birthday cake','cake'); add('Cupcake','cupcake sprinkles'); add('Pie','pie'); add('Doughnut','donut'); add('Cookie','cookie'); add('Chocolate bar','chocolate cocoa_powder')
+add('Candy','candy'); add('Pancakes','pancake tapioca'); add('Waffle','waffle'); add('Sheaf of rice','flour'); add('Dumpling','dumpling'); add('Burrito','burrito'); add('Falafel','falafel')
+add('Stuffed flatbread','stuffed_bread'); add('Lollipop','lollipop'); add('Custard','custard gelatin')
+for i in 'pao_queijo coxinha empada'.split(): M[i]=None
+add('Cooked rice','rice'); add('Beans','beans'); add('Spaghetti','pasta'); add('Steaming bowl','noodles'); add('Pot of food','sauce broth'); add('Canned food','canned corn_can condensed')
+add('Salt','salt'); add('Hot beverage','coffee'); add('Peanuts','peanut'); add('Chestnut','chestnut'); add('Popcorn','popcorn'); add('Pizza','pizza'); add('Taco','taco'); add('Sandwich','sandwich')
+add('French fries','fries'); add('Curry rice','curry'); add('Rice cracker','rice_cracker'); add('Sushi','sushi'); add('Bento box','bento'); add('Olive','olive_oil olives'); add('Pouring liquid','')
+add('Cup with straw','soda bottle_soda cup guarana energy_drink isotonic lemonade smoothie iced_coffee straw'); add('Droplet','water sparkling_water alcohol_clean'); add('Teacup without handle','tea')
+add('Beer mug','beer'); add('Wine glass','wine'); add('Bubble tea','bubble_tea'); add('Ice','ice fruit_pulp'); add('Mate','mate'); add('Tropical drink','tropical_drink'); add('Teapot','teapot')
+add('Tumbler glass','tumbler'); add('Bottle with popping cork','champagne'); add('Cocktail glass','cocktail'); add('Sake','sake'); add('Clinking beer mugs','cheers soda_pack')
+add('Package','box wet_wipes cotton pads'); add('Shopping bags','bag kraft_bag'); add('Takeout box','takeout styrofoam_box aluminum_box'); add('Fork and knife','fork_knife'); add('Spoon','spoon')
+add('Roll of paper','napkin foil plastic_roll pvc_film paper_towel toiletpaper tape'); add('Label','label tag'); add('Fork and knife with plate','plate tray'); add('Chopsticks','chopsticks toothpick')
+add('Paperclip','paperclip'); add('Wrapped gift','box_gift'); add('Newspaper','newspaper'); add('Gloves','disposable_gloves gloves'); add('Page facing up','burger_paper')
+add('Lotion bottle','shampoo lotion conditioner liquid_soap deodorant mouthwash sunscreen hand_sanitizer talc softener bleach perfume'); add('Soap','soap bar_soap'); add('Toothbrush','toothpaste toothbrush')
+add('Sponge','sponge_bath sponge steel_wool floor_cloth dish_cloth'); add('Razor','razor'); add('Adhesive bandage','bandage'); add('Mirror','mirror'); add('Pill','pill'); add('Thread','dental_floss')
+add('Briefs','diaper'); add('Mosquito','repellent insecticide'); add('Hair pick','comb'); add('Scissors','nail_clipper scissors'); add('Lipstick','lip_balm'); add('Paintbrush','hair_dye')
+add('Bubbles','detergent laundry_liquid degreaser'); add('Basket','laundry'); add('Broom','broom squeegee dustpan scrub_brush'); add('Bucket','bucket'); add('Plunger','plunger'); add('Wastebasket','trashbag')
+add('Sparkles','stain_remover disinfectant multipurpose furniture_polish wax'); add('Window','glass_cleaner'); add('Toilet','toilet_brush'); add('Safety pin','clothespin'); add('Leaf fluttering in wind','air_freshener')
+add('Shopping cart','basket'); add('Fire','fire'); add('Battery','battery'); add('Light bulb','bulb'); add('Candle','candle'); add('Paw prints','pet'); add('Wrench','tool'); add('Key','key')
+add('Honey pot','')
+for i in 'hairnet apron mask'.split(): M[i]=None
+# ajustes pontuais (sobrescrevem)
+M['sugar']='Honey pot'; M['condensed']='Canned food'

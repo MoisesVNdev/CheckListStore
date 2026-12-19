@@ -1,7 +1,10 @@
 import React from 'react';
-import notoIconsData from './notoIconsData.json';
+import iconsData from './iconsData.json';
 
-export const PRODUCT_ICON_LIST = Object.values(notoIconsData).map(
+// Ícones 3D: Microsoft Fluent Emoji (MIT) + desenhos próprios. Arquivos em public/icons3d.
+const ICON_BASE = `${import.meta.env.BASE_URL}icons3d/`;
+
+export const PRODUCT_ICON_LIST = Object.values(iconsData).map(
   ({ id, label, category, keywords }) => ({
     id,
     label,
@@ -86,8 +89,7 @@ export function ProductIcon({ icon = 'basket', customImage = null, size = 38 }) 
     );
   }
 
-  const entry = notoIconsData[icon] || notoIconsData.basket;
-  const viewBox = `0 0 ${entry.w || 128} ${entry.h || 128}`;
+  const entry = iconsData[icon] || iconsData.basket;
 
   return (
     <span
@@ -101,15 +103,18 @@ export function ProductIcon({ icon = 'basket', customImage = null, size = 38 }) 
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
-        padding: Math.max(3, Math.round(size * 0.1)),
+        padding: Math.max(2, Math.round(size * 0.06)),
       }}
       aria-hidden="true"
     >
-      <svg
-        width="100%"
-        height="100%"
-        viewBox={viewBox}
-        dangerouslySetInnerHTML={{ __html: entry.body }}
+      <img
+        src={`${ICON_BASE}${entry.file}.webp`}
+        alt=""
+        width={128}
+        height={128}
+        decoding="async"
+        draggable={false}
+        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
       />
     </span>
   );
