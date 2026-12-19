@@ -1,121 +1,74 @@
 import React from 'react';
-import { Calculator, Moon, Plus, Store, Sun } from 'lucide-react';
+import { Calculator, ChevronDown, Store } from 'lucide-react';
+import { ProfileAvatar } from './ProfileSheet.jsx';
 
+/**
+ * Cabeçalho compacto em uma linha:
+ * [logo] [Perfil ▾] [Mercado ▾] [calculadora]
+ * Os seletores abrem gavetas com a lista completa e o botão "+" sempre visível.
+ */
 export default function Header({
-  profiles,
-  activeProfileId,
-  onSelectProfile,
-  onAddProfile,
+  activeProfile,
   stores,
   activeStoreFilter,
-  onSelectStoreFilter,
-  onQuickAddStore,
-  themeMode,
-  onToggleTheme,
+  onOpenProfiles,
+  onOpenStores,
   onOpenCalculator,
   unifiedShoppingList,
   activeNav,
 }) {
-  const showUnifiedBanner = unifiedShoppingList && activeNav === 'shopping';
+  const showStore = activeNav === 'shopping' || activeNav === 'stock';
+  const unifiedView = unifiedShoppingList && activeNav === 'shopping';
+  const activeStore = stores.find((s) => s.id === activeStoreFilter);
 
   return (
     <header className="app-header">
-      <div className="header-top-row">
-        <div className="brand-mark">
-          <img src="./icon.svg" alt="List Store" className="brand-logo" />
-          <span className="brand-title">List Store</span>
-        </div>
+      <img src="./icon.svg" alt="List Store" className="brand-logo" width="32" height="32" />
 
-        <div className="header-actions">
-          <button
-            type="button"
-            className="btn-icon"
-            onClick={onOpenCalculator}
-            title="Calculadora de Custo-Benefício"
-            aria-label="Calculadora de Custo-Benefício"
-          >
-            <Calculator size={18} />
-          </button>
-          <button
-            type="button"
-            className="btn-icon"
-            onClick={onToggleTheme}
-            title={themeMode === 'dark' ? 'Modo Claro' : 'Modo Escuro'}
-            aria-label="Alternar tema claro e escuro"
-          >
-            {themeMode === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        </div>
-      </div>
+      <button
+        type="button"
+        className="switcher switcher-profile"
+        onClick={onOpenProfiles}
+        aria-haspopup="dialog"
+      >
+        <ProfileAvatar name={unifiedView ? 'Todos' : activeProfile.name} active />
+        <span className="switcher-text">
+          <span className="switcher-label">{unifiedView ? 'Lista unificada' : 'Perfil'}</span>
+          <span className="switcher-value">{unifiedView ? 'Todos os perfis' : activeProfile.name}</span>
+        </span>
+        <ChevronDown size={18} className="switcher-chevron" />
+      </button>
 
-      {/* Abas dinâmicas de Perfis */}
-      <div className="scroll-tabs" role="tablist" aria-label="Perfis de estoque">
-        {showUnifiedBanner ? (
-          <span className="profile-tab active">Todos os perfis (Lista unificada)</span>
-        ) : (
-          profiles.map((profile) => (
-            <button
-              key={profile.id}
-              type="button"
-              role="tab"
-              aria-selected={profile.id === activeProfileId}
-              className={`profile-tab ${profile.id === activeProfileId ? 'active' : ''}`}
-              onClick={() => onSelectProfile(profile.id)}
-            >
-              {profile.name}
-            </button>
-          ))
-        )}
-
+      {showStore && (
         <button
           type="button"
-          className="profile-tab-add"
-          onClick={onAddProfile}
-          title="Adicionar novo perfil"
-          aria-label="Adicionar novo perfil"
+          className={`switcher switcher-store ${activeStore ? 'filtered' : ''}`}
+          onClick={onOpenStores}
+          aria-haspopup="dialog"
+          aria-label={`Mercado: ${activeStore ? activeStore.name : 'Todos'}`}
         >
-          <Plus size={16} />
+          {activeStore ? (
+            <span className="store-code">{activeStore.code}</span>
+          ) : (
+            <Store size={18} className="switcher-store-icon" />
+          )}
+          <span className="switcher-text">
+            <span className="switcher-label">Mercado</span>
+            <span className="switcher-value">{activeStore ? activeStore.code : 'Todos'}</span>
+          </span>
+          <ChevronDown size={16} className="switcher-chevron" />
         </button>
-      </div>
-
-      {/* Abas de Supermercados (visível em Compras e Estoque) */}
-      {(activeNav === 'shopping' || activeNav === 'stock') && (
-        <div className="scroll-tabs store-tabs-row" role="tablist" aria-label="Filtro por supermercado">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeStoreFilter === 'all'}
-            className={`store-tab ${activeStoreFilter === 'all' ? 'active' : ''}`}
-            onClick={() => onSelectStoreFilter('all')}
-          >
-            <Store size={14} />
-            Todos
-          </button>
-
-          {stores.map((store) => (
-            <button
-              key={store.id}
-              type="button"
-              role="tab"
-              aria-selected={activeStoreFilter === store.id}
-              className={`store-tab ${activeStoreFilter === store.id ? 'active' : ''}`}
-              onClick={() => onSelectStoreFilter(store.id)}
-              title={store.name}
-            >
-              {store.code} · {store.name}
-            </button>
-          ))}
-
-          <button
-            type="button"
-            className="store-tab"
-            onClick={onQuickAddStore}
-            title="Cadastrar supermercado"
-          >
-            + Mercado
-          </button>
-        </div>
       )}
+
+      <button
+        type="button"
+        className="icon-btn"
+        onClick={onOpenCalculator}
+        aria-label="Calculadora de custo-benefício"
+        title="Calculadora de custo-benefício"
+      >
+        <Calculator size={20} />
+      </button>
     </header>
   );
 }

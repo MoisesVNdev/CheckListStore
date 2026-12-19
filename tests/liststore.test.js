@@ -149,3 +149,15 @@ test('Tema: quem usava a cor padrão antiga migra para o Bloco de Notas, escolha
   assert.equal(migrateSettings({ paletteId: 'esmeralda', themeRev: 2 }).paletteId, 'esmeralda');
   assert.equal(getDefaultState().settings.paletteId, 'bloco');
 });
+
+test('parseDecimal entende vírgula, ponto e valores em reais', async () => {
+  const { parseDecimal, toInputDecimal } = await import('../src/utils/format.js');
+  assert.equal(parseDecimal('1,5'), 1.5);
+  assert.equal(parseDecimal('1.5'), 1.5);
+  assert.equal(parseDecimal('1.234,56'), 1234.56);
+  assert.equal(parseDecimal('R$ 3,90'), 3.9);
+  assert.equal(parseDecimal(''), 0);
+  assert.equal(parseDecimal('abc'), 0);
+  assert.equal(toInputDecimal(0.3), '0,3');
+  assert.equal(toInputDecimal(2), '2');
+});

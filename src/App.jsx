@@ -1,13 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { History, Package, Settings, ShoppingCart, X } from 'lucide-react';
+import { History, Package, Settings, ShoppingCart } from 'lucide-react';
 import Header from './components/Header.jsx';
 import HistoryTab from './components/HistoryTab.jsx';
 import PresetModal from './components/PresetModal.jsx';
 import PriceCompareModal from './components/PriceCompareModal.jsx';
+import ProfileSheet from './components/ProfileSheet.jsx';
 import ProductModal from './components/ProductModal.jsx';
 import SettingsTab from './components/SettingsTab.jsx';
 import ShoppingTab from './components/ShoppingTab.jsx';
 import StockTab from './components/StockTab.jsx';
+import StoreSheet from './components/StoreSheet.jsx';
 import { applyTheme } from './data/themes.js';
 import { buildDemoState } from './data/demoSeed.js';
 import { computePurchaseEntry, roundQty } from './data/units.js';
@@ -37,9 +39,7 @@ export default function App() {
   const [productModal, setProductModal] = useState(null); // null | { mode: 'new' } | { mode: 'edit', product }
   const [showCalculator, setShowCalculator] = useState(false);
   const [showPresets, setShowPresets] = useState(false);
-  const [quickPrompt, setQuickPrompt] = useState(null); // null | { type: 'profile' | 'store' }
-  const [quickName, setQuickName] = useState('');
-  const [quickCode, setQuickCode] = useState('');
+  const [openSheet, setOpenSheet] = useState(null); // null | 'profiles' | 'stores'
   const [toast, setToast] = useState('');
 
   const activeProfile = useMemo(
@@ -97,6 +97,11 @@ export default function App() {
         profiles: remaining,
         activeProfileId: prev.activeProfileId === id ? remaining[0].id : prev.activeProfileId,
         products: prev.products.filter((prod) => prod.profileId !== id),
+        cartDraft: Object.fromEntries(
+          Object.entries(prev.cartDraft).filter(([productId]) =>
+            prev.products.some((prod) => prod.id === productId && prod.profileId !== id)
+          )
+        ),
       };
     });
     notify('Perfil removido.');
@@ -353,42 +358,14 @@ export default function App() {
     }
   }
 
-  function handleQuickSubmit(e) {
-    e.preventDefault();
-    if (quickPrompt?.type === 'profile') {
-      handleAddProfile(quickName);
-    } else if (quickPrompt?.type === 'store') {
-      handleAddStore({ name: quickName, code: quickCode });
-    }
-    setQuickPrompt(null);
-    setQuickName('');
-    setQuickCode('');
-  }
-
   return (
     <div className="app-shell">
       <Header
-        profiles={state.profiles}
-        activeProfileId={activeProfile.id}
-        onSelectProfile={handleSelectProfile}
-        onAddProfile={() => {
-          setQuickName('');
-          setQuickPrompt({ type: 'profile' });
-        }}
+        activeProfile={activeProfile}
         stores={state.stores}
         activeStoreFilter={activeStoreFilter}
-        onSelectStoreFilter={setActiveStoreFilter}
-        onQuickAddStore={() => {
-          setQuickName('');
-          setQuickCode('');
-          setQuickPrompt({ type: 'store' });
-        }}
-        themeMode={state.settings.themeMode}
-        onToggleTheme={() =>
-          handleUpdateSettings({
-            themeMode: state.settings.themeMode === 'dark' ? 'light' : 'dark',
-          })
-        }
+        onOpenProfiles={() => setOpenSheet('profiles')}
+        onOpenStores={() => setOpenSheet('stores')}
         onOpenCalculator={() => setShowCalculator(true)}
         unifiedShoppingList={state.settings.unifiedShoppingList}
         activeNav={activeNav}
@@ -522,67 +499,28 @@ export default function App() {
         />
       )}
 
-      {quickPrompt && (
-        <div className="modal-backdrop" onClick={() => setQuickPrompt(null)}>
-          <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2 className="modal-title">
-                {quickPrompt.type === 'profile' ? 'Novo Perfil' : 'Novo Supermercado'}
-              </h2>
-              <button
-                type="button"
-                className="btn-icon"
-                onClick={() => setQuickPrompt(null)}
-                aria-label="Fechar"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <form onSubmit={handleQuickSubmit} className="form-grid">
-              <div className="field">
-                <label>
-                  {quickPrompt.type === 'profile'
-                    ? 'Nome do perfil (ex: Lanchonete, Trabalho...)'
-                    : 'Nome do supermercado (ex: Atacadão)'}
-                </label>
-                <input
-                  type="text"
-                  className="input"
-                  value={quickName}
-                  onChange={(e) => setQuickName(e.target.value)}
-                  autoFocus
-                />
-              </div>
+      {openSheet === 'profiles' && (
+        <ProfileSheet
+          profiles={state.profiles}
+          products={state.products}
+          activeProfileId={activeProfile.id}
+          onSelect={handleSelectProfile}
+          onAdd={handleAddProfile}
+          onRename={handleRenameProfile}
+          onDelete={handleDeleteProfile}
+          onClose={() => setOpenSheet(null)}
+        />
+      )}
 
-              {quickPrompt.type === 'store' && (
-                <div className="field">
-                  <label>Sigla (2 a 3 letras, ex: AT, AS)</label>
-                  <input
-                    type="text"
-                    className="input"
-                    maxLength={3}
-                    style={{ textTransform: 'uppercase' }}
-                    value={quickCode}
-                    onChange={(e) => setQuickCode(e.target.value.toUpperCase())}
-                  />
-                </div>
-              )}
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setQuickPrompt(null)}
-                >
-                  Cancelar
-                </button>
-                <button type="submit" className="btn btn-primary">
-                  Adicionar
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {openSheet === 'stores' && (
+        <StoreSheet
+          stores={state.stores}
+          activeStoreFilter={activeStoreFilter}
+          onSelect={setActiveStoreFilter}
+          onAdd={handleAddStore}
+          onDelete={handleDeleteStore}
+          onClose={() => setOpenSheet(null)}
+        />
       )}
 
       {toast && <div className="toast-banner">{toast}</div>}
