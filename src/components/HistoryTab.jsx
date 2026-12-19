@@ -70,7 +70,7 @@ function PriceSheet({ product, storeMap, onClose }) {
                 <div>
                   <span className="timeline-date">{formatDateTime(entry.date)}</span>
                   <span className="timeline-meta">
-                    {s && <span className="store-mini">{s.code}</span>}
+                    {s && <span className="store-mini">{s.name}</span>}
                     {entry.packDesc && <span>{entry.packDesc}</span>}
                     {isLowest && <span className="badge badge-ok">Menor preço</span>}
                   </span>
@@ -149,6 +149,7 @@ export default function HistoryTab({ receipts, products, stores, activeProfile, 
         ) : (
           <>
             {months.length > 1 && (
+              <div className="month-chart-wrap">
               <div className="month-chart" aria-label="Gastos por mês">
                 {[...months].reverse().slice(-6).map((m) => (
                   <div key={m.key} className="month-bar">
@@ -157,6 +158,8 @@ export default function HistoryTab({ receipts, products, stores, activeProfile, 
                     <span className="month-bar-label">{m.label.slice(0, 3)}</span>
                   </div>
                 ))}
+              </div>
+              <p className="chart-note">Barra escura: mês mais recente</p>
               </div>
             )}
 
@@ -201,7 +204,7 @@ export default function HistoryTab({ receipts, products, stores, activeProfile, 
                                   <span className="row-text">
                                     <span className="receipt-item-name">
                                       {item.name}
-                                      {itemStore && itemStore.id !== r.storeId && <span className="store-mini">{itemStore.code}</span>}
+                                      {itemStore && itemStore.id !== r.storeId && <span className="store-mini">{itemStore.name}</span>}
                                       {r.profileIds?.length > 1 && item.profileName && <span className="tag">{item.profileName}</span>}
                                     </span>
                                     <span className="row-caption tabular">

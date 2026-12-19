@@ -7,6 +7,21 @@
   padding: var(--sp-3) var(--sp-3) calc(var(--nav-height) + var(--safe-bottom) + 112px);
 }
 
+.tab-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+  animation: tab-in 0.18s var(--ease);
+}
+
+/* Só opacidade: um transform aqui deslocaria as barras fixas (position: fixed) durante a animação. */
+@keyframes tab-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ---------- Barra de ferramentas ---------- */
 .toolbar {
   display: flex;
@@ -128,6 +143,45 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
+}
+
+.action-row {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: calc(var(--sp-1) * -1);
+}
+
+.action-btn {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.action-btn:active {
+  background: var(--bg-subtle);
+}
+
+.action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.action-btn.pressed {
+  border-color: var(--text-primary);
+  background: var(--accent-soft);
 }
 
 /* ---------- Card da lista de compras ---------- */
@@ -254,13 +308,16 @@
 }
 
 .store-mini {
-  padding: 1px 5px;
-  border-radius: 5px;
+  max-width: 9.5em;
+  padding: 1px 6px;
+  border-radius: 6px;
   background: var(--bg-subtle);
   color: var(--text-secondary);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tag {
@@ -299,14 +356,14 @@
 
 /* Marcado, aguardando "Confirmar" (modo marcar e confirmar). */
 .shop-card.picked {
-  border-color: var(--success);
-  background: var(--success-soft);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--text-primary);
+  background: var(--accent-soft);
 }
 
 .shop-card.picked .check-box {
-  border-color: var(--success);
-  background: var(--success);
-  color: var(--on-success);
+  border-color: var(--text-primary);
+  background: var(--accent);
   animation: pop 0.25s var(--ease);
 }
 
@@ -753,6 +810,7 @@
 .stock-card.selected {
   border-color: var(--text-primary);
   box-shadow: 0 0 0 1px var(--text-primary);
+  background: var(--accent-soft);
 }
 
 .stock-card.selected .select-mark {
@@ -853,21 +911,27 @@
 
 .mini-stepper .icon-btn {
   width: 44px;
-  height: 40px;
+  height: 44px;
   border: 1px solid var(--border);
 }
 
 .chip.small {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   font-size: var(--fs-xs);
 }
 
 .list-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-pill);
+  background: var(--danger-soft);
   font-size: var(--fs-xs);
   font-weight: 800;
   color: var(--danger);
-  padding: 0 var(--sp-1);
 }
 
 .muted-text.center {
@@ -893,6 +957,17 @@
   font-weight: 800;
   box-shadow: 0 6px 20px rgba(234, 179, 8, 0.45);
   cursor: pointer;
+}
+
+.fab.compact {
+  width: 56px;
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+
+.fab.compact .fab-label {
+  display: none;
 }
 
 .fab:active {

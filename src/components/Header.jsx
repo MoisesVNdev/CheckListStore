@@ -47,14 +47,10 @@ export default function Header({
           aria-haspopup="dialog"
           aria-label={`Mercado: ${activeStore ? activeStore.name : 'Todos'}`}
         >
-          {activeStore ? (
-            <span className="store-code">{activeStore.code}</span>
-          ) : (
-            <Store size={18} className="switcher-store-icon" />
-          )}
+          <Store size={18} className="switcher-store-icon" />
           <span className="switcher-text">
             <span className="switcher-label">Mercado</span>
-            <span className="switcher-value">{activeStore ? activeStore.code : 'Todos'}</span>
+            <span className="switcher-value">{activeStore ? activeStore.name : 'Todos'}</span>
           </span>
           <ChevronDown size={16} className="switcher-chevron" />
         </button>

@@ -292,7 +292,7 @@ export default function ShoppingTab({
                   {formatCurrency(info.refPrice)}/{product.unit}
                   {info.trend === 'down' && <TrendingDown size={14} className="trend down" aria-label="baixou" />}
                   {info.trend === 'up' && <TrendingUp size={14} className="trend up" aria-label="subiu" />}
-                  {refStore && <span className="store-mini">{refStore.code}</span>}
+                  {refStore && <span className="store-mini">{refStore.name}</span>}
                 </span>
               )}
             </span>
@@ -320,17 +320,16 @@ export default function ShoppingTab({
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <button type="button" className="icon-btn filled" onClick={() => setShowExtra(true)} aria-label="Adicionar item extra à lista">
-          <ListPlus size={20} />
+      </div>
+
+      <div className="action-row">
+        <button type="button" className="action-btn" onClick={() => setShowExtra(true)}>
+          <ListPlus size={18} />
+          Item extra
         </button>
-        <button
-          type="button"
-          className="icon-btn filled"
-          onClick={handleShare}
-          disabled={shoppingItems.length === 0}
-          aria-label="Compartilhar lista no WhatsApp"
-        >
-          <Share2 size={20} />
+        <button type="button" className="action-btn" onClick={handleShare} disabled={shoppingItems.length === 0}>
+          <Share2 size={18} />
+          Enviar lista
         </button>
       </div>
 

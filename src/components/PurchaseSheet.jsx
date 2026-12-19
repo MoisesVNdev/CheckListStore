@@ -64,7 +64,7 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
   }
 
   const storeOptions = [
-    ...stores.map((s) => ({ value: s.id, label: s.code })),
+    ...stores.map((s) => ({ value: s.id, label: s.name })),
     { value: '', label: 'Outro' },
   ];
 
@@ -88,17 +88,17 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
               Tirar do carrinho
             </button>
             <button type="button" className="btn btn-primary btn-lg" onClick={() => onSave(buildDraft(true))}>
-              Salvar
+              Atualizar
             </button>
           </>
         ) : (
           <>
             <button type="button" className="btn btn-secondary btn-lg" onClick={() => onSave(buildDraft(false))}>
-              Salvar
+              Só anotar
             </button>
             <button type="button" className="btn btn-primary btn-lg" onClick={() => onSave(buildDraft(true))}>
               <Check size={20} strokeWidth={3} />
-              No carrinho
+              Pôr no carrinho
             </button>
           </>
         )

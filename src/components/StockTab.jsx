@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   CheckSquare,
@@ -50,7 +50,16 @@ export default function StockTab({
   const [selectMode, setSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState(() => new Set());
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [fabCompact, setFabCompact] = useState(false);
   const press = useRef({ timer: null, x: 0, y: 0, fired: false });
+
+  // O botão flutuante encolhe ao rolar para não cobrir os botões − e + dos cards.
+  useEffect(() => {
+    const onScroll = () => setFabCompact(window.scrollY > 80);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const storeMap = useMemo(() => Object.fromEntries(stores.map((s) => [s.id, s])), [stores]);
 
@@ -204,21 +213,33 @@ export default function StockTab({
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
+      </div>
+
+      <div className="action-row">
         <button
           type="button"
-          className={`icon-btn filled ${inventoryMode ? 'pressed' : ''}`}
+          className={`action-btn ${inventoryMode ? 'pressed' : ''}`}
           onClick={() => {
             exitSelection();
             setInventoryMode((v) => !v);
           }}
           aria-pressed={inventoryMode}
-          aria-label="Modo conferência de estoque"
-          title="Conferir estoque"
         >
-          <ClipboardCheck size={20} />
+          <ClipboardCheck size={18} />
+          Conferir
         </button>
-        <button type="button" className="icon-btn filled" onClick={onOpenPresets} aria-label="Usar lista pronta" title="Listas prontas">
-          <Sparkles size={20} />
+        <button type="button" className="action-btn" onClick={onOpenPresets}>
+          <Sparkles size={18} />
+          Listas prontas
+        </button>
+        <button
+          type="button"
+          className={`action-btn ${selectMode ? 'pressed' : ''}`}
+          onClick={() => (selectMode ? exitSelection() : startSelection(null))}
+          aria-pressed={selectMode}
+        >
+          <CheckSquare size={18} />
+          Selecionar
         </button>
       </div>
 
@@ -248,10 +269,6 @@ export default function StockTab({
               {lowCount ? `${lowCount} abaixo do mínimo` : 'tudo ok'}
             </span>
           </span>
-          <button type="button" className="text-btn" onClick={() => startSelection(null)}>
-            <CheckSquare size={16} />
-            Selecionar
-          </button>
         </div>
       )}
 
@@ -324,7 +341,7 @@ export default function StockTab({
                             {formatCurrency(info.refPrice)}/{product.unit}
                           </span>
                         )}
-                        {store && <span className="store-mini">{store.code}</span>}
+                        {store && <span className="store-mini">{store.name}</span>}
                       </span>
                       <span className="level-bar" aria-hidden="true">
                         <span style={{ width: `${fill}%` }} />
@@ -358,7 +375,10 @@ export default function StockTab({
                     ) : (
                       <>
                         {level === 'low' ? (
-                          <span className="list-flag">Na lista</span>
+                          <span className="list-flag">
+                            <ShoppingBag size={14} />
+                            Na lista
+                          </span>
                         ) : (
                           <button
                             type="button"
@@ -371,10 +391,10 @@ export default function StockTab({
                           </button>
                         )}
                         <div className="mini-stepper">
-                          <button type="button" className="icon-btn filled" onClick={() => adjust(product, -unitMeta.step)} aria-label={`Usei ${product.name} (diminuir)`}>
+                          <button type="button" className="icon-btn filled" onClick={() => adjust(product, -unitMeta.step)} aria-label={`Usei ${product.name} (diminuir)`} title="Usei um pouco">
                             <Minus size={18} />
                           </button>
-                          <button type="button" className="icon-btn filled" onClick={() => adjust(product, unitMeta.step)} aria-label={`Aumentar ${product.name}`}>
+                          <button type="button" className="icon-btn filled" onClick={() => adjust(product, unitMeta.step)} aria-label={`Comprei mais ${product.name} (aumentar)`} title="Comprei mais">
                             <Plus size={18} />
                           </button>
                         </div>
@@ -389,9 +409,14 @@ export default function StockTab({
       ))}
 
       {!inventoryMode && !selectMode && (
-        <button type="button" className="fab" onClick={onNewProduct}>
+        <button
+          type="button"
+          className={`fab ${fabCompact ? 'compact' : ''}`}
+          onClick={onNewProduct}
+          aria-label="Novo produto"
+        >
           <Plus size={22} strokeWidth={2.6} />
-          Produto
+          <span className="fab-label">Produto</span>
         </button>
       )}
 
