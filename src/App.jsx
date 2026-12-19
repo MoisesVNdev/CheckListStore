@@ -5,7 +5,7 @@ import HistoryTab from './components/HistoryTab.jsx';
 import PresetModal from './components/PresetModal.jsx';
 import PriceCompareModal from './components/PriceCompareModal.jsx';
 import ProfileSheet from './components/ProfileSheet.jsx';
-import ProductModal from './components/ProductModal.jsx';
+import ProductSheet from './components/ProductSheet.jsx';
 import SettingsTab from './components/SettingsTab.jsx';
 import ShoppingTab from './components/ShoppingTab.jsx';
 import StockTab from './components/StockTab.jsx';
@@ -480,7 +480,7 @@ export default function App() {
 
       {/* Modais */}
       {productModal && (
-        <ProductModal
+        <ProductSheet
           product={productModal.product}
           stores={state.stores}
           onSave={handleSaveProduct}
