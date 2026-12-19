@@ -149,6 +149,7 @@ export default function HistoryTab({ receipts, products, stores, activeProfile, 
         ) : (
           <>
             {months.length > 1 && (
+              <div className="month-chart-wrap">
               <div className="month-chart" aria-label="Gastos por mês">
                 {[...months].reverse().slice(-6).map((m) => (
                   <div key={m.key} className="month-bar">
@@ -157,6 +158,8 @@ export default function HistoryTab({ receipts, products, stores, activeProfile, 
                     <span className="month-bar-label">{m.label.slice(0, 3)}</span>
                   </div>
                 ))}
+              </div>
+              <p className="chart-note">Barra escura: mês mais recente</p>
               </div>
             )}
 

@@ -13,8 +13,8 @@ export const UNITS = [
   { id: 'lata', label: 'Lata (lata)', short: 'lata', family: 'count', factorToBase: 1, step: 1 },
   { id: 'frasco', label: 'Frasco (frasco)', short: 'frasco', family: 'count', factorToBase: 1, step: 1 },
   { id: 'rolo', label: 'Rolo (rolo)', short: 'rolo', family: 'count', factorToBase: 1, step: 1 },
-  { id: 'bandeja', label: 'Bandeja (bdj)', short: 'bdj', family: 'count', factorToBase: 1, step: 1 },
-  { id: 'garrafa', label: 'Garrafa (grf)', short: 'grf', family: 'count', factorToBase: 1, step: 1 },
+  { id: 'bandeja', label: 'Bandeja', short: 'bandeja', family: 'count', factorToBase: 1, step: 1 },
+  { id: 'garrafa', label: 'Garrafa', short: 'garrafa', family: 'count', factorToBase: 1, step: 1 },
 ];
 
 export const UNIT_MAP = Object.fromEntries(UNITS.map((u) => [u.id, u]));

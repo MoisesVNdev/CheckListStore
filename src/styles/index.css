@@ -13,7 +13,7 @@
   /* Texto (tinta) e bordas */
   --text-primary: #1c1917;
   --text-secondary: #57534e;
-  --text-muted: #78716c;
+  --text-muted: #6b645d;
   --border: #e7e2d6;
   --border-strong: #d3ccbc;
   /* 10% Destaque (atualizado via themes.js) */
@@ -41,7 +41,7 @@
   --sp-8: 32px;
 
   /* Tipografia */
-  --fs-xs: 0.75rem;
+  --fs-xs: 0.8rem;
   --fs-sm: 0.8125rem;
   --fs-base: 0.9375rem;
   --fs-md: 1rem;
@@ -73,7 +73,7 @@
   --bg-hover: #332e27;
   --text-primary: #f5f3ee;
   --text-secondary: #bab3a7;
-  --text-muted: #8c8579;
+  --text-muted: #9b9488;
   --border: #302b24;
   --border-strong: #453e34;
   --success: #4ade80;
@@ -180,7 +180,7 @@ textarea {
 /* Cards e Superfícies */
 
 .section-title {
-  font-size: 0.78rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -253,9 +253,9 @@ textarea {
 }
 
 .btn-sm {
-  min-height: 36px;
-  padding: 6px 10px;
-  font-size: 0.82rem;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: var(--fs-sm);
 }
 
 .btn-primary {
@@ -298,7 +298,7 @@ textarea {
   gap: 4px;
   padding: 2px 7px;
   border-radius: 6px;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -342,7 +342,7 @@ textarea {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   cursor: pointer;
   padding: 4px 2px;
