@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { History, Package, Settings, ShoppingCart } from 'lucide-react';
+import { Download, History, Package, RefreshCw, Settings, ShoppingCart, Smartphone, X } from 'lucide-react';
 import Header from './components/Header.jsx';
 import HistoryTab from './components/HistoryTab.jsx';
+import InstallSheet from './components/InstallSheet.jsx';
 import PresetModal from './components/PresetModal.jsx';
 import PriceCompareSheet from './components/PriceCompareSheet.jsx';
 import ProfileSheet from './components/ProfileSheet.jsx';
@@ -21,6 +22,9 @@ import {
   parseImportedBackup,
   saveState,
 } from './utils/storage.js';
+import { usePwa } from './utils/pwa.js';
+
+const INSTALL_TIP_KEY = 'liststore_install_tip_dismissed';
 
 const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
@@ -41,6 +45,12 @@ export default function App() {
   const [showPresets, setShowPresets] = useState(false);
   const [openSheet, setOpenSheet] = useState(null); // null | 'profiles' | 'stores'
   const [toast, setToast] = useState('');
+  const [showInstall, setShowInstall] = useState(false);
+  const [installTipDismissed, setInstallTipDismissed] = useState(
+    () => localStorage.getItem(INSTALL_TIP_KEY) === '1'
+  );
+  const [storageFull, setStorageFull] = useState(false);
+  const pwa = usePwa();
 
   const activeProfile = useMemo(
     () => state.profiles.find((p) => p.id === state.activeProfileId) || state.profiles[0],
@@ -48,7 +58,8 @@ export default function App() {
   );
 
   useEffect(() => {
-    saveState(state);
+    // Se o armazenamento do aparelho encher, avisa em vez de perder dados em silêncio.
+    setStorageFull(!saveState(state));
   }, [state]);
 
   useEffect(() => {
@@ -358,6 +369,20 @@ export default function App() {
     }
   }
 
+  function dismissInstallTip() {
+    localStorage.setItem(INSTALL_TIP_KEY, '1');
+    setInstallTipDismissed(true);
+  }
+
+  async function handlePromptInstall() {
+    const accepted = await pwa.promptInstall();
+    setShowInstall(false);
+    if (accepted) notify('App instalado! Procure o List Store na tela inicial.');
+  }
+
+  const showInstallTip =
+    !pwa.installed && !installTipDismissed && activeNav === 'shopping' && state.products.length > 0;
+
   return (
     <div className="app-shell">
       <Header
@@ -372,6 +397,38 @@ export default function App() {
       />
 
       <main className="app-main">
+        {storageFull && (
+          <div className="alert-banner danger" role="alert">
+            <span>
+              <strong>Memória do navegador cheia.</strong> As últimas mudanças podem não ser salvas. Exporte um backup em
+              Ajustes e apague fotos de produtos.
+            </span>
+          </div>
+        )}
+
+        {pwa.updateReady && (
+          <div className="alert-banner" role="status">
+            <RefreshCw size={18} />
+            <span>Nova versão disponível.</span>
+            <button type="button" className="btn btn-primary btn-sm" onClick={pwa.applyUpdate}>
+              Atualizar
+            </button>
+          </div>
+        )}
+
+        {showInstallTip && (
+          <div className="alert-banner">
+            <Smartphone size={18} />
+            <span>Instale o app na tela inicial para usar no mercado, mesmo sem internet.</span>
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => setShowInstall(true)}>
+              Como?
+            </button>
+            <button type="button" className="icon-btn" onClick={dismissInstallTip} aria-label="Dispensar dica">
+              <X size={18} />
+            </button>
+          </div>
+        )}
+
         {activeNav === 'shopping' && (
           <ShoppingTab
             products={state.products}
@@ -431,6 +488,19 @@ export default function App() {
             onUpdateSettings={handleUpdateSettings}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
+            installSlot={
+              pwa.installed ? null : (
+                <button type="button" className="settings-row" onClick={() => setShowInstall(true)}>
+                  <span className="settings-row-icon">
+                    <Download size={20} />
+                  </span>
+                  <span className="row-text">
+                    <span className="row-title">Instalar na tela inicial</span>
+                    <span className="row-caption">Abre como app e funciona offline</span>
+                  </span>
+                </button>
+              )
+            }
             isDemoMode={IS_DEMO_MODE}
             onResetDemo={() => {
               setState(buildDemoState());
@@ -521,7 +591,20 @@ export default function App() {
         />
       )}
 
-      {toast && <div className="toast-banner">{toast}</div>}
+      {showInstall && (
+        <InstallSheet
+          ios={pwa.ios}
+          canPromptInstall={pwa.canPromptInstall}
+          onPromptInstall={handlePromptInstall}
+          onClose={() => setShowInstall(false)}
+        />
+      )}
+
+      {toast && (
+        <div className="toast-banner" role="status">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

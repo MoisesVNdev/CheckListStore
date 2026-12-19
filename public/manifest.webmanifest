@@ -1,19 +1,20 @@
 {
   "name": "List Store — Estoque & Compras",
   "short_name": "List Store",
-  "description": "Checklist histórico de estoque, lista de compras por mercado e comparador de preços offline.",
+  "description": "Lista de compras que se monta sozinha a partir do seu estoque, com preços por mercado. Funciona sem internet.",
+  "lang": "pt-BR",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#faf8f3",
-  "theme_color": "#facc15",
+  "theme_color": "#faf8f3",
+  "categories": ["shopping", "productivity", "lifestyle"],
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
