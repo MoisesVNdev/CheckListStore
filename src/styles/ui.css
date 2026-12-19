@@ -621,3 +621,48 @@
   border-color: var(--text-primary);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
+
+/* ---------- Navegação inferior ---------- */
+.bottom-nav {
+  background: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.nav-item {
+  gap: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.nav-item svg {
+  box-sizing: content-box;
+  padding: 4px 18px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s var(--ease);
+}
+
+.nav-item.active {
+  color: var(--text-primary);
+}
+
+.nav-item.active svg {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Telas estreitas (320–359 px): cabeçalho mais enxuto para o nome do perfil caber. */
+@media (max-width: 359px) {
+  .app-header .brand-logo {
+    display: none;
+  }
+
+  .switcher-store .switcher-text {
+    display: none;
+  }
+
+  .switcher-store {
+    padding-right: var(--sp-1);
+  }
+}
