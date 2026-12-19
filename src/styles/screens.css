@@ -422,15 +422,35 @@ div.settings-row {
   margin-top: var(--sp-2);
 }
 
-.compare-qty {
+.unit-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
+  margin-top: 6px;
 }
 
-.compare-qty .select {
-  padding: 0 6px;
-  text-align: center;
+.unit-btn {
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.unit-btn.active {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-surface);
+}
+
+/* Em telas bem estreitas as opções ficam uma embaixo da outra. */
+@media (max-width: 359px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .compare-option .money-input {
