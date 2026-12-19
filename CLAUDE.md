@@ -33,7 +33,12 @@ Guia para o Claude (e qualquer IA ou dev) trabalhar neste projeto. Leia também 
 3. **Design consistente.** Use os tokens de cor e espaçamento de `src/styles/index.css` e `src/data/themes.js` (60-30-10, modo claro e escuro). Siga a skill `ux-design-system`.
 4. **Não quebrar dados do usuário.** Qualquer mudança no formato do estado salvo precisa de migração em `loadState()` / `parseImportedBackup()` (`src/utils/storage.js`) e de teste.
 5. **Verificar antes de dizer que terminou.** Rodar `npm test`, `npm run build` e conferir a tela em viewport de celular. Siga a skill `verificar-mudancas`.
-6. **Commits pequenos e em português**, um assunto por commit. O repositório ainda é **só local**: não criar remoto nem fazer push para o GitHub até o Moises pedir.
+6. **Git organizado** (detalhes em `docs/PLANO.md`, seção 4):
+   - `main` só recebe versões fechadas, com tag anotada (`v1.0.0`, `v2.0.0`…); `develop` integra a versão em andamento.
+   - Cada mudança em uma branch própria a partir de `develop` (`feat/…`, `fix/…`, `docs/…`), com merge `--no-ff` de volta.
+   - Commits pequenos, em português, no padrão `tipo: descrição`.
+   - Repositório **só local**: não criar remoto nem fazer push para o GitHub até o Moises pedir.
+7. **Roadmap e decisões** ficam em `docs/PLANO.md`; consulte antes de começar uma versão.
 
 ## Onde fica cada coisa
 
