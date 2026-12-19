@@ -76,7 +76,7 @@ export default function SettingsTab({
           <SettingsRow
             icon={<Store size={20} />}
             title="Mercados"
-            caption={stores.length ? stores.map((s) => s.code).join(' · ') : 'Nenhum cadastrado'}
+            caption={stores.length ? stores.map((s) => s.name).join(' · ') : 'Nenhum cadastrado'}
             trailing={chevron}
             onClick={onOpenStores}
           />

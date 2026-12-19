@@ -292,7 +292,7 @@ export default function ShoppingTab({
                   {formatCurrency(info.refPrice)}/{product.unit}
                   {info.trend === 'down' && <TrendingDown size={14} className="trend down" aria-label="baixou" />}
                   {info.trend === 'up' && <TrendingUp size={14} className="trend up" aria-label="subiu" />}
-                  {refStore && <span className="store-mini">{refStore.code}</span>}
+                  {refStore && <span className="store-mini">{refStore.name}</span>}
                 </span>
               )}
             </span>

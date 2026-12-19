@@ -64,7 +64,7 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
   }
 
   const storeOptions = [
-    ...stores.map((s) => ({ value: s.id, label: s.code })),
+    ...stores.map((s) => ({ value: s.id, label: s.name })),
     { value: '', label: 'Outro' },
   ];
 

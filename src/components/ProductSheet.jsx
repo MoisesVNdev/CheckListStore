@@ -236,7 +236,7 @@ export default function ProductSheet({ product, stores, onSave, onDelete, onClos
             label="Mercado preferido"
             value={preferredStoreId}
             onChange={setPreferredStoreId}
-            options={[{ value: '', label: 'Qualquer' }, ...stores.map((s) => ({ value: s.id, label: s.code }))]}
+            options={[{ value: '', label: 'Qualquer' }, ...stores.map((s) => ({ value: s.id, label: s.name }))]}
           />
         </div>
       )}

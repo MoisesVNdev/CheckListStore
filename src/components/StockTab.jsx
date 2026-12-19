@@ -324,7 +324,7 @@ export default function StockTab({
                             {formatCurrency(info.refPrice)}/{product.unit}
                           </span>
                         )}
-                        {store && <span className="store-mini">{store.code}</span>}
+                        {store && <span className="store-mini">{store.name}</span>}
                       </span>
                       <span className="level-bar" aria-hidden="true">
                         <span style={{ width: `${fill}%` }} />
