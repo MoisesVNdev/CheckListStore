@@ -2,6 +2,23 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v1.2.0 — Acabamento: clareza e conforto de toque (19/12/2026)
+
+### Mais fácil de entender
+- **Nome do mercado** no lugar das siglas (MC, AT…) em cards, chips, histórico e cabeçalho.
+- Gaveta de preço com botões claros: **"Só anotar"** e **"Pôr no carrinho"** (e **"Atualizar"** quando o item já está no carrinho).
+- Botões com texto abaixo da busca: **Item extra**, **Enviar lista**, **Conferir**, **Listas prontas**, **Selecionar**.
+- No estoque, o status vira o selo **"Na lista"** e os botões − e + explicam ao tocar e segurar ("Usei" / "Comprei mais").
+- Gráfico do histórico com legenda do mês mais recente.
+- Cadastro de produto com as 6 unidades mais usadas e **"Mais unidades"**; bandeja e garrafa escritas por extenso.
+
+### Mais confortável no celular
+- Todos os botões e chips com **44px** de altura mínima.
+- Menor texto subiu de 9–11px para **12px**; cinza mais escuro para ler melhor.
+- Uma só cor de "selecionado" (amarelo com borda escura) na lista de compras e no estoque.
+- Botão **+ Produto** encolhe ao rolar para não cobrir os botões − e +.
+- Troca de aba com transição suave.
+
 ## v1.1.0 — Ajustes de uso no celular (19/12/2026)
 
 ### Novo
