@@ -91,6 +91,13 @@ div.settings-row {
   margin-top: var(--sp-4);
 }
 
+.settings-hint {
+  margin: var(--sp-2) var(--sp-1) 0;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
 .swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));

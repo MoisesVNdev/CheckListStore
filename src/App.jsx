@@ -207,6 +207,13 @@ export default function App() {
     }));
   }
 
+  function handleUpdateCartDrafts(updates) {
+    setState((prev) => ({
+      ...prev,
+      cartDraft: { ...prev.cartDraft, ...updates },
+    }));
+  }
+
   function handleFinalizePurchase(entries) {
     if (!entries.length) return;
     const now = new Date().toISOString();
@@ -439,6 +446,7 @@ export default function App() {
             cartDraft={state.cartDraft}
             settings={state.settings}
             onUpdateCartDraft={handleUpdateCartDraft}
+            onUpdateCartDrafts={handleUpdateCartDrafts}
             onFinalizePurchase={handleFinalizePurchase}
             onToggleManualBuy={handleToggleManualBuy}
             onGoToStock={() => setActiveNav('stock')}

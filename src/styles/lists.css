@@ -297,6 +297,19 @@
   color: var(--text-muted);
 }
 
+/* Marcado, aguardando "Confirmar" (modo marcar e confirmar). */
+.shop-card.picked {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.shop-card.picked .check-box {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--on-success);
+  animation: pop 0.25s var(--ease);
+}
+
 /* ---------- Carrinho recolhido ---------- */
 .disclosure {
   display: flex;
@@ -390,6 +403,38 @@
 .cart-bar .btn-primary {
   flex-shrink: 0;
   padding: 0 var(--sp-6);
+}
+
+.pick-bar {
+  padding-left: var(--sp-2);
+}
+
+.pick-bar-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pick-bar-clear:active {
+  background: rgba(127, 127, 127, 0.25);
+}
+
+.pick-bar-count {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.pick-bar .btn-success {
+  flex-shrink: 0;
+  padding: 0 var(--sp-5);
 }
 
 /* ---------- Estado vazio ---------- */
