@@ -1,0 +1,467 @@
+/* ==========================================================
+   Ajustes, Histórico e Calculadora
+   ========================================================== */
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Ajustes ---------- */
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.settings-group {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.settings-group.padded {
+  padding: var(--sp-3) var(--sp-4) var(--sp-4);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-4);
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+div.settings-row {
+  cursor: default;
+}
+
+.settings-row + .settings-row {
+  border-top: 1px solid var(--border);
+}
+
+.settings-row:active:not(div) {
+  background: var(--bg-subtle);
+}
+
+.settings-row-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.row-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.settings-note {
+  margin: 0 var(--sp-1);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.field-label.spaced {
+  margin-top: var(--sp-4);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: var(--sp-2);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: var(--sp-2) 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.swatch span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.swatch small {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.swatch.active {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+/* ---------- Histórico ---------- */
+.month-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  height: 150px;
+  padding: var(--sp-3) var(--sp-3) var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.month-bar {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.month-bar-value {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.month-bar-fill {
+  width: 100%;
+  max-width: 36px;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--accent);
+}
+
+.month-bar:last-child .month-bar-fill {
+  background: var(--text-primary);
+}
+
+.month-bar-label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.list-section .section-title.plain {
+  text-transform: none;
+}
+
+.compare-trophy {
+  color: var(--success);
+}
+
+.receipt-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.receipt-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--sp-2) var(--sp-3);
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.receipt-head > svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.receipt-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  line-height: 1;
+}
+
+.receipt-day strong {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.receipt-day small {
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.receipt-total {
+  flex-shrink: 0;
+  font-size: var(--fs-md);
+  font-weight: 800;
+}
+
+.receipt-items {
+  list-style: none;
+  margin: 0;
+  padding: var(--sp-1) var(--sp-3) var(--sp-3);
+  border-top: 1px dashed var(--border-strong);
+}
+
+.receipt-items li + li {
+  border-top: 1px solid var(--border);
+}
+
+.receipt-items li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 48px;
+  padding: var(--sp-1) 0;
+}
+
+.receipt-item-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.price-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.price-row-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  font-weight: 800;
+}
+
+.price-row-value small {
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.ranking {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.ranking .field-label {
+  margin: 0;
+}
+
+.ranking-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ranking-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.ranking-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ranking-trophy {
+  color: var(--warning);
+}
+
+.ranking-bar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.ranking-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--border-strong);
+}
+
+.ranking-row.best .ranking-bar span {
+  background: var(--success);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.timeline li.lowest {
+  border-radius: var(--radius-sm);
+  background: var(--success-soft);
+  border-bottom-color: transparent;
+}
+
+.timeline-date {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+}
+
+/* ---------- Calculadora ---------- */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-3);
+}
+
+.compare-option {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-app);
+  transition: border-color 0.2s var(--ease);
+}
+
+.compare-option.winner {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.compare-option-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 26px;
+  margin-bottom: var(--sp-2);
+}
+
+.compare-option .field-label {
+  margin-top: var(--sp-2);
+}
+
+.compare-qty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: 6px;
+}
+
+.compare-qty .select {
+  padding: 0 6px;
+  text-align: center;
+}
+
+.compare-option .money-input {
+  padding: 0 var(--sp-2);
+}
+
+.compare-result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: var(--fs-sm);
+}
+
+.compare-result.has-winner {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.compare-result-prices {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  color: var(--text-secondary);
+}
+
+.compare-result-verdict {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}

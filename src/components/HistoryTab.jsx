@@ -1,275 +1,278 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, ChevronRight, History, Receipt, TrendingDown, TrendingUp } from 'lucide-react';
+import { ChevronDown, ChevronRight, LineChart, Receipt, Search, TrendingDown, TrendingUp, Trophy } from 'lucide-react';
 import { ProductIcon } from '../data/productIcons.jsx';
-import { formatCurrency, formatDateTime, formatQty } from '../utils/format.js';
+import { formatCurrency, formatDateShort, formatDateTime, formatQty } from '../utils/format.js';
+import { getProductPriceInfo } from '../utils/storage.js';
+import BottomSheet from './ui/BottomSheet.jsx';
+import Segmented from './ui/Segmented.jsx';
 
-export default function HistoryTab({ receipts, products, stores, activeProfile }) {
-  const [subTab, setSubTab] = useState('receipts'); // 'receipts' | 'prices'
-  const [expandedReceiptId, setExpandedReceiptId] = useState(null);
-  const [selectedProductId, setSelectedProductId] = useState('');
+const monthFormatter = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
+
+const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
+function monthKey(iso) {
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+function PriceSheet({ product, storeMap, onClose }) {
+  const history = product.priceHistory || [];
+  const lowest = history.reduce((best, h) => (!best || h.unitPrice < best.unitPrice ? h : best), null);
+
+  const ranking = useMemo(() => {
+    const byStore = {};
+    for (const entry of history) byStore[entry.storeId || '_other'] = entry;
+    return Object.entries(byStore)
+      .map(([key, entry]) => ({ storeId: key === '_other' ? null : key, unitPrice: entry.unitPrice, date: entry.date }))
+      .sort((a, b) => a.unitPrice - b.unitPrice);
+  }, [history]);
+
+  const maxPrice = ranking.length ? ranking[ranking.length - 1].unitPrice : 1;
+
+  return (
+    <BottomSheet
+      title={product.name}
+      subtitle={`Preço por ${product.unit} · ${history.length} ${history.length === 1 ? 'registro' : 'registros'}`}
+      icon={<ProductIcon icon={product.icon} customImage={product.customImage} size={40} />}
+      onClose={onClose}
+      size="tall"
+    >
+      {ranking.length > 1 && (
+        <div className="ranking">
+          <span className="field-label">Onde está mais barato (último preço)</span>
+          {ranking.map((row, idx) => {
+            const s = row.storeId ? storeMap[row.storeId] : null;
+            return (
+              <div key={row.storeId || 'other'} className={`ranking-row ${idx === 0 ? 'best' : ''}`}>
+                <div className="ranking-head">
+                  <span className="store-code">{s ? s.code : '—'}</span>
+                  <span className="ranking-name">{s ? s.name : 'Sem mercado'}</span>
+                  {idx === 0 && <Trophy size={16} className="ranking-trophy" aria-label="Mais barato" />}
+                  <strong className="tabular">{formatCurrency(row.unitPrice)}</strong>
+                </div>
+                <div className="ranking-bar">
+                  <span style={{ width: `${Math.max(12, (row.unitPrice / maxPrice) * 100)}%` }} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div>
+        <span className="field-label">Linha do tempo</span>
+        <ul className="timeline">
+          {[...history].reverse().map((entry) => {
+            const s = entry.storeId ? storeMap[entry.storeId] : null;
+            const isLowest = lowest && entry.id === lowest.id;
+            return (
+              <li key={entry.id} className={isLowest ? 'lowest' : ''}>
+                <div>
+                  <span className="timeline-date">{formatDateTime(entry.date)}</span>
+                  <span className="timeline-meta">
+                    {s && <span className="store-mini">{s.code}</span>}
+                    {entry.packDesc && <span>{entry.packDesc}</span>}
+                    {isLowest && <span className="badge badge-ok">Menor preço</span>}
+                  </span>
+                </div>
+                <strong className="tabular">{formatCurrency(entry.unitPrice)}</strong>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </BottomSheet>
+  );
+}
+
+export default function HistoryTab({ receipts, products, stores, activeProfile, settings }) {
+  const [view, setView] = useState('receipts');
+  const [openReceiptId, setOpenReceiptId] = useState(null);
+  const [priceProductId, setPriceProductId] = useState(null);
+  const [query, setQuery] = useState('');
 
   const storeMap = useMemo(() => Object.fromEntries(stores.map((s) => [s.id, s])), [stores]);
 
-  const profileReceipts = useMemo(() => {
-    return [...receipts]
-      .filter((r) => !r.profileIds || r.profileIds.includes(activeProfile.id))
-      .sort((a, b) => new Date(b.date) - new Date(a.date));
-  }, [receipts, activeProfile.id]);
+  const profileReceipts = useMemo(
+    () =>
+      [...receipts]
+        .filter((r) => !r.profileIds || r.profileIds.includes(activeProfile.id))
+        .sort((a, b) => new Date(b.date) - new Date(a.date)),
+    [receipts, activeProfile.id]
+  );
+
+  const months = useMemo(() => {
+    const map = new Map();
+    for (const r of profileReceipts) {
+      const key = monthKey(r.date);
+      if (!map.has(key)) map.set(key, { key, label: capitalize(monthFormatter.format(new Date(r.date))), total: 0, items: [] });
+      const m = map.get(key);
+      m.total += r.totalPaid || 0;
+      m.items.push(r);
+    }
+    return [...map.values()];
+  }, [profileReceipts]);
+
+  const maxMonthTotal = Math.max(1, ...months.map((m) => m.total));
 
   const productsWithPrices = useMemo(() => {
-    return products.filter(
-      (p) => p.profileId === activeProfile.id && Array.isArray(p.priceHistory) && p.priceHistory.length > 0
-    );
-  }, [products, activeProfile.id]);
+    const q = query.trim().toLowerCase();
+    return products
+      .filter((p) => p.profileId === activeProfile.id && p.priceHistory?.length > 0)
+      .filter((p) => !q || p.name.toLowerCase().includes(q))
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  }, [products, activeProfile.id, query]);
 
-  const activeProduct = useMemo(() => {
-    if (!productsWithPrices.length) return null;
-    return (
-      productsWithPrices.find((p) => p.id === selectedProductId) || productsWithPrices[0]
-    );
-  }, [productsWithPrices, selectedProductId]);
-
-  const lowestEntryId = useMemo(() => {
-    if (!activeProduct?.priceHistory?.length) return null;
-    let best = activeProduct.priceHistory[0];
-    for (const h of activeProduct.priceHistory) {
-      if (h.unitPrice < best.unitPrice) best = h;
-    }
-    return best.id;
-  }, [activeProduct]);
-
-  const storeRanking = useMemo(() => {
-    if (!activeProduct?.priceHistory?.length) return [];
-    const byStore = {};
-    for (const entry of activeProduct.priceHistory) {
-      const key = entry.storeId || '_other';
-      byStore[key] = entry;
-    }
-    const list = Object.entries(byStore).map(([key, entry]) => ({
-      storeId: key === '_other' ? null : key,
-      unitPrice: entry.unitPrice,
-      date: entry.date,
-    }));
-    list.sort((a, b) => a.unitPrice - b.unitPrice);
-    return list;
-  }, [activeProduct]);
+  const priceProduct = priceProductId ? products.find((p) => p.id === priceProductId) : null;
 
   return (
     <>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-        <button
-          type="button"
-          className={`btn btn-sm ${subTab === 'receipts' ? 'btn-primary' : 'btn-secondary'}`}
-          onClick={() => setSubTab('receipts')}
-        >
-          <Receipt size={16} />
-          Recibos ({profileReceipts.length})
-        </button>
-        <button
-          type="button"
-          className={`btn btn-sm ${subTab === 'prices' ? 'btn-primary' : 'btn-secondary'}`}
-          onClick={() => setSubTab('prices')}
-        >
-          <TrendingDown size={16} />
-          Preços ({productsWithPrices.length})
-        </button>
-      </div>
+      <Segmented
+        label="Histórico"
+        value={view}
+        onChange={setView}
+        options={[
+          { value: 'receipts', label: `Compras · ${profileReceipts.length}`, icon: <Receipt size={16} /> },
+          { value: 'prices', label: 'Preços', icon: <LineChart size={16} /> },
+        ]}
+      />
 
-      {subTab === 'receipts' ? (
-        profileReceipts.length === 0 ? (
+      {view === 'receipts' &&
+        (profileReceipts.length === 0 ? (
           <div className="empty-state">
-            <History size={36} color="var(--accent)" />
-            <strong>Nenhuma compra finalizada ainda</strong>
-            <p>
-              Quando você finalizar uma compra na aba Compras, o recibo ficará salvo aqui com data, mercado e valores.
-            </p>
+            <span className="empty-icon">
+              <Receipt size={28} />
+            </span>
+            <strong>Nenhuma compra ainda</strong>
+            <p>Ao finalizar uma compra, o recibo aparece aqui com data, mercado e valores.</p>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {profileReceipts.map((r) => {
-              const isOpen = expandedReceiptId === r.id;
-              const store = r.storeId ? storeMap[r.storeId] : null;
-              return (
-                <div key={r.id} className="card">
-                  <button
-                    type="button"
-                    onClick={() => setExpandedReceiptId(isOpen ? null : r.id)}
-                    style={{
-                      width: '100%',
-                      background: 'none',
-                      border: 'none',
-                      padding: 0,
-                      textAlign: 'left',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 8,
-                    }}
-                  >
-                    <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, fontSize: '0.94rem', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <span>{formatDateTime(r.date)}</span>
-                        {store && <span className="badge badge-store">{store.code} · {store.name}</span>}
-                      </div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 2 }}>
-                        {r.items.length} {r.items.length === 1 ? 'item' : 'itens'}
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
-                      <strong className="tabular" style={{ fontSize: '1rem' }}>
-                        {formatCurrency(r.totalPaid)}
-                      </strong>
-                      {isOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-                    </div>
-                  </button>
-
-                  {isOpen && (
-                    <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px dashed var(--border)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                      {r.items.map((item, idx) => {
-                        const itemStore = item.storeId ? storeMap[item.storeId] : null;
-                        return (
-                          <div
-                            key={`${item.productId}_${idx}`}
-                            style={{
-                              display: 'flex',
-                              justifyContent: 'space-between',
-                              alignItems: 'flex-start',
-                              gap: 8,
-                              fontSize: '0.84rem',
-                            }}
-                          >
-                            <div style={{ minWidth: 0 }}>
-                              <div style={{ fontWeight: 600, overflowWrap: 'anywhere', display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
-                                <span>{item.name}</span>
-                                {itemStore && <span className="badge badge-store">{itemStore.code}</span>}
-                                {r.profileIds && r.profileIds.length > 1 && item.profileName && (
-                                  <span className="badge badge-profile">{item.profileName}</span>
-                                )}
-                              </div>
-                              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                                +{formatQty(item.qtyAdded, item.unit)} ({formatCurrency(item.unitPrice)}/{item.unit})
-                              </div>
-                            </div>
-                            <strong className="tabular" style={{ flexShrink: 0 }}>
-                              {formatCurrency(item.totalPaid)}
-                            </strong>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )
-      ) : productsWithPrices.length === 0 ? (
-        <div className="empty-state">
-          <TrendingUp size={36} color="var(--accent)" />
-          <strong>Sem histórico de preços em {activeProfile.name}</strong>
-          <p>
-            Registre preços ao marcar itens no carrinho e finalize a compra para acompanhar a variação entre mercados.
-          </p>
-        </div>
-      ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div className="field">
-            <label>Selecione o produto</label>
-            <select
-              className="select"
-              value={activeProduct?.id || ''}
-              onChange={(e) => setSelectedProductId(e.target.value)}
-            >
-              {productsWithPrices.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} ({p.unit})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {activeProduct && (
-            <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <ProductIcon icon={activeProduct.icon} customImage={activeProduct.customImage} size={40} />
-                <div>
-                  <strong style={{ fontSize: '0.98rem' }}>{activeProduct.name}</strong>
-                  <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                    Preço normalizado por {activeProduct.unit}
+          <>
+            {months.length > 1 && (
+              <div className="month-chart" aria-label="Gastos por mês">
+                {[...months].reverse().slice(-6).map((m) => (
+                  <div key={m.key} className="month-bar">
+                    <span className="month-bar-value tabular">{formatCurrency(m.total).replace(/,\d+$/, '')}</span>
+                    <span className="month-bar-fill" style={{ height: `${Math.max(6, (m.total / maxMonthTotal) * 100)}%` }} />
+                    <span className="month-bar-label">{m.label.slice(0, 3)}</span>
                   </div>
-                </div>
+                ))}
               </div>
+            )}
 
-              {storeRanking.length > 1 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '10px', borderRadius: 10, background: 'var(--bg-app)' }}>
-                  <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--text-muted)' }}>
-                    Placar por Supermercado (último preço)
-                  </span>
-                  {storeRanking.map((row, idx) => {
-                    const s = row.storeId ? storeMap[row.storeId] : null;
-                    const maxPrice = storeRanking[storeRanking.length - 1].unitPrice || 1;
-                    const pct = Math.max(18, Math.round((row.unitPrice / maxPrice) * 100));
+            {months.map((m) => (
+              <section key={m.key} className="list-section">
+                <h3 className="section-title plain">
+                  {m.label}
+                  <span className="section-count tabular">{formatCurrency(m.total)}</span>
+                </h3>
+                <ul className="card-list">
+                  {m.items.map((r) => {
+                    const isOpen = openReceiptId === r.id;
+                    const store = r.storeId ? storeMap[r.storeId] : null;
                     return (
-                      <div key={row.storeId || 'other'} style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.82rem' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                            {s ? <span className="badge badge-store">{s.code}</span> : <span className="badge badge-profile">Outro</span>}
-                            <span>{s ? s.name : 'Sem mercado'}</span>
-                            {idx === 0 && <span className="badge badge-ok">Melhor</span>}
+                      <li key={r.id} className="receipt-card">
+                        <button
+                          type="button"
+                          className="receipt-head"
+                          onClick={() => setOpenReceiptId(isOpen ? null : r.id)}
+                          aria-expanded={isOpen}
+                        >
+                          <span className="receipt-day">
+                            <strong>{new Date(r.date).getDate()}</strong>
+                            <small>{formatDateShort(r.date).slice(3, 5)}</small>
                           </span>
-                          <strong className="tabular">{formatCurrency(row.unitPrice)}/{activeProduct.unit}</strong>
-                        </div>
-                        <div style={{ height: 5, borderRadius: 99, background: 'var(--border)', overflow: 'hidden' }}>
-                          <div style={{ width: `${pct}%`, height: '100%', background: idx === 0 ? 'var(--success)' : 'var(--accent)' }} />
-                        </div>
-                      </div>
+                          <span className="row-text">
+                            <span className="row-title">{store ? store.name : 'Compra'}</span>
+                            <span className="row-caption">
+                              {r.items.length} {r.items.length === 1 ? 'item' : 'itens'} ·{' '}
+                              {new Date(r.date).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                            </span>
+                          </span>
+                          <strong className="receipt-total tabular">{formatCurrency(r.totalPaid)}</strong>
+                          {isOpen ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
+                        </button>
+                        {isOpen && (
+                          <ul className="receipt-items">
+                            {r.items.map((item, idx) => {
+                              const itemStore = item.storeId ? storeMap[item.storeId] : null;
+                              return (
+                                <li key={`${item.productId}_${idx}`}>
+                                  <span className="row-text">
+                                    <span className="receipt-item-name">
+                                      {item.name}
+                                      {itemStore && itemStore.id !== r.storeId && <span className="store-mini">{itemStore.code}</span>}
+                                      {r.profileIds?.length > 1 && item.profileName && <span className="tag">{item.profileName}</span>}
+                                    </span>
+                                    <span className="row-caption tabular">
+                                      +{formatQty(item.qtyAdded, item.unit)} · {formatCurrency(item.unitPrice)}/{item.unit}
+                                    </span>
+                                  </span>
+                                  <strong className="tabular">{formatCurrency(item.totalPaid)}</strong>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        )}
+                      </li>
                     );
                   })}
-                </div>
-              )}
+                </ul>
+              </section>
+            ))}
+          </>
+        ))}
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {[...activeProduct.priceHistory].reverse().map((entry) => {
-                  const s = entry.storeId ? storeMap[entry.storeId] : null;
-                  const isLowest = entry.id === lowestEntryId;
-                  return (
-                    <div
-                      key={entry.id}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: 8,
-                        padding: '8px 10px',
-                        borderRadius: 10,
-                        background: isLowest ? 'var(--success-soft)' : 'var(--bg-app)',
-                      }}
-                    >
-                      <div style={{ minWidth: 0 }}>
-                        <div style={{ fontSize: '0.82rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                          <span>{formatDateTime(entry.date)}</span>
-                          {s && <span className="badge badge-store">{s.code} · {s.name}</span>}
-                          {isLowest && <span className="badge badge-ok">Menor preço</span>}
-                        </div>
-                        {entry.packDesc && (
-                          <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                            {entry.packDesc}
-                          </div>
-                        )}
-                      </div>
-                      <strong className="tabular" style={{ flexShrink: 0 }}>
-                        {formatCurrency(entry.unitPrice)}/{activeProduct.unit}
-                      </strong>
-                    </div>
-                  );
-                })}
-              </div>
+      {view === 'prices' && (
+        <>
+          <div className="search-box">
+            <Search size={18} />
+            <input
+              type="search"
+              className="search-input"
+              placeholder="Buscar produto…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </div>
+          {productsWithPrices.length === 0 ? (
+            <div className="empty-state">
+              <span className="empty-icon">
+                <LineChart size={28} />
+              </span>
+              <strong>Sem preços registrados</strong>
+              <p>Informe o preço ao colocar itens no carrinho. Depois de finalizar, a evolução aparece aqui.</p>
             </div>
+          ) : (
+            <ul className="card-list">
+              {productsWithPrices.map((p) => {
+                const info = getProductPriceInfo(p, settings.priceRefMode, null);
+                return (
+                  <li key={p.id}>
+                    <button type="button" className="price-row" onClick={() => setPriceProductId(p.id)}>
+                      <ProductIcon icon={p.icon} customImage={p.customImage} size={40} />
+                      <span className="row-text">
+                        <span className="row-title">{p.name}</span>
+                        <span className="row-caption tabular">
+                          Menor: {formatCurrency(info.lowestPrice)} · {p.priceHistory.length} registros
+                        </span>
+                      </span>
+                      <span className="price-row-value tabular">
+                        {formatCurrency(info.lastPrice)}
+                        <small>/{p.unit}</small>
+                        {info.trend === 'down' && <TrendingDown size={14} className="trend down" />}
+                        {info.trend === 'up' && <TrendingUp size={14} className="trend up" />}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           )}
-        </div>
+        </>
       )}
+
+      {priceProduct && <PriceSheet product={priceProduct} storeMap={storeMap} onClose={() => setPriceProductId(null)} />}
     </>
   );
 }

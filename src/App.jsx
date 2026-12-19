@@ -3,7 +3,7 @@ import { History, Package, Settings, ShoppingCart } from 'lucide-react';
 import Header from './components/Header.jsx';
 import HistoryTab from './components/HistoryTab.jsx';
 import PresetModal from './components/PresetModal.jsx';
-import PriceCompareModal from './components/PriceCompareModal.jsx';
+import PriceCompareSheet from './components/PriceCompareSheet.jsx';
 import ProfileSheet from './components/ProfileSheet.jsx';
 import ProductSheet from './components/ProductSheet.jsx';
 import SettingsTab from './components/SettingsTab.jsx';
@@ -417,6 +417,7 @@ export default function App() {
             products={state.products}
             stores={state.stores}
             activeProfile={activeProfile}
+            settings={state.settings}
           />
         )}
 
@@ -425,18 +426,15 @@ export default function App() {
             profiles={state.profiles}
             stores={state.stores}
             settings={state.settings}
-            onAddProfile={handleAddProfile}
-            onRenameProfile={handleRenameProfile}
-            onDeleteProfile={handleDeleteProfile}
-            onAddStore={handleAddStore}
-            onDeleteStore={handleDeleteStore}
+            onOpenProfiles={() => setOpenSheet('profiles')}
+            onOpenStores={() => setOpenSheet('stores')}
             onUpdateSettings={handleUpdateSettings}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
             isDemoMode={IS_DEMO_MODE}
             onResetDemo={() => {
               setState(buildDemoState());
-              notify('Dados de teste restaurados!');
+              notify('Dados de demonstração restaurados!');
             }}
           />
         )}
@@ -489,7 +487,7 @@ export default function App() {
         />
       )}
 
-      {showCalculator && <PriceCompareModal onClose={() => setShowCalculator(false)} />}
+      {showCalculator && <PriceCompareSheet onClose={() => setShowCalculator(false)} />}
 
       {showPresets && (
         <PresetModal
