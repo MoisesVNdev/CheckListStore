@@ -14,7 +14,7 @@ import {
 import { COLOR_PALETTES } from '../data/themes.js';
 import Segmented from './ui/Segmented.jsx';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 function SettingsRow({ icon, title, caption, trailing, onClick, as = 'button', children }) {
   const content = (
@@ -86,7 +86,22 @@ export default function SettingsTab({
       <section className="settings-section">
         <h3 className="section-title">Compras</h3>
         <div className="settings-group padded">
-          <span className="field-label">Preço de referência na lista</span>
+          <span className="field-label">Ao tocar no quadradinho do item</span>
+          <Segmented
+            label="Ao tocar no quadradinho do item"
+            value={settings.cartCheckMode === 'direct' ? 'direct' : 'confirm'}
+            onChange={(v) => onUpdateSettings({ cartCheckMode: v })}
+            options={[
+              { value: 'confirm', label: 'Marcar e confirmar' },
+              { value: 'direct', label: 'Direto no carrinho' },
+            ]}
+          />
+          <p className="settings-hint">
+            {settings.cartCheckMode === 'direct'
+              ? 'Cada toque já coloca o item no carrinho.'
+              : 'Marque vários itens e toque em "Confirmar" para pôr todos no carrinho de uma vez.'}
+          </p>
+          <span className="field-label spaced">Preço de referência na lista</span>
           <Segmented
             label="Preço de referência"
             value={settings.priceRefMode}

@@ -25,6 +25,7 @@ Guia para o Claude (e qualquer IA ou dev) trabalhar neste projeto. Leia também 
 - `npm test` — testes unitários
 - `npm run build` — build de produção em `dist/`
 - `npm run preview` — servir o build
+- Dev e preview rodam com `host: true` e mostram o IP da rede local para testar no celular (mesmo Wi-Fi)
 
 ## Regras obrigatórias
 

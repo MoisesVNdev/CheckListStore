@@ -179,6 +179,21 @@ export default function App() {
     notify('Produto excluído.');
   }
 
+  function handleDeleteProducts(ids) {
+    if (!ids.length) return;
+    const remove = new Set(ids);
+    setState((prev) => {
+      const nextDraft = { ...prev.cartDraft };
+      ids.forEach((id) => delete nextDraft[id]);
+      return {
+        ...prev,
+        products: prev.products.filter((p) => !remove.has(p.id)),
+        cartDraft: nextDraft,
+      };
+    });
+    notify(ids.length === 1 ? 'Produto excluído.' : `${ids.length} produtos excluídos.`);
+  }
+
   function handleUpdateQty(productId, qty) {
     setState((prev) => ({
       ...prev,
@@ -204,6 +219,13 @@ export default function App() {
         ...prev.cartDraft,
         [productId]: draftData,
       },
+    }));
+  }
+
+  function handleUpdateCartDrafts(updates) {
+    setState((prev) => ({
+      ...prev,
+      cartDraft: { ...prev.cartDraft, ...updates },
     }));
   }
 
@@ -439,6 +461,7 @@ export default function App() {
             cartDraft={state.cartDraft}
             settings={state.settings}
             onUpdateCartDraft={handleUpdateCartDraft}
+            onUpdateCartDrafts={handleUpdateCartDrafts}
             onFinalizePurchase={handleFinalizePurchase}
             onToggleManualBuy={handleToggleManualBuy}
             onGoToStock={() => setActiveNav('stock')}
@@ -464,6 +487,7 @@ export default function App() {
             onEditProduct={(product) => setProductModal({ mode: 'edit', product })}
             onUpdateQty={handleUpdateQty}
             onToggleManualBuy={handleToggleManualBuy}
+            onDeleteProducts={handleDeleteProducts}
             onOpenPresets={() => setShowPresets(true)}
           />
         )}

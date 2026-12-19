@@ -30,6 +30,7 @@ export function getDefaultState() {
       paletteId: 'bloco',
       priceRefMode: 'last', // 'last' | 'lowest'
       unifiedShoppingList: false,
+      cartCheckMode: 'confirm', // 'confirm' (marca e confirma em lote) | 'direct'
       themeRev: 2,
     },
   };

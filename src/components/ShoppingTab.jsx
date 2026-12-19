@@ -9,6 +9,7 @@ import {
   ShoppingCart,
   TrendingDown,
   TrendingUp,
+  X,
 } from 'lucide-react';
 import { CATEGORIES } from '../data/categories.js';
 import { ProductIcon } from '../data/productIcons.jsx';
@@ -30,6 +31,7 @@ export default function ShoppingTab({
   cartDraft,
   settings,
   onUpdateCartDraft,
+  onUpdateCartDrafts,
   onFinalizePurchase,
   onToggleManualBuy,
   onGoToStock,
@@ -108,27 +110,75 @@ export default function ShoppingTab({
     [pendingItems, effectiveCategory]
   );
 
-  function setChecked(product, draft, nextChecked) {
-    onUpdateCartDraft(product.id, { ...draft, checked: nextChecked });
-    if (navigator.vibrate && nextChecked) navigator.vibrate(12);
+  // 'confirm': o quadradinho só marca o item; ele vai para o carrinho ao tocar em "Confirmar".
+  // 'direct': o quadradinho já põe no carrinho.
+  const confirmMode = settings.cartCheckMode !== 'direct';
+  const pickedItems = useMemo(
+    () => pendingItems.filter((p) => Boolean(cartDraft[p.id]?.picked)),
+    [pendingItems, cartDraft]
+  );
 
-    // Ao terminar um "corredor" filtrado, avança para o próximo com pendências.
-    if (nextChecked && effectiveCategory !== 'all') {
-      const remaining = pendingItems.filter(
-        (i) => normalizeCat(i.category) === effectiveCategory && i.id !== product.id
-      );
-      if (remaining.length === 0) {
-        const nextCat = categoryTabs.find((c) => c.id !== effectiveCategory);
-        const currentName = CATEGORIES.find((c) => c.id === effectiveCategory)?.name || '';
-        if (nextCat) {
-          setActiveCategory(nextCat.id);
-          onNotify(`${currentName} concluído! Próximo: ${nextCat.name}`);
-        } else {
-          setActiveCategory('all');
-          onNotify('Lista completa! Tudo no carrinho.');
-        }
-      }
+  /**
+   * Ao terminar um "corredor" filtrado, avança para o próximo com pendências.
+   * Retorna a mensagem a mostrar (ou null).
+   */
+  function advanceCategoryAfter(movedIds) {
+    if (effectiveCategory === 'all') return null;
+    const remaining = pendingItems.filter(
+      (i) => normalizeCat(i.category) === effectiveCategory && !movedIds.has(i.id)
+    );
+    if (remaining.length > 0) return null;
+    const nextCat = categoryTabs.find((c) => c.id !== effectiveCategory);
+    const currentName = CATEGORIES.find((c) => c.id === effectiveCategory)?.name || '';
+    if (nextCat) {
+      setActiveCategory(nextCat.id);
+      return `${currentName} concluído! Próximo: ${nextCat.name}`;
     }
+    setActiveCategory('all');
+    return 'Lista completa! Tudo no carrinho.';
+  }
+
+  function setChecked(product, draft, nextChecked) {
+    onUpdateCartDraft(product.id, { ...draft, checked: nextChecked, picked: false });
+    if (navigator.vibrate && nextChecked) navigator.vibrate(12);
+    if (nextChecked) {
+      const msg = advanceCategoryAfter(new Set([product.id]));
+      if (msg) onNotify(msg);
+    }
+  }
+
+  function handleCheckTap(product, draft) {
+    if (draft.checked) {
+      setChecked(product, draft, false);
+      return;
+    }
+    if (confirmMode) {
+      onUpdateCartDraft(product.id, { ...draft, picked: !draft.picked });
+      if (navigator.vibrate && !draft.picked) navigator.vibrate(8);
+      return;
+    }
+    setChecked(product, draft, true);
+  }
+
+  function confirmPicked() {
+    if (!pickedItems.length) return;
+    const updates = {};
+    pickedItems.forEach((p) => {
+      updates[p.id] = { ...getDraftFor(p), checked: true, picked: false };
+    });
+    onUpdateCartDrafts(updates);
+    if (navigator.vibrate) navigator.vibrate(20);
+    const n = pickedItems.length;
+    const msg = advanceCategoryAfter(new Set(Object.keys(updates)));
+    onNotify(msg || `${n} ${n === 1 ? 'item foi' : 'itens foram'} para o carrinho.`);
+  }
+
+  function clearPicked() {
+    const updates = {};
+    pickedItems.forEach((p) => {
+      updates[p.id] = { ...getDraftFor(p), picked: false };
+    });
+    onUpdateCartDrafts(updates);
   }
 
   const listEstimate = useMemo(() => {
@@ -197,15 +247,28 @@ export default function ShoppingTab({
     const calc = typedPrice ? computePurchaseEntry({ ...draft, productUnit: product.unit }) : null;
 
     return (
-      <li key={product.id} className={`shop-card ${draft.checked ? 'checked' : ''}`}>
+      <li
+        key={product.id}
+        className={`shop-card ${draft.checked ? 'checked' : ''} ${!draft.checked && draft.picked ? 'picked' : ''}`}
+      >
         <button
           type="button"
           className="check-hit"
-          onClick={() => setChecked(product, draft, !draft.checked)}
-          aria-pressed={draft.checked}
-          aria-label={draft.checked ? `Tirar ${product.name} do carrinho` : `Colocar ${product.name} no carrinho`}
+          onClick={() => handleCheckTap(product, draft)}
+          aria-pressed={Boolean(draft.checked || draft.picked)}
+          aria-label={
+            draft.checked
+              ? `Tirar ${product.name} do carrinho`
+              : confirmMode
+                ? draft.picked
+                  ? `Desmarcar ${product.name}`
+                  : `Marcar ${product.name}`
+                : `Colocar ${product.name} no carrinho`
+          }
         >
-          <span className="check-box">{draft.checked && <Check size={18} strokeWidth={3.2} />}</span>
+          <span className="check-box">
+            {(draft.checked || draft.picked) && <Check size={18} strokeWidth={3.2} />}
+          </span>
         </button>
 
         <button
@@ -372,7 +435,25 @@ export default function ShoppingTab({
         </>
       )}
 
-      {checkedItems.length > 0 && (
+      {pickedItems.length > 0 && (
+        <div className="cart-bar pick-bar" role="region" aria-label="Itens marcados">
+          <button type="button" className="pick-bar-clear" onClick={clearPicked} aria-label="Desmarcar todos">
+            <X size={20} />
+          </button>
+          <div className="cart-bar-totals">
+            <span className="cart-bar-label">Confira e confirme</span>
+            <strong className="pick-bar-count tabular">
+              {pickedItems.length} {pickedItems.length === 1 ? 'marcado' : 'marcados'}
+            </strong>
+          </div>
+          <button type="button" className="btn btn-success btn-lg" onClick={confirmPicked}>
+            <ShoppingCart size={18} />
+            Confirmar
+          </button>
+        </div>
+      )}
+
+      {checkedItems.length > 0 && pickedItems.length === 0 && (
         <div className="cart-bar">
           <div className="cart-bar-totals">
             <span className="cart-bar-label">

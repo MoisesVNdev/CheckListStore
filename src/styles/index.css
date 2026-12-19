@@ -25,6 +25,7 @@
   /* Semânticas */
   --success: #15803d;
   --success-soft: #dcfce7;
+  --on-success: #ffffff;
   --danger: #b91c1c;
   --danger-soft: #fee2e2;
   --warning: #b45309;
@@ -77,6 +78,7 @@
   --border-strong: #453e34;
   --success: #4ade80;
   --success-soft: rgba(74, 222, 128, 0.14);
+  --on-success: #052e16;
   --danger: #f87171;
   --danger-soft: rgba(248, 113, 113, 0.14);
   --warning: #fbbf24;

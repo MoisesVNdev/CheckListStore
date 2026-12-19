@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Scale, Trophy } from 'lucide-react';
 import BottomSheet from './ui/BottomSheet.jsx';
-import { UNITS, canConvertUnits, convertQuantity } from '../data/units.js';
+import { canConvertUnits, convertQuantity } from '../data/units.js';
+
+// Só as unidades que fazem sentido para comparar preço (as demais contam como "un").
+const COMPARE_UNITS = ['g', 'kg', 'un', 'ml', 'L'];
 import { formatCurrency, parseDecimal } from '../utils/format.js';
 
 function Option({ label, value, onChange, winner }) {
@@ -14,27 +17,27 @@ function Option({ label, value, onChange, winner }) {
       <label className="field-label" htmlFor={`qty-${label}`}>
         Tamanho
       </label>
-      <div className="compare-qty">
-        <input
-          id={`qty-${label}`}
-          type="text"
-          inputMode="decimal"
-          className="input tabular"
-          value={value.qty}
-          onChange={(e) => onChange({ ...value, qty: e.target.value })}
-        />
-        <select
-          className="select"
-          aria-label={`Unidade da ${label}`}
-          value={value.unit}
-          onChange={(e) => onChange({ ...value, unit: e.target.value })}
-        >
-          {UNITS.map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.short}
-            </option>
-          ))}
-        </select>
+      <input
+        id={`qty-${label}`}
+        type="text"
+        inputMode="decimal"
+        className="input tabular"
+        value={value.qty}
+        onChange={(e) => onChange({ ...value, qty: e.target.value })}
+      />
+      <div className="unit-grid" role="radiogroup" aria-label={`Unidade da ${label}`}>
+        {COMPARE_UNITS.map((u) => (
+          <button
+            key={u}
+            type="button"
+            role="radio"
+            aria-checked={value.unit === u}
+            className={`unit-btn ${value.unit === u ? 'active' : ''}`}
+            onClick={() => onChange({ ...value, unit: u })}
+          >
+            {u}
+          </button>
+        ))}
       </div>
       <label className="field-label" htmlFor={`price-${label}`}>
         Preço

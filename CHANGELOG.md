@@ -2,6 +2,17 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v1.1.0 — Ajustes de uso no celular (19/12/2026)
+
+### Novo
+- **Marcar e confirmar**: o quadradinho da lista agora só marca o item (fica verde) e uma barra **Confirmar** põe todos os marcados no carrinho de uma vez. Evita mandar item para o carrinho sem querer. Em Ajustes → Compras dá para voltar ao modo **Direto no carrinho**.
+- **Seleção múltipla no Estoque**: segure o dedo num produto (ou toque em **Selecionar**), marque vários e exclua de uma vez, com confirmação que mostra o que será apagado.
+- **Testar no celular**: `npm run dev`, `npm run dev:demo` e `npm run preview` mostram o endereço da rede (ex.: `http://192.168.0.10:5173/`) para abrir no celular conectado ao mesmo Wi-Fi.
+
+### Corrigido
+- Unidade da calculadora "Qual compensa mais?" agora são botões (g, kg, un, ml, L) e não vaza mais para fora da gaveta.
+- A faixa de categorias mostra **bordas esmaecidas e setas** quando há mais categorias para o lado, e o item escolhido rola para dentro da tela.
+
 ## v1.0.0 — Nova base e novo visual (19/12/2026)
 
 ### Novo
