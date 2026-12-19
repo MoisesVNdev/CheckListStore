@@ -6,13 +6,14 @@ import '@fontsource/plus-jakarta-sans/600.css';
 import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
 import './styles/index.css';
+import './styles/ui.css';
+import './styles/lists.css';
+import './styles/screens.css';
 import App from './App.jsx';
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
+import { registerServiceWorker } from './utils/pwa.js';
+
+registerServiceWorker();
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

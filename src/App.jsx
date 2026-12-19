@@ -1,13 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { History, Package, Settings, ShoppingCart, X } from 'lucide-react';
+import { Download, History, Package, RefreshCw, Settings, ShoppingCart, Smartphone, X } from 'lucide-react';
 import Header from './components/Header.jsx';
 import HistoryTab from './components/HistoryTab.jsx';
+import InstallSheet from './components/InstallSheet.jsx';
 import PresetModal from './components/PresetModal.jsx';
-import PriceCompareModal from './components/PriceCompareModal.jsx';
-import ProductModal from './components/ProductModal.jsx';
+import PriceCompareSheet from './components/PriceCompareSheet.jsx';
+import ProfileSheet from './components/ProfileSheet.jsx';
+import ProductSheet from './components/ProductSheet.jsx';
 import SettingsTab from './components/SettingsTab.jsx';
 import ShoppingTab from './components/ShoppingTab.jsx';
 import StockTab from './components/StockTab.jsx';
+import StoreSheet from './components/StoreSheet.jsx';
 import { applyTheme } from './data/themes.js';
 import { buildDemoState } from './data/demoSeed.js';
 import { computePurchaseEntry, roundQty } from './data/units.js';
@@ -19,6 +22,9 @@ import {
   parseImportedBackup,
   saveState,
 } from './utils/storage.js';
+import { usePwa } from './utils/pwa.js';
+
+const INSTALL_TIP_KEY = 'liststore_install_tip_dismissed';
 
 const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
@@ -37,10 +43,14 @@ export default function App() {
   const [productModal, setProductModal] = useState(null); // null | { mode: 'new' } | { mode: 'edit', product }
   const [showCalculator, setShowCalculator] = useState(false);
   const [showPresets, setShowPresets] = useState(false);
-  const [quickPrompt, setQuickPrompt] = useState(null); // null | { type: 'profile' | 'store' }
-  const [quickName, setQuickName] = useState('');
-  const [quickCode, setQuickCode] = useState('');
+  const [openSheet, setOpenSheet] = useState(null); // null | 'profiles' | 'stores'
   const [toast, setToast] = useState('');
+  const [showInstall, setShowInstall] = useState(false);
+  const [installTipDismissed, setInstallTipDismissed] = useState(
+    () => localStorage.getItem(INSTALL_TIP_KEY) === '1'
+  );
+  const [storageFull, setStorageFull] = useState(false);
+  const pwa = usePwa();
 
   const activeProfile = useMemo(
     () => state.profiles.find((p) => p.id === state.activeProfileId) || state.profiles[0],
@@ -48,7 +58,8 @@ export default function App() {
   );
 
   useEffect(() => {
-    saveState(state);
+    // Se o armazenamento do aparelho encher, avisa em vez de perder dados em silêncio.
+    setStorageFull(!saveState(state));
   }, [state]);
 
   useEffect(() => {
@@ -60,8 +71,8 @@ export default function App() {
 
   function notify(msg) {
     setToast(msg);
-    window.clearTimeout(window.__rastroToastTimer);
-    window.__rastroToastTimer = window.setTimeout(() => setToast(''), 2800);
+    window.clearTimeout(window.__listStoreToastTimer);
+    window.__listStoreToastTimer = window.setTimeout(() => setToast(''), 2800);
   }
 
   function handleSelectProfile(profileId) {
@@ -97,6 +108,11 @@ export default function App() {
         profiles: remaining,
         activeProfileId: prev.activeProfileId === id ? remaining[0].id : prev.activeProfileId,
         products: prev.products.filter((prod) => prod.profileId !== id),
+        cartDraft: Object.fromEntries(
+          Object.entries(prev.cartDraft).filter(([productId]) =>
+            prev.products.some((prod) => prod.id === productId && prod.profileId !== id)
+          )
+        ),
       };
     });
     notify('Perfil removido.');
@@ -337,7 +353,7 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `rastro-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `list-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     notify('Backup exportado!');
@@ -353,48 +369,66 @@ export default function App() {
     }
   }
 
-  function handleQuickSubmit(e) {
-    e.preventDefault();
-    if (quickPrompt?.type === 'profile') {
-      handleAddProfile(quickName);
-    } else if (quickPrompt?.type === 'store') {
-      handleAddStore({ name: quickName, code: quickCode });
-    }
-    setQuickPrompt(null);
-    setQuickName('');
-    setQuickCode('');
+  function dismissInstallTip() {
+    localStorage.setItem(INSTALL_TIP_KEY, '1');
+    setInstallTipDismissed(true);
   }
+
+  async function handlePromptInstall() {
+    const accepted = await pwa.promptInstall();
+    setShowInstall(false);
+    if (accepted) notify('App instalado! Procure o List Store na tela inicial.');
+  }
+
+  const showInstallTip =
+    !pwa.installed && !installTipDismissed && activeNav === 'shopping' && state.products.length > 0;
 
   return (
     <div className="app-shell">
       <Header
-        profiles={state.profiles}
-        activeProfileId={activeProfile.id}
-        onSelectProfile={handleSelectProfile}
-        onAddProfile={() => {
-          setQuickName('');
-          setQuickPrompt({ type: 'profile' });
-        }}
+        activeProfile={activeProfile}
         stores={state.stores}
         activeStoreFilter={activeStoreFilter}
-        onSelectStoreFilter={setActiveStoreFilter}
-        onQuickAddStore={() => {
-          setQuickName('');
-          setQuickCode('');
-          setQuickPrompt({ type: 'store' });
-        }}
-        themeMode={state.settings.themeMode}
-        onToggleTheme={() =>
-          handleUpdateSettings({
-            themeMode: state.settings.themeMode === 'dark' ? 'light' : 'dark',
-          })
-        }
+        onOpenProfiles={() => setOpenSheet('profiles')}
+        onOpenStores={() => setOpenSheet('stores')}
         onOpenCalculator={() => setShowCalculator(true)}
         unifiedShoppingList={state.settings.unifiedShoppingList}
         activeNav={activeNav}
       />
 
       <main className="app-main">
+        {storageFull && (
+          <div className="alert-banner danger" role="alert">
+            <span>
+              <strong>Memória do navegador cheia.</strong> As últimas mudanças podem não ser salvas. Exporte um backup em
+              Ajustes e apague fotos de produtos.
+            </span>
+          </div>
+        )}
+
+        {pwa.updateReady && (
+          <div className="alert-banner" role="status">
+            <RefreshCw size={18} />
+            <span>Nova versão disponível.</span>
+            <button type="button" className="btn btn-primary btn-sm" onClick={pwa.applyUpdate}>
+              Atualizar
+            </button>
+          </div>
+        )}
+
+        {showInstallTip && (
+          <div className="alert-banner">
+            <Smartphone size={18} />
+            <span>Instale o app na tela inicial para usar no mercado, mesmo sem internet.</span>
+            <button type="button" className="btn btn-primary btn-sm" onClick={() => setShowInstall(true)}>
+              Como?
+            </button>
+            <button type="button" className="icon-btn" onClick={dismissInstallTip} aria-label="Dispensar dica">
+              <X size={18} />
+            </button>
+          </div>
+        )}
+
         {activeNav === 'shopping' && (
           <ShoppingTab
             products={state.products}
@@ -440,6 +474,7 @@ export default function App() {
             products={state.products}
             stores={state.stores}
             activeProfile={activeProfile}
+            settings={state.settings}
           />
         )}
 
@@ -448,18 +483,28 @@ export default function App() {
             profiles={state.profiles}
             stores={state.stores}
             settings={state.settings}
-            onAddProfile={handleAddProfile}
-            onRenameProfile={handleRenameProfile}
-            onDeleteProfile={handleDeleteProfile}
-            onAddStore={handleAddStore}
-            onDeleteStore={handleDeleteStore}
+            onOpenProfiles={() => setOpenSheet('profiles')}
+            onOpenStores={() => setOpenSheet('stores')}
             onUpdateSettings={handleUpdateSettings}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
+            installSlot={
+              pwa.installed ? null : (
+                <button type="button" className="settings-row" onClick={() => setShowInstall(true)}>
+                  <span className="settings-row-icon">
+                    <Download size={20} />
+                  </span>
+                  <span className="row-text">
+                    <span className="row-title">Instalar na tela inicial</span>
+                    <span className="row-caption">Abre como app e funciona offline</span>
+                  </span>
+                </button>
+              )
+            }
             isDemoMode={IS_DEMO_MODE}
             onResetDemo={() => {
               setState(buildDemoState());
-              notify('Dados de teste restaurados!');
+              notify('Dados de demonstração restaurados!');
             }}
           />
         )}
@@ -503,7 +548,7 @@ export default function App() {
 
       {/* Modais */}
       {productModal && (
-        <ProductModal
+        <ProductSheet
           product={productModal.product}
           stores={state.stores}
           onSave={handleSaveProduct}
@@ -512,7 +557,7 @@ export default function App() {
         />
       )}
 
-      {showCalculator && <PriceCompareModal onClose={() => setShowCalculator(false)} />}
+      {showCalculator && <PriceCompareSheet onClose={() => setShowCalculator(false)} />}
 
       {showPresets && (
         <PresetModal
@@ -522,70 +567,44 @@ export default function App() {
         />
       )}
 
-      {quickPrompt && (
-        <div className="modal-backdrop" onClick={() => setQuickPrompt(null)}>
-          <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2 className="modal-title">
-                {quickPrompt.type === 'profile' ? 'Novo Perfil' : 'Novo Supermercado'}
-              </h2>
-              <button
-                type="button"
-                className="btn-icon"
-                onClick={() => setQuickPrompt(null)}
-                aria-label="Fechar"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <form onSubmit={handleQuickSubmit} className="form-grid">
-              <div className="field">
-                <label>
-                  {quickPrompt.type === 'profile'
-                    ? 'Nome do perfil (ex: Lanchonete, Trabalho...)'
-                    : 'Nome do supermercado (ex: Atacadão)'}
-                </label>
-                <input
-                  type="text"
-                  className="input"
-                  value={quickName}
-                  onChange={(e) => setQuickName(e.target.value)}
-                  autoFocus
-                />
-              </div>
-
-              {quickPrompt.type === 'store' && (
-                <div className="field">
-                  <label>Sigla (2 a 3 letras, ex: AT, AS)</label>
-                  <input
-                    type="text"
-                    className="input"
-                    maxLength={3}
-                    style={{ textTransform: 'uppercase' }}
-                    value={quickCode}
-                    onChange={(e) => setQuickCode(e.target.value.toUpperCase())}
-                  />
-                </div>
-              )}
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setQuickPrompt(null)}
-                >
-                  Cancelar
-                </button>
-                <button type="submit" className="btn btn-primary">
-                  Adicionar
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+      {openSheet === 'profiles' && (
+        <ProfileSheet
+          profiles={state.profiles}
+          products={state.products}
+          activeProfileId={activeProfile.id}
+          onSelect={handleSelectProfile}
+          onAdd={handleAddProfile}
+          onRename={handleRenameProfile}
+          onDelete={handleDeleteProfile}
+          onClose={() => setOpenSheet(null)}
+        />
       )}
 
-      {toast && <div className="toast-banner">{toast}</div>}
+      {openSheet === 'stores' && (
+        <StoreSheet
+          stores={state.stores}
+          activeStoreFilter={activeStoreFilter}
+          onSelect={setActiveStoreFilter}
+          onAdd={handleAddStore}
+          onDelete={handleDeleteStore}
+          onClose={() => setOpenSheet(null)}
+        />
+      )}
+
+      {showInstall && (
+        <InstallSheet
+          ios={pwa.ios}
+          canPromptInstall={pwa.canPromptInstall}
+          onPromptInstall={handlePromptInstall}
+          onClose={() => setShowInstall(false)}
+        />
+      )}
+
+      {toast && (
+        <div className="toast-banner" role="status">
+          {toast}
+        </div>
+      )}
     </div>
   );
 }

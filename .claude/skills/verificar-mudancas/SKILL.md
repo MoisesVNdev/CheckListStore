@@ -1,9 +1,9 @@
 ---
 name: verificar-mudancas
-description: Use antes de dizer que uma mudança no Rastro está pronta, para testar, compilar e conferir a tela em tamanho de celular.
+description: Use antes de dizer que uma mudança no List Store está pronta, para testar, compilar e conferir a tela em tamanho de celular.
 ---
 
-# Verificar mudanças no Rastro
+# Verificar mudanças no List Store
 
 1. **Testes:** `npm test` (todos devem passar). Mudou cálculo, conversão, formatação ou formato do estado? Adicionar ou ajustar teste em `tests/`.
 2. **Build:** `npm run build` sem erros.

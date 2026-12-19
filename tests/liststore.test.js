@@ -121,3 +121,51 @@ test('Catálogo de ícones tem >= 340 ícones e >= 30 em cada categoria principa
     assert.ok((counts[required] || 0) >= 30, `Categoria ${required} tem apenas ${counts[required] || 0} ícones`);
   }
 });
+
+test('Migração: dados salvos com a chave antiga (Rastro) continuam aparecendo', async () => {
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+  };
+  const legacy = getDefaultState();
+  legacy.products = [{ id: 'p1', profileId: 'casa', name: 'Arroz', unit: 'kg', currentQty: 1, minQty: 2 }];
+  store.set('rastro_app_state_v1', JSON.stringify(legacy));
+
+  const { loadState, saveState } = await import('../src/utils/storage.js');
+  const loaded = loadState();
+  assert.equal(loaded.products.length, 1);
+  assert.equal(loaded.products[0].name, 'Arroz');
+
+  saveState(loaded);
+  assert.ok(store.has('liststore_app_state_v1'));
+  delete globalThis.localStorage;
+});
+
+test('Tema: quem usava a cor padrão antiga migra para o Bloco de Notas, escolhas manuais são mantidas', async () => {
+  const { migrateSettings } = await import('../src/utils/storage.js');
+  assert.equal(migrateSettings({ paletteId: 'esmeralda' }).paletteId, 'bloco');
+  assert.equal(migrateSettings({ paletteId: 'oceano' }).paletteId, 'oceano');
+  assert.equal(migrateSettings({ paletteId: 'esmeralda', themeRev: 2 }).paletteId, 'esmeralda');
+  assert.equal(getDefaultState().settings.paletteId, 'bloco');
+});
+
+test('parseDecimal entende vírgula, ponto e valores em reais', async () => {
+  const { parseDecimal, toInputDecimal } = await import('../src/utils/format.js');
+  assert.equal(parseDecimal('1,5'), 1.5);
+  assert.equal(parseDecimal('1.5'), 1.5);
+  assert.equal(parseDecimal('1.234,56'), 1234.56);
+  assert.equal(parseDecimal('R$ 3,90'), 3.9);
+  assert.equal(parseDecimal(''), 0);
+  assert.equal(parseDecimal('abc'), 0);
+  assert.equal(toInputDecimal(0.3), '0,3');
+  assert.equal(toInputDecimal(2), '2');
+});
+
+test('Compra aceita valores digitados com vírgula (teclado brasileiro)', () => {
+  const r = computePurchaseEntry({ packCount: '3', packSize: '300', packUnit: 'g', pricePerPack: '5,00', productUnit: 'kg' });
+  assert.equal(r.totalPaid, 15);
+  assert.equal(r.addedInProductUnit, 0.9);
+  const r2 = computePurchaseEntry({ packCount: '1,5', packSize: 1, packUnit: 'kg', pricePerPack: '10', productUnit: 'kg' });
+  assert.equal(r2.totalPaid, 15);
+});

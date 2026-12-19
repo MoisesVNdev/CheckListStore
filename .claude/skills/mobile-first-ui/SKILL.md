@@ -1,9 +1,9 @@
 ---
 name: mobile-first-ui
-description: Use ao criar ou alterar qualquer tela, botão, lista, modal ou interação do Rastro, para garantir que funcione bem no smartphone com uma mão.
+description: Use ao criar ou alterar qualquer tela, botão, lista, modal ou interação do List Store, para garantir que funcione bem no smartphone com uma mão.
 ---
 
-# UI mobile-first para o Rastro
+# UI mobile-first para o List Store
 
 O usuário está **em pé no supermercado, com o celular numa mão e o carrinho na outra**, às vezes com sinal ruim e luz forte. Projete para esse cenário antes de qualquer outro.
 

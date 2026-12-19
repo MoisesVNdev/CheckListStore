@@ -194,7 +194,7 @@ export function buildDemoState() {
     receipts,
     settings: {
       themeMode: 'light',
-      paletteId: 'esmeralda',
+      paletteId: 'bloco',
       priceRefMode: 'last',
       unifiedShoppingList: false,
     },

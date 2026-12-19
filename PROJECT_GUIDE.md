@@ -1,13 +1,13 @@
-# PROJECT GUIDE — Rastro (ChecklistStore)
+# PROJECT GUIDE — List Store (CheckListStore)
 
-> **Codinome do Projeto:** `Rastro` (nome temporário; pode ser alterado a qualquer momento).  
+> **Nome do Projeto:** `List Store` (nome de protótipo escolhido em 19/12/2026; antes se chamava `List Store`).  
 > **Objetivo deste documento:** Servir como referência única de arquitetura, decisões de produto, regras de negócio, estrutura de arquivos e fluxo de desenvolvimento para continuidade humana ou por qualquer outra Inteligência Artificial.
 
 ---
 
 ## 1. Visão Geral e Propósito
 
-O **Rastro** é um **PWA (Progressive Web App)** estático, **100% offline-first**, projetado para ser hospedado no **GitHub Pages** e instalado em smartphones (Android e iOS/iPhone).
+O **List Store** é um **PWA (Progressive Web App)** estático, **100% offline-first**, projetado para ser hospedado no **GitHub Pages** e instalado em smartphones (Android e iOS/iPhone).
 
 Ele resolve o controle de estoque e compras de pequenos negócios (ex.: lanchonetes, cozinhas, comércios) e residências:
 1. O usuário cadastra seus insumos com **quantidade atual** e **quantidade mínima ideal**.
@@ -22,14 +22,14 @@ Ele resolve o controle de estoque e compras de pequenos negócios (ex.: lanchone
 - **Frontend:** React 19 + Vite 6 (SPA estática com `base: './'` em `vite.config.js`).
 - **Offline / PWA:**
   - `public/manifest.webmanifest` (modo `standalone`, orientação `portrait`, ícones relativos `./icon.svg`).
-  - `public/sw.js` (Service Worker com cache dinâmico de mesma origem para funcionar offline no mercado).
+  - Service worker gerado no build (`src/sw-template.js` + plugin em `vite.config.js`) que **pré-cacheia todo o app** na primeira visita e mostra o aviso **"Nova versão disponível"**.
   - `index.html` com meta tags de PWA para Android e iOS (`apple-mobile-web-app-capable`, `viewport-fit=cover`).
 - **Tipografia Offline:** Fonte **Plus Jakarta Sans** embutida localmente no bundle via `@fontsource/plus-jakarta-sans` (pesos 400, 500, 600, 700, 800) + `font-variant-numeric: tabular-nums` (`.tabular`) para alinhar preços e quantidades.
 - **Ícones:**
   - UI/Navegação: `lucide-react`.
   - Produtos: **352 ícones coloridos embutidos** em `src/data/notoIconsData.json` (combinação de Google Noto Color Emoji + SVGs customizados para itens brasileiros), além de upload de foto da galeria do celular (redimensionada em `<canvas>` para `128x128` JPEG).
-- **Persistência:** `localStorage` sob a chave `rastro_app_state_v1` + Exportação/Importação de backup completo em `.json`. Não há backend; tudo roda no aparelho.
-- **Testes:** `node --test` nativo do Node.js em `tests/rastro.test.js` (zero dependências externas).
+- **Persistência:** `localStorage` sob a chave `liststore_app_state_v1` (dados antigos em `rastro_app_state_v1` são migrados automaticamente) + Exportação/Importação de backup completo em `.json`. Não há backend; tudo roda no aparelho.
+- **Testes:** `node --test` nativo do Node.js em `tests/liststore.test.js` (zero dependências externas).
 
 ---
 
@@ -89,10 +89,13 @@ Ele resolve o controle de estoque e compras de pequenos negócios (ex.: lanchone
 - Lista completa documentada em `ICON_CATALOG.md`.
 
 ### 3.8. Design System (60-30-10) e Responsividade Mobile
+- **Identidade "bloco de notas"** (v1.0): papel claro, tinta escura e **amarelo de marca-texto** como destaque.
 - **Proporção 60-30-10** em `src/styles/index.css` e `src/data/themes.js`:
-  - 60%: `--bg-app`
+  - 60%: `--bg-app` (papel)
   - 30%: `--bg-surface` / `--bg-subtle`
-  - 10%: `--accent` (6 paletas selecionáveis: *Esmeralda Mercado, Oceano Limpo, Terracota Bistrô, Oliva Natural, Ameixa Moderna, Grafite Neutro*) + **Modo Claro e Escuro**.
+  - 10%: `--accent` (padrão *Bloco de Notas*; outras 6 paletas opcionais) + **Modo Claro e Escuro**. Texto sobre o amarelo é sempre escuro (`--on-accent`) para manter contraste.
+- **Tokens de espaçamento** `--sp-1` a `--sp-8` (escala de 4 px), tipografia `--fs-*` e alvo de toque `--touch: 44px`.
+- **Todos os modais são gavetas de baixo** (`components/ui/BottomSheet.jsx`) com a ação principal fixa no rodapé.
 - **Compatibilidade Android & iOS (320px+):**
   - `min-height: 100dvh`, `env(safe-area-inset-top)` e `env(safe-area-inset-bottom)`.
   - `font-size: 16px` em `input`, `select`, `textarea` para impedir zoom automático no iOS Safari.
@@ -104,49 +107,48 @@ Ele resolve o controle de estoque e compras de pequenos negócios (ex.: lanchone
 
 ```text
 CheckListStore/
+├── .claude/skills/                # Skills do projeto (mobile-first, UX, front-end, verificação)
 ├── .github/workflows/deploy.yml   # Deploy automático no GitHub Pages (branch main)
+├── docs/PLANO.md                  # Roadmap de versões e decisões
 ├── public/
-│   ├── icon.svg                   # Ícone vetorial do PWA
-│   ├── manifest.webmanifest       # Manifesto PWA
-│   └── sw.js                      # Service Worker offline-first
+│   ├── icon.svg                   # Ícone vetorial (bloco de notas amarelo)
+│   ├── icons/                     # PNG 192/512, maskable e apple-touch-icon (iPhone)
+│   └── manifest.webmanifest       # Manifesto PWA
 ├── src/
 │   ├── components/
-│   │   ├── Header.jsx             # Logo, calculadora, tema, abas de perfis e mercados
-│   │   ├── ShoppingTab.jsx        # Checklist no mercado, carrinho, WhatsApp, finalizar
-│   │   ├── StockTab.jsx           # Estoque, modo Inventário Rápido, abas de categoria
-│   │   ├── HistoryTab.jsx         # Recibos passados e placar/evolução de preços
-│   │   ├── SettingsTab.jsx        # Perfis, mercados, cores, regras, backup JSON
-│   │   ├── ProductModal.jsx       # Cadastro/edição de produto + seletor inteligente de ícones
-│   │   ├── PriceCompareModal.jsx  # Calculadora de custo-benefício (ex: 300g vs 1kg)
-│   │   └── PresetModal.jsx        # Importação de listas modelo (Casa / Lanchonete)
-│   ├── data/
-│   │   ├── categories.js          # Definição das 11 categorias e cores
-│   │   ├── demoSeed.js            # Massa demo (4 perfis, 5 mercados, 52 produtos, +3 meses)
-│   │   ├── notoIconsData.json     # Base JSON com 352 ícones SVG + keywords PT/EN
-│   │   ├── presets.js             # Listas sugeridas iniciais
-│   │   ├── productIcons.jsx       # Componente <ProductIcon /> + motor de busca/score
-│   │   ├── themes.js              # Paletas 60-30-10 (Claro/Escuro)
-│   │   └── units.js               # 14 unidades + conversão (g↔kg, ml↔L) + cálculo normalizado
+│   │   ├── ui/                    # BottomSheet, Stepper, Segmented, ChipSelect
+│   │   ├── Header.jsx             # Logo + seletor de perfil + seletor de mercado + calculadora
+│   │   ├── ProfileSheet.jsx       # Gaveta de perfis (trocar, criar, renomear, excluir)
+│   │   ├── StoreSheet.jsx         # Gaveta de mercados (filtrar, criar com sigla, excluir)
+│   │   ├── ShoppingTab.jsx        # Lista de compras, progresso, carrinho e finalizar
+│   │   ├── PurchaseSheet.jsx      # Quantidade, preço, embalagem e mercado de um item
+│   │   ├── ExtraSheet.jsx         # Pôr na lista itens que ainda não estão faltando
+│   │   ├── StockTab.jsx           # Estoque com barra de nível e modo conferência
+│   │   ├── ProductSheet.jsx       # Cadastro/edição de produto + seletor de ícones
+│   │   ├── HistoryTab.jsx         # Compras por mês (gráfico) e evolução de preços
+│   │   ├── PriceCompareSheet.jsx  # Calculadora "qual compensa mais"
+│   │   ├── PresetModal.jsx        # Listas prontas (Casa / Lanchonete)
+│   │   ├── InstallSheet.jsx       # Passo a passo para instalar (iPhone e Android)
+│   │   └── SettingsTab.jsx        # Ajustes em lista agrupada
+│   ├── data/                      # categorias, unidades, temas, presets, demo e ícones
 │   ├── styles/
-│   │   └── index.css              # CSS mobile-first completo
+│   │   ├── index.css              # Tokens (cores, espaçamento, tipografia) e base
+│   │   ├── ui.css                 # Componentes base, cabeçalho, gavetas, navegação
+│   │   ├── lists.css              # Compras e Estoque
+│   │   └── screens.css            # Ajustes, Histórico, Calculadora e avisos
 │   ├── utils/
-│   │   ├── format.js              # Formatação BRL, datas, quantidades e texto WhatsApp
-│   │   └── storage.js             # Estado localStorage, backup JSON, getProductPriceInfo
-│   ├── App.jsx                    # Estado global, handlers, navegação inferior e modais
-│   └── main.jsx                   # Entrypoint, fontes offline (@fontsource) e registro do SW
-├── tests/
-│   └── rastro.test.js             # Testes unitários (node --test)
-├── .env.demo                      # Ativa VITE_DEMO_MODE=true no comando dev:demo
-├── ICON_CATALOG.md                # Lista completa dos 352 ícones por categoria
-├── PROJECT_GUIDE.md               # Este documento referencial
-├── index.html
-├── package.json
-└── vite.config.js
+│   │   ├── format.js              # BRL, datas, parseDecimal (vírgula) e texto do WhatsApp
+│   │   ├── pwa.js                 # Service worker, aviso de nova versão e instalação
+│   │   └── storage.js             # Estado, migrações e backup JSON
+│   ├── sw-template.js             # Modelo do service worker (o build gera dist/sw.js)
+│   ├── App.jsx                    # Estado global, handlers, navegação e gavetas
+│   └── main.jsx                   # Entrypoint, fontes e registro do service worker
+├── tests/liststore.test.js        # Testes (node --test)
+├── CHANGELOG.md                   # O que mudou em cada versão
+└── vite.config.js                 # Inclui o plugin que gera o service worker com pré-cache
 ```
 
----
-
-## 5. Modelo de Dados (`localStorage: rastro_app_state_v1`)
+## 5. Modelo de Dados (`localStorage: liststore_app_state_v1`)
 
 ```json
 {
@@ -215,7 +217,7 @@ CheckListStore/
 
 - **`npm run dev`**: Inicia servidor de desenvolvimento limpo (estado inicial com apenas `"Casa"`).
 - **`npm run dev:demo`**: Inicia em modo `--mode demo` (carrega `buildDemoState()` se não houver produtos salvos: 4 perfis, 5 mercados, 52 produtos e ~3 meses de histórico/recibos; inclui botão *Resetar Dados Demo* em Ajustes).
-- **`npm test`**: Executa os testes unitários em `tests/rastro.test.js` (`node --test`).
+- **`npm test`**: Executa os testes unitários em `tests/liststore.test.js` (`node --test`).
 - **`npm run build`**: Gera o bundle de produção em `dist/` (com fontes e ícones embutidos).
 - **`npm run preview`**: Visualiza o build de produção localmente.
 

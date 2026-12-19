@@ -1,4 +1,4 @@
-# Catálogo Completo de Ícones — Rastro
+# Catálogo Completo de Ícones — List Store
 
 Total de ícones cadastrados atualmente: **352**
 

@@ -1,3 +1,5 @@
+import { parseDecimal } from '../utils/format.js';
+
 export const UNITS = [
   { id: 'kg', label: 'Quilograma (kg)', short: 'kg', family: 'mass', factorToBase: 1000, step: 0.1 },
   { id: 'g', label: 'Grama (g)', short: 'g', family: 'mass', factorToBase: 1, step: 50 },
@@ -56,9 +58,9 @@ export function computePurchaseEntry({
   pricePerPack,
   productUnit,
 }) {
-  const count = Math.max(0, Number(packCount) || 0);
-  const size = Math.max(0, Number(packSize) || 1);
-  const unitPriceInput = Math.max(0, Number(pricePerPack) || 0);
+  const count = Math.max(0, parseDecimal(packCount));
+  const size = Math.max(0, parseDecimal(packSize) || 1);
+  const unitPriceInput = Math.max(0, parseDecimal(pricePerPack));
 
   const rawTotalInPackUnit = count * size;
   const addedInProductUnit = canConvertUnits(packUnit, productUnit)

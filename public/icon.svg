@@ -1,17 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f766e" />
-      <stop offset="100%" stop-color="#115e59" />
-    </linearGradient>
-    <linearGradient id="basket" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#e2f2ef" />
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde047"/>
+      <stop offset="1" stop-color="#facc15"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)" />
-  <path d="M132 212h248l-26 152c-3 18-19 32-38 32H196c-19 0-35-14-38-32l-26-152z" fill="url(#basket)" />
-  <rect x="112" y="180" width="288" height="38" rx="19" fill="#ffffff" />
-  <path d="M188 180l48-74c6-9 18-12 27-6s12 18 6 27l-34 53h-47zm136 0l-48-74c-6-9-18-12-27-6s-12 18-6 27l34 53h47z" fill="#99f6e4" />
-  <path d="M210 292l34 34 68-74" fill="none" stroke="#0f766e" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="120" y="104" width="272" height="320" rx="36" fill="#fffdf5"/>
+  <g fill="#1c1917">
+    <circle cx="184" cy="104" r="14"/>
+    <circle cx="256" cy="104" r="14"/>
+    <circle cx="328" cy="104" r="14"/>
+  </g>
+  <g fill="none" stroke="#1c1917" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 196l20 20 36-40"/>
+    <path d="M160 276l20 20 36-40"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="20">
+    <path d="M244 198h108" stroke="#1c1917"/>
+    <path d="M244 278h108" stroke="#1c1917"/>
+    <path d="M168 358h184" stroke="#d3ccbc"/>
+  </g>
 </svg>
