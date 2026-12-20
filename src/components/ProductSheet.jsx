@@ -7,6 +7,7 @@ import { ProductIcon, findBestIconMatch, getIconsByCategory } from '../data/prod
 import { CategorySheet, IconSheet, StorePickSheet, UnitSheet } from './ChoiceSheets.jsx';
 import { getUnitMeta, suggestUnit, unitName } from '../data/units.js';
 import { parseDecimal, toInputDecimal } from '../utils/format.js';
+import { blurOnEnter } from '../utils/keyboard.js';
 
 function resizeImageFile(file) {
   return new Promise((resolve, reject) => {
@@ -206,6 +207,7 @@ export default function ProductSheet({ product, stores, onSave, onDelete, onClos
               placeholder="Ex.: Arroz, Leite, Detergente"
               value={name}
               onChange={(e) => handleNameChange(e.target.value)}
+              onKeyDown={blurOnEnter}
               enterKeyHint="done"
               autoFocus={!isEditing}
               autoComplete="off"

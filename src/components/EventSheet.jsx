@@ -1,3 +1,4 @@
+import { blurOnEnter } from '../utils/keyboard.js';
 import React, { useState } from 'react';
 import { PartyPopper } from 'lucide-react';
 import BottomSheet from './ui/BottomSheet.jsx';
@@ -48,7 +49,8 @@ export default function EventSheet({ onCreate, onClose }) {
             placeholder="Ex.: Churrasco de sábado"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            enterKeyHint="next"
+            enterKeyHint="done"
+            onKeyDown={blurOnEnter}
             autoFocus
           />
         </div>

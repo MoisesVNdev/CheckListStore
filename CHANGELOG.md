@@ -2,6 +2,11 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v3.1.2 — Enter do teclado recolhe o teclado (20/12/2026)
+
+- No cadastro de produto, o **Enter/"Pronto" do teclado** agora recolhe o teclado e mostra o resto do formulário (categoria, unidade, quantidades, mercado). O mesmo vale para as quantidades (− / +), o preço da compra e o nome do evento.
+- Na primeira vez que o app é instalado, a página não recarrega mais sozinha.
+
 ## v3.1.1 — Mercado preferido e fim do cache antigo (20/12/2026)
 
 ### Mais fácil de usar

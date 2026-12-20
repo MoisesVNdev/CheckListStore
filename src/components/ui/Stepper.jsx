@@ -2,6 +2,7 @@ import React from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { roundQty } from '../../data/units.js';
 import { parseDecimal } from '../../utils/format.js';
+import { blurOnEnter } from '../../utils/keyboard.js';
 
 /**
  * Campo numérico com botões − / + grandes para o polegar.
@@ -39,6 +40,7 @@ export default function Stepper({
           type="text"
           inputMode="decimal"
           enterKeyHint="done"
+          onKeyDown={blurOnEnter}
           className="stepper-input tabular"
           value={value}
           onChange={(e) => onChange(e.target.value.replace(/[^0-9.,]/g, ''))}

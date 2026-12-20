@@ -1,3 +1,4 @@
+import { blurOnEnter } from '../utils/keyboard.js';
 import React, { useMemo, useState } from 'react';
 import { Check, Package, TrendingDown, TrendingUp } from 'lucide-react';
 import BottomSheet from './ui/BottomSheet.jsx';
@@ -125,6 +126,7 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
               type="text"
               inputMode="decimal"
               enterKeyHint="done"
+              onKeyDown={blurOnEnter}
               placeholder="0,00"
               className="tabular"
               value={price}
