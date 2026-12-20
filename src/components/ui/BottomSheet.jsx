@@ -1,4 +1,4 @@
-import React, { useEffect, useId } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 
 /**
@@ -6,6 +6,9 @@ import { X } from 'lucide-react';
  * - Fecha pelo X, tocando fora ou com Esc.
  * - `footer` fica fixo embaixo, ao alcance do polegar.
  */
+// Pilha de gavetas abertas: Esc fecha só a de cima (gaveta sobre gaveta).
+const sheetStack = [];
+
 export default function BottomSheet({
   title,
   subtitle,
@@ -16,19 +19,25 @@ export default function BottomSheet({
   size = 'auto', // 'auto' | 'tall'
 }) {
   const titleId = useId();
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
 
   useEffect(() => {
+    const token = {};
+    sheetStack.push(token);
     function onKey(e) {
-      if (e.key === 'Escape') onClose?.();
+      if (e.key === 'Escape' && sheetStack[sheetStack.length - 1] === token) closeRef.current?.();
     }
     document.addEventListener('keydown', onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
+      const at = sheetStack.indexOf(token);
+      if (at >= 0) sheetStack.splice(at, 1);
       document.body.style.overflow = prevOverflow;
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
