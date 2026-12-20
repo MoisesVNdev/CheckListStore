@@ -82,3 +82,18 @@ export function buildWhatsAppListText({ items, storeMap, profileMap, unified }) 
 
   return lines.join('\n');
 }
+
+/** "2026-12-24" -> "24/12/2026" (sem fuso, para não andar um dia). */
+export function formatEventDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
+}
+
+/** O evento já passou (depois do dia dele)? */
+export function isPastEvent(iso, now = new Date()) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!m) return false;
+  const day = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return day < today;
+}
