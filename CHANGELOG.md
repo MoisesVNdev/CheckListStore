@@ -2,6 +2,13 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v3.2.0 — Controles padronizados nas outras telas (20/12/2026)
+
+- **Compra de um item:** o mercado virou campo + gaveta (com "Qualquer mercado") e a unidade da embalagem usa os mesmos blocos das unidades do cadastro, com o nome por extenso.
+- **Novo evento:** "Lista pronta" agora é uma lista de opções grandes, em vez de chips.
+- **Todos os chips do app** têm o mesmo formato (retângulo arredondado, largura mínima igual): acabou o chip redondo ao lado do retangular.
+- **Correção:** em telas baixas, as gavetas cortavam o conteúdo de alguns blocos (por exemplo, "Embalagem diferente"). Agora a gaveta rola.
+
 ## v3.1.2 — Enter do teclado recolhe o teclado (20/12/2026)
 
 - No cadastro de produto, o **Enter/"Pronto" do teclado** agora recolhe o teclado e mostra o resto do formulário (categoria, unidade, quantidades, mercado). O mesmo vale para as quantidades (− / +), o preço da compra e o nome do evento.

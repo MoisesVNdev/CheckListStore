@@ -2,7 +2,6 @@ import { blurOnEnter } from '../utils/keyboard.js';
 import React, { useState } from 'react';
 import { PartyPopper } from 'lucide-react';
 import BottomSheet from './ui/BottomSheet.jsx';
-import ChipSelect from './ui/ChipSelect.jsx';
 import Stepper from './ui/Stepper.jsx';
 import { EVENT_PRESETS } from '../data/presets.js';
 import { parseDecimal } from '../utils/format.js';
@@ -64,12 +63,20 @@ export default function EventSheet({ onCreate, onClose }) {
         </div>
         <div>
           <span className="field-label">Lista pronta</span>
-          <ChipSelect
-            label="Lista pronta"
-            value={presetId}
-            onChange={setPresetId}
-            options={[{ value: 'none', label: 'Começar vazia' }, ...EVENT_PRESETS.map((p) => ({ value: p.id, label: p.title }))]}
-          />
+          <div className="pick-list" role="radiogroup" aria-label="Lista pronta">
+            {[{ id: 'none', title: 'Começar vazia' }, ...EVENT_PRESETS].map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                role="radio"
+                aria-checked={presetId === p.id}
+                className={`pick-row ${presetId === p.id ? 'selected' : ''}`}
+                onClick={() => setPresetId(p.id)}
+              >
+                <span className="pick-row-name">{p.title}</span>
+              </button>
+            ))}
+          </div>
           <p className="field-hint">
             {presetId === 'none'
               ? 'Você adiciona os itens depois, no Estoque.'
