@@ -85,3 +85,36 @@ export function roundQty(n) {
 export function roundMoney(n) {
   return Math.round((Number(n) || 0) * 100) / 100;
 }
+
+/** Nome por extenso da unidade ("Quilograma (kg)" → "Quilograma"). */
+export function unitName(unitId) {
+  return getUnitMeta(unitId).label.replace(/\s*\(.*\)$/, '');
+}
+
+export const UNIT_GROUPS = [
+  { id: 'mass', title: 'Peso', units: ['kg', 'g'] },
+  { id: 'volume', title: 'Volume', units: ['L', 'ml'] },
+  { id: 'count', title: 'Contagem', units: ['un', 'pct', 'cx', 'fardo', 'dz', 'lata', 'frasco', 'rolo', 'bandeja', 'garrafa'] },
+];
+
+const UNIT_HINTS = [
+  ['dz', /\b(ovo|ovos|banana)\b/],
+  ['L', /\b(leite|suco|refrigerante|refri|agua|oleo|azeite|vinagre|cerveja|vinho|detergente|desinfetante|amaciante|alvejante)\b/],
+  ['kg', /\b(arroz|feijao|farinha|acucar|sal|batata|tomate|cebola|cenoura|carne|frango|picanha|alcatra|linguica|queijo|presunto|mussarela|mucarela|maca|laranja|limao|mamao|abobrinha|carvao|lentilha)\b/],
+  ['pct', /\b(macarrao|biscoito|bolacha|cafe|papel higienico|pao|torrada|salgadinho|guardanapo|copo|prato|sacola|fralda|absorvente)\b/],
+  ['garrafa', /\b(garrafa)\b/],
+  ['lata', /\b(lata|milho|ervilha|sardinha|atum)\b/],
+  ['frasco', /\b(shampoo|condicionador|desodorante)\b/],
+];
+
+/** Sugere uma unidade pelo nome do produto; null se não houver palpite. */
+export function suggestUnit(name) {
+  const q = String(name || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+  if (q.length < 3) return null;
+  for (const [unit, re] of UNIT_HINTS) if (re.test(q)) return unit;
+  return null;
+}

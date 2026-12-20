@@ -193,7 +193,7 @@ export default function App() {
     notify('Supermercado removido.');
   }
 
-  function handleSaveProduct(data) {
+  function handleSaveProduct(data, { keepOpen = false } = {}) {
     setState((prev) => {
       if (data.id) {
         return {
@@ -213,8 +213,8 @@ export default function App() {
         products: [...prev.products, created],
       };
     });
-    setProductModal(null);
-    notify(data.id ? 'Produto atualizado!' : 'Produto cadastrado!');
+    if (!keepOpen) setProductModal(null);
+    notify(data.id ? 'Produto atualizado!' : keepOpen ? 'Produto cadastrado. Pode digitar o próximo!' : 'Produto cadastrado!');
   }
 
   function handleDeleteProduct(productId) {
