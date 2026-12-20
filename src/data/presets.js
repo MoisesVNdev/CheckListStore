@@ -53,3 +53,69 @@ export const PRESET_LISTS = [
     ],
   },
 ];
+
+/**
+ * Listas prontas para eventos. A quantidade é por pessoa (perPerson) ou fixa (fixed)
+ * e vira "falta comprar": minQty = quantidade total, currentQty = 0.
+ */
+export const EVENT_PRESETS = [
+  {
+    id: 'churrasco',
+    title: 'Churrasco',
+    description: 'Carnes, acompanhamentos, bebidas, gelo, carvão e descartáveis.',
+    items: [
+      { name: 'Picanha / Alcatra', category: 'carnes', icon: 'meat', unit: 'kg', perPerson: 0.25 },
+      { name: 'Linguiça', category: 'carnes', icon: 'sausage', unit: 'kg', perPerson: 0.1 },
+      { name: 'Frango (coxa e sobrecoxa)', category: 'carnes', icon: 'chicken_drumstick', unit: 'kg', perPerson: 0.15 },
+      { name: 'Pão de alho', category: 'padaria', icon: 'bread', unit: 'un', perPerson: 1 },
+      { name: 'Queijo coalho', category: 'frios', icon: 'cheese', unit: 'un', perPerson: 1 },
+      { name: 'Farofa', category: 'mercearia', icon: 'farofa', unit: 'kg', perPerson: 0.05 },
+      { name: 'Vinagrete (tomate e cebola)', category: 'verduras', icon: 'tomato', unit: 'kg', perPerson: 0.08 },
+      { name: 'Sal grosso', category: 'mercearia', icon: 'salt', unit: 'kg', fixed: 1 },
+      { name: 'Carvão', category: 'outros', icon: 'fire', unit: 'un', perPerson: 0.2, min: 1 },
+      { name: 'Refrigerante', category: 'bebidas', icon: 'soda', unit: 'L', perPerson: 1 },
+      { name: 'Cerveja', category: 'bebidas', icon: 'beer', unit: 'lata', perPerson: 4 },
+      { name: 'Água', category: 'bebidas', icon: 'water', unit: 'L', perPerson: 0.5 },
+      { name: 'Gelo', category: 'bebidas', icon: 'ice', unit: 'un', perPerson: 0.4, min: 1 },
+      { name: 'Copos descartáveis', category: 'embalagens', icon: 'cup', unit: 'pct', perPerson: 0.1, min: 1 },
+      { name: 'Pratos e talheres', category: 'embalagens', icon: 'plate', unit: 'pct', perPerson: 0.1, min: 1 },
+      { name: 'Guardanapos', category: 'embalagens', icon: 'napkin', unit: 'pct', fixed: 2 },
+    ],
+  },
+  {
+    id: 'festa',
+    title: 'Festa / Aniversário',
+    description: 'Salgados, doces, bebidas, gelo e descartáveis.',
+    items: [
+      { name: 'Salgadinhos', category: 'padaria', icon: 'pizza', unit: 'un', perPerson: 8 },
+      { name: 'Docinhos', category: 'padaria', icon: 'candy', unit: 'un', perPerson: 4 },
+      { name: 'Bolo', category: 'padaria', icon: 'cake', unit: 'kg', perPerson: 0.1 },
+      { name: 'Refrigerante', category: 'bebidas', icon: 'soda', unit: 'L', perPerson: 1 },
+      { name: 'Suco', category: 'bebidas', icon: 'juice', unit: 'L', perPerson: 0.3 },
+      { name: 'Água', category: 'bebidas', icon: 'water', unit: 'L', perPerson: 0.4 },
+      { name: 'Gelo', category: 'bebidas', icon: 'ice', unit: 'un', perPerson: 0.3, min: 1 },
+      { name: 'Copos descartáveis', category: 'embalagens', icon: 'cup', unit: 'pct', perPerson: 0.1, min: 1 },
+      { name: 'Pratos e talheres', category: 'embalagens', icon: 'plate', unit: 'pct', perPerson: 0.1, min: 1 },
+      { name: 'Guardanapos', category: 'embalagens', icon: 'napkin', unit: 'pct', fixed: 2 },
+    ],
+  },
+];
+
+/** Escala o preset para o número de pessoas (arredonda para cima no passo da unidade). */
+export function buildEventItems(preset, people, stepOf = () => 1) {
+  const n = Math.max(1, Math.round(Number(people) || 1));
+  return preset.items.map((it) => {
+    const raw = it.fixed != null ? it.fixed : it.perPerson * n;
+    const step = stepOf(it.unit) || 1;
+    const q = Math.max(it.min || step, Math.ceil(raw / step - 1e-9) * step);
+    const minQty = Math.round(q * 1000) / 1000;
+    return {
+      name: it.name,
+      category: it.category,
+      icon: it.icon,
+      unit: it.unit,
+      minQty,
+      currentQty: 0,
+    };
+  });
+}

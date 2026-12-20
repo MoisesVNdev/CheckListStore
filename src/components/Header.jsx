@@ -31,7 +31,7 @@ export default function Header({
         onClick={onOpenProfiles}
         aria-haspopup="dialog"
       >
-        <ProfileAvatar name={unifiedView ? 'Todos' : activeProfile.name} active />
+        <ProfileAvatar name={unifiedView ? 'Todos' : activeProfile.name} active event={!unifiedView && activeProfile.kind === 'event'} />
         <span className="switcher-text">
           <span className="switcher-label">{unifiedView ? 'Lista unificada' : 'Perfil'}</span>
           <span className="switcher-value">{unifiedView ? 'Todos os perfis' : activeProfile.name}</span>

@@ -36,6 +36,23 @@ export function getDefaultState() {
   };
 }
 
+/** Perfil de evento sempre com todos os campos (backups antigos ou editados à mão). */
+export function normalizeProfile(p) {
+  if (!p || p.kind !== 'event') return p;
+  const ev = p.event && typeof p.event === 'object' ? p.event : {};
+  const list = (v) => (Array.isArray(v) ? v : []);
+  return {
+    ...p,
+    event: {
+      date: typeof ev.date === 'string' ? ev.date : '',
+      people: Number(ev.people) > 0 ? Number(ev.people) : 0,
+      participants: list(ev.participants).filter((x) => x && x.id && x.name),
+      expenses: list(ev.expenses).filter((x) => x && x.id),
+      pixKey: typeof ev.pixKey === 'string' ? ev.pixKey : '',
+    },
+  };
+}
+
 export function loadState() {
   try {
     const raw = readRawState();
@@ -45,7 +62,7 @@ export function loadState() {
 
     const profiles =
       Array.isArray(parsed.profiles) && parsed.profiles.length > 0
-        ? parsed.profiles
+        ? parsed.profiles.map(normalizeProfile)
         : defaults.profiles;
 
     const activeExists = profiles.some((p) => p.id === parsed.activeProfileId);
@@ -111,7 +128,7 @@ export function parseImportedBackup(jsonText) {
     throw new Error('Arquivo de backup inválido.');
   }
   const defaults = getDefaultState();
-  const profiles = candidate.profiles.length > 0 ? candidate.profiles : defaults.profiles;
+  const profiles = candidate.profiles.length > 0 ? candidate.profiles.map(normalizeProfile) : defaults.profiles;
   return {
     ...defaults,
     ...candidate,

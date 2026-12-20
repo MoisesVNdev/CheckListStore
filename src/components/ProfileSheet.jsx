@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Check, MoreHorizontal, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import { Check, MoreHorizontal, PartyPopper, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import { formatEventDate } from '../utils/format.js';
 import BottomSheet from './ui/BottomSheet.jsx';
 
 function initials(name) {
@@ -15,8 +16,10 @@ function initials(name) {
   );
 }
 
-export function ProfileAvatar({ name, active = false }) {
-  return <span className={`avatar ${active ? 'active' : ''}`}>{initials(name)}</span>;
+export function ProfileAvatar({ name, active = false, event = false }) {
+  return (
+    <span className={`avatar ${active ? 'active' : ''}`}>{event ? <PartyPopper size={18} aria-hidden="true" /> : initials(name)}</span>
+  );
 }
 
 /** Gaveta de perfis: trocar, criar, renomear e excluir. "Novo perfil" sempre visível. */
@@ -28,6 +31,7 @@ export default function ProfileSheet({
   onAdd,
   onRename,
   onDelete,
+  onNewEvent,
   onClose,
 }) {
   const [menuId, setMenuId] = useState(null);
@@ -74,10 +78,16 @@ export default function ProfileSheet({
       </button>
     </form>
   ) : (
-    <button type="button" className="btn btn-primary btn-block" onClick={() => setAdding(true)}>
-      <Plus size={18} />
-      Novo perfil
-    </button>
+    <div className="footer-pair">
+      <button type="button" className="btn btn-primary" onClick={() => setAdding(true)}>
+        <Plus size={18} />
+        Novo perfil
+      </button>
+      <button type="button" className="btn btn-secondary" onClick={onNewEvent}>
+        <PartyPopper size={18} />
+        Novo evento
+      </button>
+    </div>
   );
 
   return (
@@ -126,10 +136,11 @@ export default function ProfileSheet({
                   }}
                   aria-current={isActive ? 'true' : undefined}
                 >
-                  <ProfileAvatar name={p.name} active={isActive} />
+                  <ProfileAvatar name={p.name} active={isActive} event={p.kind === 'event'} />
                   <span className="row-text">
                     <span className="row-title">{p.name}</span>
                     <span className="row-caption">
+                      {p.kind === 'event' ? `Evento · ${formatEventDate(p.event?.date)} · ` : ''}
                       {count} {count === 1 ? 'produto' : 'produtos'}
                     </span>
                   </span>
@@ -174,7 +185,7 @@ export default function ProfileSheet({
                         }}
                       >
                         <Trash2 size={16} />
-                        Confirmar: apagar {count} {count === 1 ? 'produto' : 'produtos'}
+                        Confirmar: apagar {count} {count === 1 ? 'produto' : 'produtos'}{p.kind === 'event' ? ' e o acerto' : ''}
                       </button>
                     ) : (
                       <button
@@ -183,7 +194,7 @@ export default function ProfileSheet({
                         onClick={() => setConfirmDeleteId(p.id)}
                       >
                         <Trash2 size={16} />
-                        Excluir
+                        {p.kind === 'event' ? 'Excluir evento' : 'Excluir'}
                       </button>
                     ))}
                 </div>

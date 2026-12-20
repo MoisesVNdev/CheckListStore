@@ -247,3 +247,31 @@ test('Divisão: centavos que sobram não somem e gasto sem pagador fica pendente
   assert.match(msg, /Pix: ana@email.com/);
   assert.match(msg, /Faltam 1 gasto/);
 });
+
+test('lista pronta de evento escala pela quantidade de pessoas', async () => {
+  const { EVENT_PRESETS, buildEventItems } = await import('../src/data/presets.js');
+  const { default: icons } = await import('../src/data/iconsData.json', { with: { type: 'json' } });
+  const churrasco = EVENT_PRESETS.find((p) => p.id === 'churrasco');
+  const items = buildEventItems(churrasco, 20, () => 0.1);
+  const picanha = items.find((i) => i.name.startsWith('Picanha'));
+  assert.equal(picanha.minQty, 5); // 0,25 kg × 20
+  assert.equal(picanha.currentQty, 0);
+  assert.ok(items.every((i) => i.minQty > 0));
+  for (const p of EVENT_PRESETS) for (const it of p.items) assert.ok(icons[it.icon], `ícone ${it.icon} existe`);
+  // número de pessoas inválido não quebra
+  assert.ok(buildEventItems(churrasco, 0).every((i) => i.minQty > 0));
+});
+
+test('data do evento e perfil de evento normalizado', async () => {
+  const { formatEventDate, isPastEvent } = await import('../src/utils/format.js');
+  const { normalizeProfile } = await import('../src/utils/storage.js');
+  assert.equal(formatEventDate('2026-12-24'), '24/12/2026');
+  assert.equal(formatEventDate('lixo'), '');
+  const now = new Date(2026, 11, 20);
+  assert.equal(isPastEvent('2026-12-19', now), true);
+  assert.equal(isPastEvent('2026-12-20', now), false);
+  const p = normalizeProfile({ id: 'a', name: 'X', kind: 'event', event: { participants: 'x', expenses: [{ id: '1' }, null] } });
+  assert.deepEqual(p.event.participants, []);
+  assert.equal(p.event.expenses.length, 1);
+  assert.equal(normalizeProfile({ id: 'b', name: 'Y' }).kind, undefined);
+});
