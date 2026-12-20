@@ -16,8 +16,24 @@ function emit() {
   listeners.forEach((fn) => fn({ ...state }));
 }
 
+/** Em desenvolvimento não pode sobrar service worker nem cache de uma versão antiga. */
+async function clearStaleCaches() {
+  let removed = false;
+  const regs = await navigator.serviceWorker.getRegistrations();
+  for (const reg of regs) removed = (await reg.unregister()) || removed;
+  if ('caches' in window) {
+    const keys = await caches.keys();
+    for (const key of keys) removed = (await caches.delete(key)) || removed;
+  }
+  if (removed) window.location.reload();
+}
+
 export function registerServiceWorker() {
-  if (!('serviceWorker' in navigator) || !import.meta.env.PROD) return;
+  if (!('serviceWorker' in navigator)) return;
+  if (!import.meta.env.PROD) {
+    clearStaleCaches().catch(() => {});
+    return;
+  }
 
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {

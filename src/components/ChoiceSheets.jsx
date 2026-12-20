@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ImagePlus, Search, Shapes, Tag } from 'lucide-react';
+import { Check, ImagePlus, Search, Shapes, Store, Tag } from 'lucide-react';
 import BottomSheet from './ui/BottomSheet.jsx';
 import { CATEGORIES } from '../data/categories.js';
 import { PRODUCT_ICON_LIST, ProductIcon, getIconsByCategory, scoreIconMatch } from '../data/productIcons.jsx';
@@ -147,6 +147,31 @@ export function IconSheet({ icon, category, name, customImage, onPick, onPhoto, 
           )}
         </>
       )}
+    </BottomSheet>
+  );
+}
+
+/** Gaveta de mercado preferido: "Qualquer mercado" e a lista de mercados cadastrados. */
+export function StorePickSheet({ stores, value, onPick, onClose }) {
+  const rows = [{ id: '', name: 'Qualquer mercado', code: '' }, ...stores];
+  return (
+    <BottomSheet title="Mercado preferido" subtitle="Onde você costuma comprar este produto." icon={<Store size={20} />} onClose={onClose}>
+      <div className="pick-list" role="radiogroup" aria-label="Mercado preferido">
+        {rows.map((r) => (
+          <button
+            key={r.id || 'any'}
+            type="button"
+            role="radio"
+            aria-checked={value === r.id}
+            className={`pick-row ${value === r.id ? 'selected' : ''}`}
+            onClick={() => onPick(r.id)}
+          >
+            <span className={`store-code ${r.id ? '' : 'all'}`}>{r.id ? r.code : <Store size={16} />}</span>
+            <span className="pick-row-name">{r.name}</span>
+            {value === r.id && <Check size={20} aria-hidden="true" />}
+          </button>
+        ))}
+      </div>
     </BottomSheet>
   );
 }

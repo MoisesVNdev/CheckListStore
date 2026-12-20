@@ -81,9 +81,27 @@ function phoneAccessPlugin() {
     name: 'list-store-phone-access',
     configureServer(server) {
       announce(server.httpServer, 'modo desenvolvimento');
+      // Nunca deixa o navegador guardar nada em desenvolvimento.
+      server.middlewares.use((req, res, next) => {
+        res.setHeader('Cache-Control', 'no-store');
+        // Se um service worker antigo ficou registrado neste endereço, este sw.js manda ele se apagar.
+        if (req.url?.split('?')[0].endsWith('/sw.js')) {
+          res.setHeader('Content-Type', 'text/javascript');
+          res.end(`self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',async()=>{const keys=await caches.keys();await Promise.all(keys.map((k)=>caches.delete(k)));await self.registration.unregister();const cs=await self.clients.matchAll();cs.forEach((c)=>c.navigate(c.url));});`);
+          return;
+        }
+        next();
+      });
     },
     configurePreviewServer(server) {
       announce(server.httpServer, 'versão final (build)');
+      // A página e o service worker sempre vêm novos; os arquivos com hash no nome podem ficar guardados.
+      server.middlewares.use((req, res, next) => {
+        const path = req.url?.split('?')[0] || '/';
+        if (path.endsWith('/') || path.endsWith('.html') || path.endsWith('/sw.js')) res.setHeader('Cache-Control', 'no-store');
+        next();
+      });
     },
   };
 }
