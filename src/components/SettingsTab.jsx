@@ -15,7 +15,7 @@ import {
 import { COLOR_PALETTES } from '../data/themes.js';
 import Segmented from './ui/Segmented.jsx';
 
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '3.0.0';
 
 function SettingsRow({ icon, title, caption, trailing, onClick, as = 'button', children }) {
   const content = (

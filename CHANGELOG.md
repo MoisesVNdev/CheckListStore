@@ -2,6 +2,17 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v3.0.0 — Eventos, arquivo de lista e divisão de gastos (20/12/2026)
+
+### Novo
+- **Perfil de evento**: "Novo evento" na gaveta de perfis. Informe nome, data e número de pessoas e escolha uma **lista pronta** (Churrasco ou Festa) com as quantidades já calculadas por pessoa. O evento aparece com ícone próprio, um cartão no topo da lista de compras e **"Excluir evento"** com confirmação (apaga produtos e recibos dele). Depois da data, o cartão avisa que o evento já passou.
+- **Dividir gastos**: cadastre as pessoas, anote os gastos (as compras finalizadas no evento entram sozinhas) e marque quem pagou e entre quem dividir. O app mostra o total, o valor por pessoa e **quem paga quanto a quem** com o mínimo de pagamentos. O botão **"Enviar acerto no WhatsApp"** monta a mensagem, com a **chave Pix** se você informar.
+- **Enviar a lista por arquivo**: em "Enviar lista", escolha "Mensagem de texto" ou "Arquivo da lista" (só o que falta ou todos os produtos). O arquivo não leva preços nem histórico.
+- **Receber lista de arquivo**: em Ajustes, "Receber lista de arquivo" cria um perfil novo com os itens (e como evento, se o arquivo for de um evento). O app confere e limpa o arquivo antes de importar.
+
+### Melhorou
+- A mensagem de texto da lista agora mostra o nome do mercado em vez da sigla.
+
 ## v2.0.0 — Ícones 3D (19/12/2026)
 
 ### Novo
