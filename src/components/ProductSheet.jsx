@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { ChevronRight, PackagePlus, Pencil, Trash2 } from 'lucide-react';
+import { ChevronRight, PackagePlus, Pencil, Store, Trash2 } from 'lucide-react';
 import BottomSheet from './ui/BottomSheet.jsx';
-import ChipSelect from './ui/ChipSelect.jsx';
 import Stepper from './ui/Stepper.jsx';
 import { getCategoryMeta } from '../data/categories.js';
 import { ProductIcon, findBestIconMatch, getIconsByCategory } from '../data/productIcons.jsx';
-import { CategorySheet, IconSheet, UnitSheet } from './ChoiceSheets.jsx';
+import { CategorySheet, IconSheet, StorePickSheet, UnitSheet } from './ChoiceSheets.jsx';
 import { getUnitMeta, suggestUnit, unitName } from '../data/units.js';
 import { parseDecimal, toInputDecimal } from '../utils/format.js';
 
@@ -50,10 +49,11 @@ export default function ProductSheet({ product, stores, onSave, onDelete, onClos
   const [customImage, setCustomImage] = useState(product?.customImage || null);
   const [error, setError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [drawer, setDrawer] = useState(null); // null | 'category' | 'unit' | 'icon'
+  const [drawer, setDrawer] = useState(null); // null | 'category' | 'unit' | 'icon' | 'store'
   const [round, setRound] = useState(0); // muda a cada "cadastrar e adicionar outro"
   const unitMeta = getUnitMeta(unit);
   const categoryMeta = getCategoryMeta(category);
+  const preferredStore = stores.find((st) => st.id === preferredStoreId) || null;
 
   function openDrawer(which) {
     document.activeElement?.blur?.(); // fecha o teclado
@@ -261,17 +261,28 @@ export default function ProductSheet({ product, stores, onSave, onDelete, onClos
         {stores.length > 0 && (
           <div>
             <span className="field-label">Mercado preferido (opcional)</span>
-            <ChipSelect
-              label="Mercado preferido"
-              value={preferredStoreId}
-              onChange={setPreferredStoreId}
-              options={[{ value: '', label: 'Qualquer' }, ...stores.map((s) => ({ value: s.id, label: s.name }))]}
-            />
+            <button type="button" className="select-field" onClick={() => openDrawer('store')} aria-haspopup="dialog">
+              <span className={`store-code ${preferredStore ? '' : 'all'}`}>{preferredStore ? preferredStore.code : <Store size={16} />}</span>
+              <span className="select-field-value">{preferredStore ? preferredStore.name : 'Qualquer mercado'}</span>
+              <span className="select-field-action">Trocar</span>
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
           </div>
         )}
       </BottomSheet>
 
       {drawer === 'category' && <CategorySheet value={category} onPick={handleCategoryChange} onClose={() => setDrawer(null)} />}
+      {drawer === 'store' && (
+        <StorePickSheet
+          stores={stores}
+          value={preferredStoreId}
+          onPick={(id) => {
+            setPreferredStoreId(id);
+            setDrawer(null);
+          }}
+          onClose={() => setDrawer(null)}
+        />
+      )}
       {drawer === 'unit' && <UnitSheet value={unit} onPick={handleUnitChange} onClose={() => setDrawer(null)} />}
       {drawer === 'icon' && (
         <IconSheet

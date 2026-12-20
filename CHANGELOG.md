@@ -2,6 +2,16 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v3.1.1 — Mercado preferido e fim do cache antigo (20/12/2026)
+
+### Mais fácil de usar
+- **Mercado preferido** no cadastro de produto agora é um campo + gaveta, igual à categoria: lista com a sigla e o nome de cada mercado e "Qualquer mercado" no topo.
+
+### Para quem desenvolve
+- `npm run dev` nunca guarda nada em cache: o servidor manda `no-store` e, se sobrou um service worker de uma versão antiga naquele endereço, ele se apaga sozinho e a página recarrega uma vez.
+- `npm run preview` agora compila antes de abrir (sempre a versão atual), e a página e o `sw.js` vêm sempre novos.
+- `npm run fresh` faz o mesmo do preview, para quando quiser garantir.
+
 ## v3.1.0 — Nova tela "Novo produto" e ícones sem repetição (20/12/2026)
 
 ### Mais fácil de usar

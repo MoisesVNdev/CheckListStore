@@ -32,3 +32,6 @@ depois de publicado (https).
 Ícones: [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji) (licença MIT) e desenhos próprios. Detalhes em `tools/icones/LEIA-ME.md`.
 
 Documentação: [PROJECT_GUIDE.md](PROJECT_GUIDE.md) · Roadmap: [docs/PLANO.md](docs/PLANO.md) · Mudanças: [CHANGELOG.md](CHANGELOG.md)
+
+## Cache do navegador
+`npm run dev` não usa cache e remove service workers antigos sozinho. `npm run preview` (ou `npm run fresh`) compila de novo e serve a versão atual. Se o celular ainda mostrar algo antigo, abra o app, toque em "Atualizar" quando o aviso aparecer ou limpe os dados do site.
