@@ -669,12 +669,12 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-width: 44px;
+  min-width: 56px;
   min-height: 44px;
   padding: 0 14px;
   flex-shrink: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   background: var(--bg-surface);
   color: var(--text-secondary);
   font-size: var(--fs-sm);
@@ -768,4 +768,9 @@
   .switcher-store {
     padding-right: var(--sp-1);
   }
+}
+
+/* Os blocos da gaveta nunca encolhem: quando falta altura, a gaveta rola em vez de cortar o conteúdo. */
+.sheet-body > * {
+  flex-shrink: 0;
 }

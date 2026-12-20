@@ -1,11 +1,11 @@
 import { blurOnEnter } from '../utils/keyboard.js';
 import React, { useMemo, useState } from 'react';
-import { Check, Package, TrendingDown, TrendingUp } from 'lucide-react';
+import { Check, ChevronRight, Package, Store, TrendingDown, TrendingUp } from 'lucide-react';
 import BottomSheet from './ui/BottomSheet.jsx';
-import ChipSelect from './ui/ChipSelect.jsx';
+import { StorePickSheet } from './ChoiceSheets.jsx';
 import Stepper from './ui/Stepper.jsx';
 import { ProductIcon } from '../data/productIcons.jsx';
-import { computePurchaseEntry, getCompatibleUnits, getUnitMeta, roundQty } from '../data/units.js';
+import { computePurchaseEntry, getCompatibleUnits, getUnitMeta, roundQty, unitName } from '../data/units.js';
 import { formatCurrency, formatQty, toInputDecimal } from '../utils/format.js';
 
 /**
@@ -23,6 +23,8 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
   const [packUnit, setPackUnit] = useState(draft.packUnit || product.unit);
   const [price, setPrice] = useState(draft.pricePerPack ? toInputDecimal(draft.pricePerPack) : '');
   const [storeId, setStoreId] = useState(draft.storeId || '');
+  const [showStores, setShowStores] = useState(false);
+  const chosenStore = stores.find((st) => st.id === storeId) || null;
   const [showPack, setShowPack] = useState(
     packUnit !== product.unit || Number(draft.packSize || 1) !== 1
   );
@@ -64,11 +66,6 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
     };
   }
 
-  const storeOptions = [
-    ...stores.map((s) => ({ value: s.id, label: s.name })),
-    { value: '', label: 'Outro' },
-  ];
-
   const subtitle = [
     needed > 0 ? `Falta ${formatQty(needed, product.unit)}` : 'Item extra',
     refPrice !== null ? `antes ${formatCurrency(refPrice)}/${product.unit}` : null,
@@ -77,6 +74,7 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
     .join(' · ');
 
   return (
+    <>
     <BottomSheet
       title={product.name}
       subtitle={subtitle}
@@ -157,12 +155,24 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
                 <span className="field-label">Tamanho da embalagem</span>
                 <Stepper value={packSize} onChange={setPackSize} step={packUnit === 'g' || packUnit === 'ml' ? 50 : 0.5} label="Tamanho da embalagem" />
               </div>
-              <ChipSelect
-                label="Unidade da embalagem"
-                options={compatibleUnits.map((u) => ({ value: u.id, label: u.short }))}
-                value={packUnit}
-                onChange={setPackUnit}
-              />
+              <div>
+                <span className="field-label">Unidade da embalagem</span>
+                <div className="unit-grid" role="radiogroup" aria-label="Unidade da embalagem">
+                  {compatibleUnits.map((u) => (
+                    <button
+                      key={u.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={packUnit === u.id}
+                      className={`unit-tile ${packUnit === u.id ? 'selected' : ''}`}
+                      onClick={() => setPackUnit(u.id)}
+                    >
+                      <strong>{u.short}</strong>
+                      <span>{unitName(u.id)}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -171,7 +181,12 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
       {stores.length > 0 && (
         <div>
           <span className="field-label">Mercado</span>
-          <ChipSelect label="Mercado da compra" options={storeOptions} value={storeId} onChange={setStoreId} />
+          <button type="button" className="select-field" onClick={() => setShowStores(true)} aria-haspopup="dialog">
+            <span className={`store-code ${chosenStore ? '' : 'all'}`}>{chosenStore ? chosenStore.code : <Store size={16} />}</span>
+            <span className="select-field-value">{chosenStore ? chosenStore.name : 'Qualquer mercado'}</span>
+            <span className="select-field-action">Trocar</span>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
         </div>
       )}
 
@@ -199,5 +214,17 @@ export default function PurchaseSheet({ product, draft, priceInfo, stores, onSav
         </div>
       </div>
     </BottomSheet>
+    {showStores && (
+      <StorePickSheet
+        stores={stores}
+        value={storeId}
+        onPick={(id) => {
+          setStoreId(id);
+          setShowStores(false);
+        }}
+        onClose={() => setShowStores(false)}
+      />
+    )}
+    </>
   );
 }
