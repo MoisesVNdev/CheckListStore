@@ -36,8 +36,10 @@ export function registerServiceWorker() {
   }
 
   let refreshing = false;
+  // Na primeira instalação não há versão antiga para trocar: não recarrega a página à toa.
+  const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (refreshing || !hadController) return;
     refreshing = true;
     window.location.reload();
   });
