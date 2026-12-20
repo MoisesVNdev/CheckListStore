@@ -75,7 +75,7 @@ export function buildWhatsAppListText({ items, storeMap, profileMap, unified }) 
     const needed = Math.max(0, (item.minQty || 0) - (item.currentQty || 0));
     const qtyText = needed > 0 ? formatQty(needed, item.unit) : `extra (${item.unit})`;
     const store = item.preferredStoreId ? storeMap[item.preferredStoreId] : null;
-    const storeTag = store ? ` [${store.code}]` : '';
+    const storeTag = store ? ` [${store.name}]` : '';
     const profileTag = unified && profileMap[item.profileId] ? ` (${profileMap[item.profileId].name})` : '';
     lines.push(`☐ ${item.name} — *${qtyText}*${storeTag}${profileTag}`);
   });

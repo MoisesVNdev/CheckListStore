@@ -20,7 +20,7 @@ export const PRESET_LISTS = [
       { name: 'Óleo de Soja', category: 'mercearia', icon: 'oil', unit: 'garrafa', currentQty: 1, minQty: 3 },
       { name: 'Extrato de Tomate', category: 'mercearia', icon: 'sauce', unit: 'g', currentQty: 300, minQty: 900 },
       { name: 'Açúcar', category: 'mercearia', icon: 'sugar', unit: 'kg', currentQty: 1, minQty: 2 },
-      { name: 'Sal', category: 'mercearia', icon: 'sugar', unit: 'kg', currentQty: 1, minQty: 1 },
+      { name: 'Sal', category: 'mercearia', icon: 'salt', unit: 'kg', currentQty: 1, minQty: 1 },
       { name: 'Café', category: 'mercearia', icon: 'coffee', unit: 'pct', currentQty: 1, minQty: 2 },
       { name: 'Leite Condensado', category: 'mercearia', icon: 'condensed', unit: 'un', currentQty: 1, minQty: 3 },
       { name: 'Creme de Leite', category: 'mercearia', icon: 'condensed', unit: 'un', currentQty: 1, minQty: 3 },

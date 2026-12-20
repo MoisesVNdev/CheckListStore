@@ -12,6 +12,8 @@ import ShoppingTab from './components/ShoppingTab.jsx';
 import StockTab from './components/StockTab.jsx';
 import StoreSheet from './components/StoreSheet.jsx';
 import { applyTheme } from './data/themes.js';
+import iconsData from './data/iconsData.json';
+import { parseListFile } from './utils/listFile.js';
 import { buildDemoState } from './data/demoSeed.js';
 import { computePurchaseEntry, roundQty } from './data/units.js';
 import { formatQty } from './utils/format.js';
@@ -391,6 +393,48 @@ export default function App() {
     }
   }
 
+  function handleImportList(text) {
+    try {
+      const list = parseListFile(text, { validIcons: new Set(Object.keys(iconsData)) });
+      setState((prev) => {
+        // nome único: "Churrasco", "Churrasco (2)"…
+        const names = new Set(prev.profiles.map((p) => p.name.toLowerCase()));
+        let name = list.name;
+        for (let n = 2; names.has(name.toLowerCase()); n += 1) name = `${list.name} (${n})`;
+        const profile = {
+          id: createId('prof'),
+          name,
+          ...(list.eventDate ? { kind: 'event', event: { date: list.eventDate, participants: [], expenses: [], pixKey: '' } } : {}),
+        };
+        const storeByName = Object.fromEntries(prev.stores.map((s) => [s.name.toLowerCase(), s.id]));
+        const products = list.items.map((item) => ({
+          id: createId('prod'),
+          profileId: profile.id,
+          name: item.name,
+          category: item.category,
+          icon: item.icon,
+          unit: item.unit,
+          minQty: item.minQty,
+          currentQty: item.currentQty,
+          preferredStoreId: (item.store && storeByName[item.store.toLowerCase()]) || null,
+          manualBuy: false,
+          customImage: null,
+          priceHistory: [],
+        }));
+        return {
+          ...prev,
+          profiles: [...prev.profiles, profile],
+          activeProfileId: profile.id,
+          products: [...prev.products, ...products],
+        };
+      });
+      setActiveNav('shopping');
+      notify(`Lista "${list.name}" recebida com ${list.items.length} ${list.items.length === 1 ? 'item' : 'itens'}.`);
+    } catch (err) {
+      notify(err.message || 'Não foi possível abrir a lista.');
+    }
+  }
+
   function dismissInstallTip() {
     localStorage.setItem(INSTALL_TIP_KEY, '1');
     setInstallTipDismissed(true);
@@ -513,6 +557,7 @@ export default function App() {
             onUpdateSettings={handleUpdateSettings}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
+            onImportList={handleImportList}
             installSlot={
               pwa.installed ? null : (
                 <button type="button" className="settings-row" onClick={() => setShowInstall(true)}>

@@ -14,11 +14,12 @@ import {
 import { CATEGORIES } from '../data/categories.js';
 import { ProductIcon } from '../data/productIcons.jsx';
 import { computePurchaseEntry, roundQty } from '../data/units.js';
-import { buildWhatsAppListText, formatCurrency, formatQty, parseDecimal } from '../utils/format.js';
+import { formatCurrency, formatQty, parseDecimal } from '../utils/format.js';
 import { getProductPriceInfo } from '../utils/storage.js';
 import ChipSelect from './ui/ChipSelect.jsx';
 import ExtraSheet from './ExtraSheet.jsx';
 import PurchaseSheet from './PurchaseSheet.jsx';
+import ShareListSheet from './ShareListSheet.jsx';
 
 const normalizeCat = (c) => (c === 'hortifruti' ? 'verduras' : c);
 
@@ -42,6 +43,7 @@ export default function ShoppingTab({
   const [cartOpen, setCartOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [showExtra, setShowExtra] = useState(false);
+  const [showShare, setShowShare] = useState(false);
 
   const storeMap = useMemo(() => Object.fromEntries(stores.map((s) => [s.id, s])), [stores]);
   const profileMap = useMemo(() => Object.fromEntries(profiles.map((p) => [p.id, p])), [profiles]);
@@ -214,26 +216,6 @@ export default function ShoppingTab({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [checkedItems, cartDraft, activeStoreFilter]);
 
-  async function handleShare() {
-    const text = buildWhatsAppListText({
-      items: pendingItems.length > 0 ? pendingItems : shoppingItems,
-      storeMap,
-      profileMap,
-      unified: settings.unifiedShoppingList,
-    });
-    if (!text) return;
-    try {
-      if (navigator.share) {
-        await navigator.share({ text });
-        return;
-      }
-      await navigator.clipboard.writeText(text);
-      onNotify('Lista copiada! É só colar no WhatsApp.');
-    } catch (err) {
-      if (err?.name !== 'AbortError') onNotify('Não foi possível compartilhar a lista.');
-    }
-  }
-
   const totalCount = pendingItems.length + checkedItems.length;
   const progress = totalCount > 0 ? (checkedItems.length / totalCount) * 100 : 0;
   const editingProduct = editingId ? shoppingItems.find((p) => p.id === editingId) : null;
@@ -327,7 +309,7 @@ export default function ShoppingTab({
           <ListPlus size={18} />
           Item extra
         </button>
-        <button type="button" className="action-btn" onClick={handleShare} disabled={shoppingItems.length === 0}>
+        <button type="button" className="action-btn" onClick={() => setShowShare(true)} disabled={shoppingItems.length === 0 && products.every((p) => p.profileId !== activeProfileId)}>
           <Share2 size={18} />
           Enviar lista
         </button>
@@ -493,6 +475,20 @@ export default function ShoppingTab({
             }
             setEditingId(null);
           }}
+        />
+      )}
+
+      {showShare && (
+        <ShareListSheet
+          profile={profiles.find((p) => p.id === activeProfileId) || profiles[0]}
+          products={products}
+          stores={stores}
+          textItems={pendingItems.length > 0 ? pendingItems : shoppingItems}
+          storeMap={storeMap}
+          profileMap={profileMap}
+          unified={settings.unifiedShoppingList}
+          onNotify={onNotify}
+          onClose={() => setShowShare(false)}
         />
       )}
 
