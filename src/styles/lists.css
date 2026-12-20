@@ -1087,3 +1087,64 @@
 .sheet-footer > .footer-icon {
   flex: 0 0 auto;
 }
+
+/* ---------- Enviar lista ---------- */
+.share-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.share-option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.share-option:active {
+  background: var(--bg-subtle);
+}
+
+.share-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.share-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.share-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.share-option-text small {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.share-file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
