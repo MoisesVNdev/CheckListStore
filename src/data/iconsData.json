@@ -129,7 +129,7 @@
 "id": "lettuce",
 "label": "Alface / Verdura",
 "category": "verduras",
-"file": "leafy_green",
+"file": "p_lettuce",
 "keywords": [
 "alface",
 "verdura",
@@ -348,7 +348,7 @@
 "id": "meat",
 "label": "Carne Bovina / Bife",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_meat",
 "keywords": [
 "carne",
 "bovina",
@@ -391,7 +391,7 @@
 "id": "hotdog",
 "label": "Salsicha / Hot Dog",
 "category": "carnes",
-"file": "hot_dog",
+"file": "p_hotdog",
 "keywords": [
 "salsicha",
 "hot",
@@ -406,7 +406,7 @@
 "id": "bacon",
 "label": "Bacon",
 "category": "carnes",
-"file": "bacon",
+"file": "p_bacon",
 "keywords": [
 "bacon",
 "calabresa",
@@ -417,7 +417,7 @@
 "id": "bone",
 "label": "Carne com Osso / Costela",
 "category": "carnes",
-"file": "meat_on_bone",
+"file": "p_bone",
 "keywords": [
 "carne",
 "com",
@@ -433,7 +433,7 @@
 "id": "fish",
 "label": "Peixe",
 "category": "carnes",
-"file": "fish",
+"file": "p_fish",
 "keywords": [
 "peixe",
 "sardinha",
@@ -492,7 +492,7 @@
 "id": "sausage",
 "label": "Linguiça / Carne",
 "category": "carnes",
-"file": "hot_dog",
+"file": "p_sausage",
 "keywords": [
 "linguica",
 "carne",
@@ -567,7 +567,7 @@
 "id": "yogurt",
 "label": "Iogurte / Sobremesa",
 "category": "frios",
-"file": "bowl_with_spoon",
+"file": "p_yogurt",
 "keywords": [
 "iogurte",
 "sobremesa",
@@ -580,7 +580,7 @@
 "id": "ham",
 "label": "Presunto / Frios",
 "category": "frios",
-"file": "cut_of_meat",
+"file": "p_ham",
 "keywords": [
 "presunto",
 "frios",
@@ -1015,7 +1015,7 @@
 "id": "ketchup",
 "label": "Condimento / Molho",
 "category": "mercearia",
-"file": "jar",
+"file": "p_ketchup",
 "keywords": [
 "condimento",
 "molho",
@@ -1029,7 +1029,7 @@
 "id": "spice",
 "label": "Pote / Tempero",
 "category": "mercearia",
-"file": "jar",
+"file": "p_spice",
 "keywords": [
 "pote",
 "tempero",
@@ -1044,7 +1044,7 @@
 "id": "soda",
 "label": "Refrigerante / Lata",
 "category": "bebidas",
-"file": "cup_with_straw",
+"file": "p_soda",
 "keywords": [
 "refrigerante",
 "lata",
@@ -1058,7 +1058,7 @@
 "id": "bottle_soda",
 "label": "Bebida / Garrafa",
 "category": "bebidas",
-"file": "cup_with_straw",
+"file": "p_bottle_soda",
 "keywords": [
 "bebida",
 "garrafa",
@@ -1072,7 +1072,7 @@
 "id": "water",
 "label": "Água Mineral",
 "category": "bebidas",
-"file": "droplet",
+"file": "p_water",
 "keywords": [
 "agua",
 "mineral",
@@ -1084,7 +1084,7 @@
 "id": "juice",
 "label": "Suco / Caixinha",
 "category": "bebidas",
-"file": "beverage_box",
+"file": "p_juice",
 "keywords": [
 "suco",
 "caixinha",
@@ -1226,7 +1226,7 @@
 "id": "napkin",
 "label": "Papel / Guardanapo",
 "category": "embalagens",
-"file": "roll_of_paper",
+"file": "p_napkin",
 "keywords": [
 "papel",
 "guardanapo",
@@ -1238,7 +1238,7 @@
 "id": "foil",
 "label": "Rolo / Papel Alumínio",
 "category": "embalagens",
-"file": "roll_of_paper",
+"file": "p_foil",
 "keywords": [
 "rolo",
 "papel",
@@ -1264,7 +1264,7 @@
 "id": "toiletpaper",
 "label": "Papel Higiênico",
 "category": "higiene",
-"file": "roll_of_paper",
+"file": "p_toiletpaper",
 "keywords": [
 "papel",
 "higienico",
@@ -1278,7 +1278,7 @@
 "id": "shampoo",
 "label": "Shampoo / Frasco",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_shampoo",
 "keywords": [
 "shampoo",
 "frasco",
@@ -1314,7 +1314,7 @@
 "id": "sponge_bath",
 "label": "Esponja de Banho",
 "category": "higiene",
-"file": "sponge",
+"file": "p_sponge_bath",
 "keywords": [
 "esponja",
 "de",
@@ -1348,7 +1348,7 @@
 "id": "deodorant",
 "label": "Perfume / Desodorante",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_deodorant",
 "keywords": [
 "perfume",
 "desodorante",
@@ -1371,7 +1371,7 @@
 "id": "detergent",
 "label": "Detergente / Sabão Líquido",
 "category": "limpeza",
-"file": "bubbles",
+"file": "p_detergent",
 "keywords": [
 "detergente",
 "sabao",
@@ -1385,7 +1385,7 @@
 "id": "bleach",
 "label": "Água Sanitária / Frasco",
 "category": "limpeza",
-"file": "lotion_bottle",
+"file": "p_bleach",
 "keywords": [
 "agua",
 "sanitaria",
@@ -1417,7 +1417,7 @@
 "id": "sponge",
 "label": "Esponja de Cozinha",
 "category": "limpeza",
-"file": "sponge",
+"file": "p_sponge",
 "keywords": [
 "esponja",
 "de",
@@ -1877,7 +1877,7 @@
 "id": "lotion",
 "label": "Hidratante / Creme",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_lotion",
 "keywords": [
 "hidratante",
 "creme",
@@ -2025,7 +2025,7 @@
 "id": "cilantro",
 "label": "Cheiro-Verde / Coentro / Salsinha",
 "category": "verduras",
-"file": "herb",
+"file": "p_cilantro",
 "keywords": [
 "cheiro",
 "verde",
@@ -2041,7 +2041,7 @@
 "id": "picanha",
 "label": "Picanha / Alcatra / Peça Bovina",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_picanha",
 "keywords": [
 "picanha",
 "alcatra",
@@ -2056,7 +2056,7 @@
 "id": "ground_beef",
 "label": "Carne Moída",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_ground_beef",
 "keywords": [
 "carne",
 "moida",
@@ -2070,7 +2070,7 @@
 "id": "chicken_breast",
 "label": "Peito de Frango / Filé",
 "category": "carnes",
-"file": "poultry_leg",
+"file": "p_chicken_breast",
 "keywords": [
 "peito",
 "de",
@@ -2086,7 +2086,7 @@
 "id": "chicken_wing",
 "label": "Asinha de Frango / Tulipa",
 "category": "carnes",
-"file": "poultry_leg",
+"file": "p_chicken_wing",
 "keywords": [
 "asinha",
 "de",
@@ -2102,7 +2102,7 @@
 "id": "pork",
 "label": "Carne Suína / Bisteca / Costela",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_pork",
 "keywords": [
 "carne",
 "suina",
@@ -2120,7 +2120,7 @@
 "id": "fish_fillet",
 "label": "Filé de Peixe / Tilápia",
 "category": "carnes",
-"file": "fish",
+"file": "p_fish_fillet",
 "keywords": [
 "file",
 "de",
@@ -2136,7 +2136,7 @@
 "id": "salmon",
 "label": "Salmão / Posta",
 "category": "carnes",
-"file": "fish",
+"file": "p_salmon",
 "keywords": [
 "salmao",
 "posta",
@@ -2147,7 +2147,7 @@
 "id": "mozzarella",
 "label": "Queijo Muçarela (Peça / Fatiado)",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_mozzarella",
 "keywords": [
 "queijo",
 "mucarela",
@@ -2176,7 +2176,7 @@
 "id": "cheddar",
 "label": "Queijo Cheddar",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_cheddar",
 "keywords": [
 "queijo",
 "cheddar",
@@ -2187,7 +2187,7 @@
 "id": "minas_cheese",
 "label": "Queijo Minas / Ricota",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_minas_cheese",
 "keywords": [
 "queijo",
 "minas",
@@ -2201,7 +2201,7 @@
 "id": "milk_box",
 "label": "Leite em Caixa (UHT)",
 "category": "frios",
-"file": "beverage_box",
+"file": "p_milk_box",
 "keywords": [
 "leite",
 "em",
@@ -2235,7 +2235,7 @@
 "id": "milk_powder",
 "label": "Leite em Pó (Lata)",
 "category": "frios",
-"file": "jar",
+"file": "p_milk_powder",
 "keywords": [
 "leite",
 "em",
@@ -2544,7 +2544,7 @@
 "id": "spinach",
 "label": "Espinafre",
 "category": "verduras",
-"file": "leafy_green",
+"file": "p_spinach",
 "keywords": [
 "espinafre",
 "spinach"
@@ -2554,7 +2554,7 @@
 "id": "watercress",
 "label": "Agrião",
 "category": "verduras",
-"file": "herb",
+"file": "p_watercress",
 "keywords": [
 "agriao",
 "agrião",
@@ -2565,7 +2565,7 @@
 "id": "arugula",
 "label": "Rúcula",
 "category": "verduras",
-"file": "herb",
+"file": "p_arugula",
 "keywords": [
 "rucula",
 "rúcula",
@@ -2576,7 +2576,7 @@
 "id": "chicory",
 "label": "Almeirão / Chicória / Escarola",
 "category": "verduras",
-"file": "leafy_green",
+"file": "p_chicory",
 "keywords": [
 "almeirao",
 "chicoria",
@@ -2701,7 +2701,7 @@
 "id": "alcatra",
 "label": "Alcatra / Contrafilé",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_alcatra",
 "keywords": [
 "alcatra",
 "contrafile",
@@ -2712,7 +2712,7 @@
 "id": "filet_mignon",
 "label": "Filé Mignon",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_filet_mignon",
 "keywords": [
 "file",
 "mignon",
@@ -2725,7 +2725,7 @@
 "id": "fraldinha",
 "label": "Fraldinha / Maminha",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_fraldinha",
 "keywords": [
 "fraldinha",
 "maminha"
@@ -2735,7 +2735,7 @@
 "id": "acem",
 "label": "Acém / Paleta / Músculo",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_acem",
 "keywords": [
 "acem",
 "paleta",
@@ -2747,7 +2747,7 @@
 "id": "patinho",
 "label": "Patinho / Coxão Mole / Duro",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_patinho",
 "keywords": [
 "patinho",
 "coxao",
@@ -2762,7 +2762,7 @@
 "id": "cupim",
 "label": "Cupim / Costela Bovina",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_cupim",
 "keywords": [
 "cupim",
 "costela",
@@ -2774,7 +2774,7 @@
 "id": "carne_seca",
 "label": "Carne Seca / Charque / Jabá",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_carne_seca",
 "keywords": [
 "carne",
 "seca",
@@ -2788,7 +2788,7 @@
 "id": "chicken_heart",
 "label": "Coração de Frango",
 "category": "carnes",
-"file": "poultry_leg",
+"file": "p_chicken_heart",
 "keywords": [
 "coracao",
 "de",
@@ -2829,7 +2829,7 @@
 "id": "lombo",
 "label": "Lombo Suíno",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_lombo",
 "keywords": [
 "lombo",
 "suino",
@@ -2840,7 +2840,7 @@
 "id": "pernil",
 "label": "Pernil Suíno",
 "category": "carnes",
-"file": "cut_of_meat",
+"file": "p_pernil",
 "keywords": [
 "pernil",
 "suino",
@@ -2851,7 +2851,7 @@
 "id": "costelinha",
 "label": "Costelinha Suína",
 "category": "carnes",
-"file": "meat_on_bone",
+"file": "p_costelinha",
 "keywords": [
 "costelinha",
 "suina",
@@ -2862,7 +2862,7 @@
 "id": "calabresa",
 "label": "Linguiça Calabresa / Paio",
 "category": "carnes",
-"file": "hot_dog",
+"file": "p_calabresa",
 "keywords": [
 "linguica",
 "calabresa",
@@ -2874,7 +2874,7 @@
 "id": "toscana",
 "label": "Linguiça Toscana",
 "category": "carnes",
-"file": "hot_dog",
+"file": "p_toscana",
 "keywords": [
 "linguica",
 "toscana",
@@ -2899,7 +2899,7 @@
 "id": "cod_fish",
 "label": "Bacalhau / Peixe Salgado",
 "category": "carnes",
-"file": "fish",
+"file": "p_cod_fish",
 "keywords": [
 "bacalhau",
 "peixe",
@@ -2912,7 +2912,7 @@
 "id": "queijo_prato",
 "label": "Queijo Prato (Fatiado)",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_queijo_prato",
 "keywords": [
 "queijo",
 "prato",
@@ -2924,7 +2924,7 @@
 "id": "parmesan",
 "label": "Queijo Parmesão (Peça / Ralado)",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_parmesan",
 "keywords": [
 "queijo",
 "parmesao",
@@ -2939,7 +2939,7 @@
 "id": "provolone",
 "label": "Queijo Provolone",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_provolone",
 "keywords": [
 "queijo",
 "provolone",
@@ -2950,7 +2950,7 @@
 "id": "gorgonzola",
 "label": "Queijo Gorgonzola / Azul",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_gorgonzola",
 "keywords": [
 "queijo",
 "gorgonzola",
@@ -2963,7 +2963,7 @@
 "id": "brie",
 "label": "Queijo Brie / Camembert",
 "category": "frios",
-"file": "cheese_wedge",
+"file": "p_brie",
 "keywords": [
 "queijo",
 "brie",
@@ -2974,7 +2974,7 @@
 "id": "requeijao_copo",
 "label": "Requeijão Cremoso (Copo)",
 "category": "frios",
-"file": "jar",
+"file": "p_requeijao_copo",
 "keywords": [
 "requeijao",
 "cremoso",
@@ -3011,7 +3011,7 @@
 "id": "skimmed_milk",
 "label": "Leite Desnatado / Semidesnatado",
 "category": "frios",
-"file": "glass_of_milk",
+"file": "p_skimmed_milk",
 "keywords": [
 "leite",
 "desnatado",
@@ -3024,7 +3024,7 @@
 "id": "lactose_free_milk",
 "label": "Leite Zero Lactose",
 "category": "frios",
-"file": "glass_of_milk",
+"file": "p_lactose_free_milk",
 "keywords": [
 "leite",
 "zero",
@@ -3038,7 +3038,7 @@
 "id": "fermented_milk",
 "label": "Leite Fermentado (Yakult)",
 "category": "frios",
-"file": "glass_of_milk",
+"file": "p_fermented_milk",
 "keywords": [
 "leite",
 "fermentado",
@@ -3052,7 +3052,7 @@
 "id": "chocolate_milk",
 "label": "Achocolatado (Toddy / Nescau)",
 "category": "frios",
-"file": "beverage_box",
+"file": "p_chocolate_milk",
 "keywords": [
 "achocolatado",
 "toddy",
@@ -3078,7 +3078,7 @@
 "id": "turkey_breast",
 "label": "Peito de Peru / Blanquet",
 "category": "frios",
-"file": "bacon",
+"file": "p_turkey_breast",
 "keywords": [
 "peito",
 "de",
@@ -3093,7 +3093,7 @@
 "id": "salami",
 "label": "Salame Italiano",
 "category": "frios",
-"file": "cut_of_meat",
+"file": "p_salami",
 "keywords": [
 "salame",
 "italiano",
@@ -3106,7 +3106,7 @@
 "id": "mortadella",
 "label": "Mortadela",
 "category": "frios",
-"file": "cut_of_meat",
+"file": "p_mortadella",
 "keywords": [
 "mortadela",
 "frios",
@@ -3167,7 +3167,7 @@
 "id": "oats",
 "label": "Aveia / Granola",
 "category": "padaria",
-"file": "bowl_with_spoon",
+"file": "p_oats",
 "keywords": [
 "aveia",
 "granola",
@@ -3179,7 +3179,7 @@
 "id": "yeast",
 "label": "Fermento Biológico / Químico",
 "category": "padaria",
-"file": "jar",
+"file": "p_yeast",
 "keywords": [
 "fermento",
 "biologico",
@@ -3259,7 +3259,7 @@
 "id": "vinegar",
 "label": "Vinagre",
 "category": "mercearia",
-"file": "jar",
+"file": "p_vinegar",
 "keywords": [
 "vinagre",
 "vinegar"
@@ -3295,7 +3295,7 @@
 "id": "mayo",
 "label": "Maionese",
 "category": "mercearia",
-"file": "jar",
+"file": "p_mayo",
 "keywords": [
 "maionese",
 "hellmanns",
@@ -3307,7 +3307,7 @@
 "id": "mustard",
 "label": "Mostarda",
 "category": "mercearia",
-"file": "jar",
+"file": "p_mustard",
 "keywords": [
 "mostarda",
 "mustard"
@@ -3317,7 +3317,7 @@
 "id": "soy_sauce",
 "label": "Molho Shoyu / Molho Inglês",
 "category": "mercearia",
-"file": "jar",
+"file": "p_soy_sauce",
 "keywords": [
 "molho",
 "shoyu",
@@ -3421,7 +3421,7 @@
 "id": "sparkling_water",
 "label": "Água com Gás",
 "category": "bebidas",
-"file": "droplet",
+"file": "p_sparkling_water",
 "keywords": [
 "agua",
 "com",
@@ -3435,7 +3435,7 @@
 "id": "coconut_water",
 "label": "Água de Coco",
 "category": "bebidas",
-"file": "coconut",
+"file": "p_coconut_water",
 "keywords": [
 "agua",
 "de",
@@ -3449,7 +3449,7 @@
 "id": "guarana",
 "label": "Guaraná",
 "category": "bebidas",
-"file": "cup_with_straw",
+"file": "p_guarana",
 "keywords": [
 "guarana",
 "guaraná",
@@ -3460,7 +3460,7 @@
 "id": "energy_drink",
 "label": "Energético",
 "category": "bebidas",
-"file": "cup_with_straw",
+"file": "p_energy_drink",
 "keywords": [
 "energetico",
 "energético",
@@ -3473,7 +3473,7 @@
 "id": "isotonic",
 "label": "Isotônico (Gatorade)",
 "category": "bebidas",
-"file": "cup_with_straw",
+"file": "p_isotonic",
 "keywords": [
 "isotonico",
 "gatorade",
@@ -3485,7 +3485,7 @@
 "id": "orange_juice",
 "label": "Suco de Laranja",
 "category": "bebidas",
-"file": "beverage_box",
+"file": "p_orange_juice",
 "keywords": [
 "suco",
 "de",
@@ -3498,7 +3498,7 @@
 "id": "grape_juice",
 "label": "Suco de Uva Integral",
 "category": "bebidas",
-"file": "beverage_box",
+"file": "p_grape_juice",
 "keywords": [
 "suco",
 "de",
@@ -3537,7 +3537,7 @@
 "id": "soy_milk",
 "label": "Leite Vegetal (Aveia / Soja)",
 "category": "bebidas",
-"file": "glass_of_milk",
+"file": "p_soy_milk",
 "keywords": [
 "leite",
 "vegetal",
@@ -3579,7 +3579,7 @@
 "id": "soda_pack",
 "label": "Fardo de Refrigerante / Cerveja",
 "category": "bebidas",
-"file": "clinking_beer_mugs",
+"file": "p_soda_pack",
 "keywords": [
 "fardo",
 "de",
@@ -3647,7 +3647,7 @@
 "id": "plastic_roll",
 "label": "Bobina Saco Plástico",
 "category": "embalagens",
-"file": "roll_of_paper",
+"file": "p_plastic_roll",
 "keywords": [
 "bobina",
 "saco",
@@ -3661,7 +3661,7 @@
 "id": "pvc_film",
 "label": "Filme PVC / Papel Manteiga",
 "category": "embalagens",
-"file": "roll_of_paper",
+"file": "p_pvc_film",
 "keywords": [
 "filme",
 "pvc",
@@ -3687,7 +3687,7 @@
 "id": "lid",
 "label": "Tampa de Copo / Pote",
 "category": "embalagens",
-"file": "jar",
+"file": "p_lid",
 "keywords": [
 "tampa",
 "de",
@@ -3712,7 +3712,7 @@
 "id": "container",
 "label": "Pote Plástico com Tampa",
 "category": "embalagens",
-"file": "jar",
+"file": "p_container",
 "keywords": [
 "pote",
 "plastico",
@@ -3774,7 +3774,7 @@
 "id": "tape",
 "label": "Fita Adesiva / Durex",
 "category": "embalagens",
-"file": "roll_of_paper",
+"file": "p_tape",
 "keywords": [
 "fita",
 "adesiva",
@@ -3788,7 +3788,7 @@
 "id": "paper_towel",
 "label": "Papel Toalha Bobina / Interfolha",
 "category": "embalagens",
-"file": "roll_of_paper",
+"file": "p_paper_towel",
 "keywords": [
 "papel",
 "toalha",
@@ -3816,7 +3816,7 @@
 "id": "conditioner",
 "label": "Condicionador / Creme Capilar",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_conditioner",
 "keywords": [
 "condicionador",
 "creme",
@@ -3829,7 +3829,7 @@
 "id": "liquid_soap",
 "label": "Sabonete Líquido",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_liquid_soap",
 "keywords": [
 "sabonete",
 "liquido",
@@ -3867,7 +3867,7 @@
 "id": "mouthwash",
 "label": "Enxaguante Bucal",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_mouthwash",
 "keywords": [
 "enxaguante",
 "bucal",
@@ -3925,7 +3925,7 @@
 "id": "sunscreen",
 "label": "Protetor Solar",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_sunscreen",
 "keywords": [
 "protetor",
 "solar",
@@ -3948,7 +3948,7 @@
 "id": "hand_sanitizer",
 "label": "Álcool em Gel 70%",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_hand_sanitizer",
 "keywords": [
 "alcool",
 "em",
@@ -4004,7 +4004,7 @@
 "id": "perfume",
 "label": "Perfume / Colônia",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_perfume",
 "keywords": [
 "perfume",
 "colonia"
@@ -4041,7 +4041,7 @@
 "id": "talc",
 "label": "Talco",
 "category": "higiene",
-"file": "lotion_bottle",
+"file": "p_talc",
 "keywords": [
 "talco",
 "talc"
@@ -4066,7 +4066,7 @@
 "id": "laundry_liquid",
 "label": "Sabão Líquido Roupas",
 "category": "limpeza",
-"file": "bubbles",
+"file": "p_laundry_liquid",
 "keywords": [
 "sabao",
 "liquido",
@@ -4082,7 +4082,7 @@
 "id": "softener",
 "label": "Amaciante de Roupas",
 "category": "limpeza",
-"file": "lotion_bottle",
+"file": "p_softener",
 "keywords": [
 "amaciante",
 "de",
@@ -4096,7 +4096,7 @@
 "id": "stain_remover",
 "label": "Alvejante Sem Cloro (Vanish)",
 "category": "limpeza",
-"file": "sparkles",
+"file": "p_stain_remover",
 "keywords": [
 "alvejante",
 "sem",
@@ -4110,7 +4110,7 @@
 "id": "disinfectant",
 "label": "Desinfetante",
 "category": "limpeza",
-"file": "sparkles",
+"file": "p_disinfectant",
 "keywords": [
 "desinfetante",
 "pinho sol",
@@ -4122,7 +4122,7 @@
 "id": "multipurpose",
 "label": "Limpador Multiuso (Veja)",
 "category": "limpeza",
-"file": "sparkles",
+"file": "p_multipurpose",
 "keywords": [
 "limpador",
 "multiuso",
@@ -4134,7 +4134,7 @@
 "id": "glass_cleaner",
 "label": "Limpa Vidros",
 "category": "limpeza",
-"file": "window",
+"file": "p_glass_cleaner",
 "keywords": [
 "limpa",
 "vidros",
@@ -4147,7 +4147,7 @@
 "id": "degreaser",
 "label": "Desengordurante Cozinha",
 "category": "limpeza",
-"file": "bubbles",
+"file": "p_degreaser",
 "keywords": [
 "desengordurante",
 "cozinha",
@@ -4158,7 +4158,7 @@
 "id": "furniture_polish",
 "label": "Lustra Móveis",
 "category": "limpeza",
-"file": "sparkles",
+"file": "p_furniture_polish",
 "keywords": [
 "lustra",
 "moveis",
@@ -4185,7 +4185,7 @@
 "id": "floor_cloth",
 "label": "Pano de Chão / Microfibra",
 "category": "limpeza",
-"file": "sponge",
+"file": "p_floor_cloth",
 "keywords": [
 "pano",
 "de",
@@ -4199,7 +4199,7 @@
 "id": "dish_cloth",
 "label": "Pano de Prato / Flanela",
 "category": "limpeza",
-"file": "sponge",
+"file": "p_dish_cloth",
 "keywords": [
 "pano",
 "de",
@@ -4213,7 +4213,7 @@
 "id": "squeegee",
 "label": "Rodo",
 "category": "limpeza",
-"file": "broom",
+"file": "p_squeegee",
 "keywords": [
 "rodo",
 "squeegee"
@@ -4223,7 +4223,7 @@
 "id": "dustpan",
 "label": "Pá de Lixo",
 "category": "limpeza",
-"file": "broom",
+"file": "p_dustpan",
 "keywords": [
 "pa",
 "de",
@@ -4249,7 +4249,7 @@
 "id": "scrub_brush",
 "label": "Escova de Roupa / Limpeza",
 "category": "limpeza",
-"file": "broom",
+"file": "p_scrub_brush",
 "keywords": [
 "escova",
 "de",
@@ -4289,7 +4289,7 @@
 "id": "steel_wool",
 "label": "Lã de Aço (Bombril)",
 "category": "limpeza",
-"file": "sponge",
+"file": "p_steel_wool",
 "keywords": [
 "la",
 "de",
@@ -4318,7 +4318,7 @@
 "id": "wax",
 "label": "Cera Líquida para Piso",
 "category": "limpeza",
-"file": "sparkles",
+"file": "p_wax",
 "keywords": [
 "cera",
 "liquida",
