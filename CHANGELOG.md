@@ -2,6 +2,20 @@
 
 Formato: cada versão lista o que mudou para quem usa o app. As tags do git seguem `vMAJOR.MINOR.PATCH`.
 
+## v3.1.0 — Nova tela "Novo produto" e ícones sem repetição (20/12/2026)
+
+### Mais fácil de usar
+- **Categoria em campo + gaveta**: o campo já vem preenchido pela sugestão do nome; ao tocar em "Trocar", abre uma grade com as 11 categorias, todas visíveis, sem rolar para o lado.
+- **Unidades em blocos iguais**: kg, g, L, ml, un e pct com o nome por extenso embaixo. "Outras unidades" abre uma gaveta agrupada em Peso, Volume e Contagem.
+- **Unidade sugerida pelo nome** (Leite → L, Ovos → dz, Arroz → kg) enquanto você não escolher outra.
+- **Ícone em gaveta própria**: a grade enorme saiu do formulário; toque no ícone para trocar, buscar ou usar uma foto.
+- **"Cadastrar e adicionar outro"**: salva e limpa o formulário para o próximo produto, mantendo a categoria.
+- Esc e toque fora fecham só a gaveta de cima quando há uma gaveta sobre outra.
+
+### Ícones
+- **112 ícones novos** desenhados no estilo 3D, no lugar de imagens que serviam para vários produtos: molhos e potes, frascos de higiene e limpeza, latas e garrafas de bebida, caixinhas de leite e suco, rolos de papel, esponjas, cortes de carne, peixes, queijos, embutidos, laticínios e folhas. Agora são **316 imagens para 352 produtos** (antes 219).
+- O desenho de cada um está em `tools/icones/desenhar2.py`.
+
 ## v3.0.0 — Eventos, arquivo de lista e divisão de gastos (20/12/2026)
 
 ### Novo

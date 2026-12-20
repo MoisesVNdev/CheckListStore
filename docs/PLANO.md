@@ -74,6 +74,7 @@
 | Versão | Tema | Conteúdo principal |
 |---|---|---|
 | **v0.1.0** | Protótipo Gemini | Estado inicial, como recebido (tag de referência) |
+| **v3.1.0** ✅ | Novo produto e ícones | Tela Novo produto refeita (categoria e unidade em gavetas/blocos, ícone em gaveta, adicionar outro) e 112 ícones novos sem repetição. |
 | **v3.0.0** ✅ | Compartilhar e eventos | Perfil de evento com lista pronta (Churrasco/Festa), divisão de gastos com acerto por WhatsApp e Pix, enviar/receber lista por arquivo. |
 | **v2.0.0** ✅ | Ícones 3D | 352 ícones em Fluent Emoji 3D (171 emojis) + 48 desenhos próprios; JS de 1,0 MB para 394 KB. |
 | **v1.2.0** ✅ | Acabamento | Nomes de mercado no lugar de siglas, botões da gaveta de preço claros, rótulos nos botões soltos, alvos de 44px, texto mínimo 12px, cor única de seleção, FAB que encolhe, fade nas abas, unidades mais usadas primeiro. |

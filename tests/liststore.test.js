@@ -275,3 +275,22 @@ test('data do evento e perfil de evento normalizado', async () => {
   assert.equal(p.event.expenses.length, 1);
   assert.equal(normalizeProfile({ id: 'b', name: 'Y' }).kind, undefined);
 });
+
+test('sugestão de unidade pelo nome e grupos de unidades', async () => {
+  const { suggestUnit, unitName, UNIT_GROUPS, UNIT_MAP } = await import('../src/data/units.js');
+  assert.equal(suggestUnit('Leite integral'), 'L');
+  assert.equal(suggestUnit('Ovos'), 'dz');
+  assert.equal(suggestUnit('Arroz'), 'kg');
+  assert.equal(suggestUnit('Café'), 'pct');
+  assert.equal(suggestUnit('xyz'), null);
+  assert.equal(unitName('kg'), 'Quilograma');
+  const all = UNIT_GROUPS.flatMap((g) => g.units);
+  assert.deepEqual([...all].sort(), Object.keys(UNIT_MAP).sort()); // nenhuma unidade fica de fora
+});
+
+test('catálogo de ícones: poucas imagens repetidas entre produtos diferentes', () => {
+  const data = JSON.parse(readFileSync(new URL('../src/data/iconsData.json', import.meta.url), 'utf8'));
+  const files = Object.values(data).map((v) => v.file);
+  const unique = new Set(files).size;
+  assert.ok(unique >= 310, `imagens únicas: ${unique}`);
+});
