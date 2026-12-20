@@ -1087,3 +1087,223 @@
 .sheet-footer > .footer-icon {
   flex: 0 0 auto;
 }
+
+/* ---------- Enviar lista ---------- */
+.share-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.share-option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.share-option:active {
+  background: var(--bg-subtle);
+}
+
+.share-option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.share-option-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.share-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.share-option-text small {
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.share-file {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+/* ---------- Evento e divisão de gastos ---------- */
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  margin-bottom: var(--sp-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+}
+
+.event-card.past {
+  border-style: dashed;
+}
+
+.event-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.event-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.event-card .row-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.event-card-note {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.event-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.footer-pair {
+  display: flex;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
+.footer-pair > .btn {
+  flex: 1;
+}
+
+.event-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.split-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+
+.people-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding-left: var(--sp-3);
+  min-height: var(--touch);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+.person-chip .icon-btn {
+  width: 36px;
+  height: 36px;
+}
+
+.expense-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3) var(--sp-3);
+}
+
+.expense-detail .chip-select {
+  width: 100%;
+}
+
+.row-caption.warn {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.split-summary {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+.split-summary > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.split-summary strong {
+  font-size: 1.25rem;
+}
+
+.transfer-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transfer-list li {
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-card, var(--bg-subtle));
+}

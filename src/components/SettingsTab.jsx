@@ -2,6 +2,7 @@ import React from 'react';
 import {
   ChevronRight,
   Download,
+  FileUp,
   Info,
   Layers,
   Moon,
@@ -14,7 +15,7 @@ import {
 import { COLOR_PALETTES } from '../data/themes.js';
 import Segmented from './ui/Segmented.jsx';
 
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '3.0.0';
 
 function SettingsRow({ icon, title, caption, trailing, onClick, as = 'button', children }) {
   const content = (
@@ -46,6 +47,7 @@ export default function SettingsTab({
   onUpdateSettings,
   onExportBackup,
   onImportBackup,
+  onImportList,
   isDemoMode,
   onResetDemo,
   installSlot = null,
@@ -55,6 +57,15 @@ export default function SettingsTab({
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => onImportBackup(String(reader.result || ''));
+    reader.readAsText(file);
+    e.target.value = '';
+  }
+
+  function handleListImport(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => onImportList(String(reader.result || ''));
     reader.readAsText(file);
     e.target.value = '';
   }
@@ -171,6 +182,9 @@ export default function SettingsTab({
           Tudo fica salvo só neste aparelho. Faça um backup para guardar ou passar para outro celular.
         </p>
         <div className="settings-group">
+          <SettingsRow as="label" icon={<FileUp size={20} />} title="Receber lista de arquivo" caption="Abre uma lista enviada por alguém (vira um perfil novo)" trailing={chevron}>
+            <input type="file" accept="application/json,.json" hidden onChange={handleListImport} />
+          </SettingsRow>
           <SettingsRow icon={<Download size={20} />} title="Exportar backup" caption="Gera um arquivo .json" trailing={chevron} onClick={onExportBackup} />
           <SettingsRow as="label" icon={<Upload size={20} />} title="Importar backup" caption="Substitui os dados atuais" trailing={chevron}>
             <input type="file" accept="application/json,.json" hidden onChange={handleFileImport} />

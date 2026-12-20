@@ -74,12 +74,12 @@
 | Versão | Tema | Conteúdo principal |
 |---|---|---|
 | **v0.1.0** | Protótipo Gemini | Estado inicial, como recebido (tag de referência) |
+| **v3.0.0** ✅ | Compartilhar e eventos | Perfil de evento com lista pronta (Churrasco/Festa), divisão de gastos com acerto por WhatsApp e Pix, enviar/receber lista por arquivo. |
 | **v2.0.0** ✅ | Ícones 3D | 352 ícones em Fluent Emoji 3D (171 emojis) + 48 desenhos próprios; JS de 1,0 MB para 394 KB. |
 | **v1.2.0** ✅ | Acabamento | Nomes de mercado no lugar de siglas, botões da gaveta de preço claros, rótulos nos botões soltos, alvos de 44px, texto mínimo 12px, cor única de seleção, FAB que encolhe, fade nas abas, unidades mais usadas primeiro. |
 | **v1.1.0** ✅ | Ajustes de uso | Marcar e confirmar no carrinho (com opção de modo direto), seleção múltipla e exclusão em lote no Estoque, endereço da rede para testar no celular, unidade da calculadora em botões, setas na faixa de categorias. |
 | **v1.0.0** ✅ | Nova base e novo visual | Novo nome; cabeçalho com seletor de perfil e "+" sempre visível; novos cards da lista; novo formulário de produto; escala de espaçamento e tokens; Ajustes, Histórico e Calculadora redesenhados; correções PWA (ícones PNG, offline no 1º acesso, aviso de nova versão, guia de instalação, aviso de memória cheia). **Primeira publicação no GitHub Pages.** |
 | **v2.0.0** | Ícones | Catálogo inteiro num estilo único e bonito + itens que faltam (lista da seção 1.4); carregamento sob demanda |
-| **v3.0.0** | Compartilhar e eventos | Perfis temporários (eventos); exportar/importar lista por arquivo via WhatsApp; divisão de compras do evento |
 | **v3.x / v4** | Tablet e refinamentos | Layout de 2 colunas para tablet; melhorias a partir do feedback dos usuários |
 
 Correções pequenas entre versões viram **v1.0.1, v1.0.2…** e funcionalidades menores viram **v1.1.0, v1.2.0…**

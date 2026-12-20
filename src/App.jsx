@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Download, History, Package, RefreshCw, Settings, ShoppingCart, Smartphone, X } from 'lucide-react';
+import EventCard from './components/EventCard.jsx';
+import EventSheet from './components/EventSheet.jsx';
 import Header from './components/Header.jsx';
 import HistoryTab from './components/HistoryTab.jsx';
 import InstallSheet from './components/InstallSheet.jsx';
@@ -7,13 +9,17 @@ import PresetModal from './components/PresetModal.jsx';
 import PriceCompareSheet from './components/PriceCompareSheet.jsx';
 import ProfileSheet from './components/ProfileSheet.jsx';
 import ProductSheet from './components/ProductSheet.jsx';
+import SplitSheet from './components/SplitSheet.jsx';
 import SettingsTab from './components/SettingsTab.jsx';
 import ShoppingTab from './components/ShoppingTab.jsx';
 import StockTab from './components/StockTab.jsx';
 import StoreSheet from './components/StoreSheet.jsx';
 import { applyTheme } from './data/themes.js';
+import iconsData from './data/iconsData.json';
+import { parseListFile } from './utils/listFile.js';
 import { buildDemoState } from './data/demoSeed.js';
-import { computePurchaseEntry, roundQty } from './data/units.js';
+import { computePurchaseEntry, getUnitMeta, roundQty } from './data/units.js';
+import { EVENT_PRESETS, buildEventItems } from './data/presets.js';
 import { formatQty } from './utils/format.js';
 import {
   createId,
@@ -43,7 +49,7 @@ export default function App() {
   const [productModal, setProductModal] = useState(null); // null | { mode: 'new' } | { mode: 'edit', product }
   const [showCalculator, setShowCalculator] = useState(false);
   const [showPresets, setShowPresets] = useState(false);
-  const [openSheet, setOpenSheet] = useState(null); // null | 'profiles' | 'stores'
+  const [openSheet, setOpenSheet] = useState(null); // null | 'profiles' | 'stores' | 'event' | 'split'
   const [toast, setToast] = useState('');
   const [showInstall, setShowInstall] = useState(false);
   const [installTipDismissed, setInstallTipDismissed] = useState(
@@ -91,6 +97,47 @@ export default function App() {
     notify(`Perfil "${trimmed}" criado!`);
   }
 
+  function handleCreateEvent({ name, date, people, presetId }) {
+    const preset = EVENT_PRESETS.find((p) => p.id === presetId);
+    setState((prev) => {
+      const names = new Set(prev.profiles.map((p) => p.name.toLowerCase()));
+      let finalName = name;
+      for (let n = 2; names.has(finalName.toLowerCase()); n += 1) finalName = `${name} (${n})`;
+      const profile = {
+        id: createId('prof'),
+        name: finalName,
+        kind: 'event',
+        event: { date, people, participants: [], expenses: [], pixKey: '' },
+      };
+      const items = preset ? buildEventItems(preset, people, (u) => getUnitMeta(u).step) : [];
+      const products = items.map((item) => ({
+        id: createId('prod'),
+        profileId: profile.id,
+        ...item,
+        preferredStoreId: null,
+        manualBuy: false,
+        customImage: null,
+        priceHistory: [],
+      }));
+      return {
+        ...prev,
+        profiles: [...prev.profiles, profile],
+        activeProfileId: profile.id,
+        products: [...prev.products, ...products],
+      };
+    });
+    setOpenSheet(null);
+    setActiveNav('shopping');
+    notify(`Evento "${name}" criado!`);
+  }
+
+  function handleChangeEvent(profileId, nextEvent) {
+    setState((prev) => ({
+      ...prev,
+      profiles: prev.profiles.map((p) => (p.id === profileId ? { ...p, event: nextEvent } : p)),
+    }));
+  }
+
   function handleRenameProfile(id, newName) {
     setState((prev) => ({
       ...prev,
@@ -108,6 +155,11 @@ export default function App() {
         profiles: remaining,
         activeProfileId: prev.activeProfileId === id ? remaining[0].id : prev.activeProfileId,
         products: prev.products.filter((prod) => prod.profileId !== id),
+        // recibos que só tinham itens deste evento somem junto
+        receipts:
+          prev.profiles.find((p) => p.id === id)?.kind === 'event'
+            ? prev.receipts.filter((r) => !(r.profileIds.length > 0 && r.profileIds.every((pid) => pid === id)))
+            : prev.receipts,
         cartDraft: Object.fromEntries(
           Object.entries(prev.cartDraft).filter(([productId]) =>
             prev.products.some((prod) => prod.id === productId && prod.profileId !== id)
@@ -115,7 +167,7 @@ export default function App() {
         ),
       };
     });
-    notify('Perfil removido.');
+    notify(state.profiles.find((p) => p.id === id)?.kind === 'event' ? 'Evento excluído.' : 'Perfil removido.');
   }
 
   function handleAddStore({ name, code }) {
@@ -316,6 +368,11 @@ export default function App() {
       items: receiptItems,
     };
 
+    // Compra de um evento vira gasto para dividir (quem pagou fica em aberto).
+    const touched = Array.from(touchedProfileIds);
+    const eventId = touched.length === 1 && profileMap[touched[0]]?.kind === 'event' ? touched[0] : null;
+    const storeName = dominantStoreId ? state.stores.find((s) => s.id === dominantStoreId)?.name : '';
+
     setState((prev) => {
       const nextDraft = { ...prev.cartDraft };
       entries.forEach(({ product }) => {
@@ -327,6 +384,30 @@ export default function App() {
         products: prev.products.map((p) => updatedProductsMap[p.id] || p),
         cartDraft: nextDraft,
         receipts: [newReceipt, ...prev.receipts],
+        profiles: eventId
+          ? prev.profiles.map((p) =>
+              p.id === eventId
+                ? {
+                    ...p,
+                    event: {
+                      ...p.event,
+                      expenses: [
+                        ...p.event.expenses,
+                        {
+                          id: createId('gas'),
+                          desc: storeName ? `Compra — ${storeName}` : 'Compra',
+                          amount: totalPaid,
+                          paidBy: null,
+                          sharedWith: null,
+                          receiptId: newReceipt.id,
+                          date: now,
+                        },
+                      ],
+                    },
+                  }
+                : p
+            )
+          : prev.profiles,
       };
     });
 
@@ -391,6 +472,48 @@ export default function App() {
     }
   }
 
+  function handleImportList(text) {
+    try {
+      const list = parseListFile(text, { validIcons: new Set(Object.keys(iconsData)) });
+      setState((prev) => {
+        // nome único: "Churrasco", "Churrasco (2)"…
+        const names = new Set(prev.profiles.map((p) => p.name.toLowerCase()));
+        let name = list.name;
+        for (let n = 2; names.has(name.toLowerCase()); n += 1) name = `${list.name} (${n})`;
+        const profile = {
+          id: createId('prof'),
+          name,
+          ...(list.eventDate ? { kind: 'event', event: { date: list.eventDate, participants: [], expenses: [], pixKey: '' } } : {}),
+        };
+        const storeByName = Object.fromEntries(prev.stores.map((s) => [s.name.toLowerCase(), s.id]));
+        const products = list.items.map((item) => ({
+          id: createId('prod'),
+          profileId: profile.id,
+          name: item.name,
+          category: item.category,
+          icon: item.icon,
+          unit: item.unit,
+          minQty: item.minQty,
+          currentQty: item.currentQty,
+          preferredStoreId: (item.store && storeByName[item.store.toLowerCase()]) || null,
+          manualBuy: false,
+          customImage: null,
+          priceHistory: [],
+        }));
+        return {
+          ...prev,
+          profiles: [...prev.profiles, profile],
+          activeProfileId: profile.id,
+          products: [...prev.products, ...products],
+        };
+      });
+      setActiveNav('shopping');
+      notify(`Lista "${list.name}" recebida com ${list.items.length} ${list.items.length === 1 ? 'item' : 'itens'}.`);
+    } catch (err) {
+      notify(err.message || 'Não foi possível abrir a lista.');
+    }
+  }
+
   function dismissInstallTip() {
     localStorage.setItem(INSTALL_TIP_KEY, '1');
     setInstallTipDismissed(true);
@@ -449,6 +572,16 @@ export default function App() {
               <X size={18} />
             </button>
           </div>
+        )}
+
+        {activeNav === 'shopping' && activeProfile.kind === 'event' && !state.settings.unifiedShoppingList && (
+          <EventCard
+            key={activeProfile.id}
+            profile={activeProfile}
+            spent={activeProfile.event.expenses.reduce((acc, x) => acc + (Number(x.amount) || 0), 0)}
+            onOpenSplit={() => setOpenSheet('split')}
+            onDelete={() => handleDeleteProfile(activeProfile.id)}
+          />
         )}
 
         <div key={activeNav} className="tab-view">
@@ -513,6 +646,7 @@ export default function App() {
             onUpdateSettings={handleUpdateSettings}
             onExportBackup={handleExportBackup}
             onImportBackup={handleImportBackup}
+            onImportList={handleImportList}
             installSlot={
               pwa.installed ? null : (
                 <button type="button" className="settings-row" onClick={() => setShowInstall(true)}>
@@ -602,6 +736,18 @@ export default function App() {
           onAdd={handleAddProfile}
           onRename={handleRenameProfile}
           onDelete={handleDeleteProfile}
+          onNewEvent={() => setOpenSheet('event')}
+          onClose={() => setOpenSheet(null)}
+        />
+      )}
+
+      {openSheet === 'event' && <EventSheet onCreate={handleCreateEvent} onClose={() => setOpenSheet(null)} />}
+
+      {openSheet === 'split' && activeProfile.kind === 'event' && (
+        <SplitSheet
+          profile={activeProfile}
+          onChange={(next) => handleChangeEvent(activeProfile.id, next)}
+          onNotify={notify}
           onClose={() => setOpenSheet(null)}
         />
       )}
